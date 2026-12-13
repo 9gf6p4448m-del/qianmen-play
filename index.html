@@ -254,7 +254,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .dkph .card:nth-child(1){transform:rotate(-3deg) translateY(4px)}.dkph .card:nth-child(2){transform:rotate(-1deg)}.dkph .card:nth-child(3){transform:rotate(1.2deg) translateY(2px)}.dkph .card:nth-child(4){transform:rotate(3deg) translateY(6px)}.dkph .card:nth-child(5){transform:rotate(4deg) translateY(10px)}
 .dkph .card:hover{transform:translateY(-6px);z-index:4}
 @media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
-.coach{margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);max-width:620px;font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
+.coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
 .betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
 .betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
 /* 抽屜 */
@@ -418,7 +418,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十二版</span>・<span class="qnw">新手教學</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十三版</span>・<span class="qnw">新手教學</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -444,9 +444,9 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
  <div class="bfx" id="bfx" hidden aria-live="polite"></div>
 </div>
 <section class="blogv" aria-label="對局紀錄"><h3>對局紀錄<small>最新在上，往下捲看更早的</small></h3><ol id="blogv"></ol></section>
+<div class="coach" id="bcoach" hidden aria-live="polite"></div>
 <div class="mez">
  <div class="mebar"><b>你</b><div id="bpbar"></div><div class="dl" id="bpdl" aria-live="polite"></div></div>
- <div class="coach" id="bcoach" hidden aria-live="polite"></div>
  <div class="dkprompt" id="bprompt" aria-live="polite"></div>
  <div class="dkacts" id="bacts"></div>
  <div class="dkph" id="bph"></div>
@@ -495,7 +495,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='42', BUILD='2026-12-13 23:12';
+  var VER='43', BUILD='2026-12-13 23:28';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
@@ -1844,12 +1844,13 @@ function coStep(){if(!CO||!S||!S.coach||S._anim)return null;const P=S.phase,r=S.
 function coOk(i){const cs=coStep();if(!cs)return true;if(!cs.cat)return false;const c=S.hand.p[i];return!!c&&(cs.cat==='kan'?QD.K[c.k].c==='s'&&c.k==='kan':QD.K[c.k].c===cs.cat)}
 function coachEnd(){if(!CO)return;CO=null;if(S)S.coach=0;const V=svLoad();if(!V.tutDone){V.tutDone=1;svSave()}}
 function coApply(){const cs=coStep(),box=$('bcoach');$('blant').classList.toggle('coh',!!(cs&&cs.wind));
- if(!cs){box.hidden=true;box.innerHTML='';return}
+ if(!cs){box.hidden=true;box.innerHTML='';$('bph').classList.remove('cocv');return}
  box.hidden=false;box.innerHTML=`<b>${cs.h}</b><p>${esc(cs.t)}</p><div class="cob">${cs.ack?'<button class="btn pri" data-co="ack">知道了</button>':''}${cs.last?'':'<button class="btn lnk" data-co="skip">我會玩，跳過教學</button>'}</div>`;
  if(cs.ack)$('bacts').innerHTML='';
  $('bacts').querySelectorAll('[data-da]').forEach(b=>{if(!cs.da||!cs.da.includes(b.dataset.da))b.disabled=true});
  $('bacts').querySelectorAll('.keys').forEach(k=>k.remove());
- $('bph').querySelectorAll('[data-dk]').forEach(b=>{const ok=coOk(+b.dataset.dk);b.classList.toggle('dim',!ok);b.classList.toggle('coh',ok&&dsel!==+b.dataset.dk);if(!ok)b.setAttribute('aria-disabled','true')});
+ {const mb=[...$('bacts').querySelectorAll('[data-da]')].filter(b=>!b.disabled&&b.dataset.da!=='unsel');if(mb.length===1){const m=document.createElement('button');m.type='button';m.className='btn pri';m.dataset.co='da';m.dataset.v=mb[0].dataset.da;m.textContent=mb[0].textContent.trim();box.querySelector('.cob').prepend(m)}}
+ $('bph').classList.toggle('cocv',S.phase==='cover');$('bph').querySelectorAll('[data-dk]').forEach(b=>{const ok=coOk(+b.dataset.dk);b.classList.toggle('dim',!ok);b.classList.toggle('colk',!ok);b.classList.toggle('coh',ok&&dsel!==+b.dataset.dk);if(!ok){b.setAttribute('aria-disabled','true');b.disabled=true;b.tabIndex=-1}});
 }
 function render(){
  if(!S){$('battle').hidden=true;return}
@@ -1966,7 +1967,7 @@ $('battle').onclick=e=>{
  if(!S)return;
  const cd=e.target.closest('[data-dk]');
  if(e.target.closest('#bfx')){const f=$('bfx');if(f.classList)f.classList.add('now')}
- const co=e.target.closest('[data-co]');if(co&&!S._anim){if(co.dataset.co==='ack'&&CO)CO.ack=1;else if(co.dataset.co==='skip')coachEnd();render();const f=$('bacts').querySelector('.pri')||$('bacts').querySelector('button:not([disabled])');if(f)f.focus();return}
+ const co=e.target.closest('[data-co]');if(co&&!S._anim){if(co.dataset.co==='da'){const r=$('bacts').querySelector(`[data-da="${co.dataset.v}"]`);if(r&&!r.disabled)r.click();return}if(co.dataset.co==='ack'&&CO)CO.ack=1;else if(co.dataset.co==='skip')coachEnd();render();const f=$('bacts').querySelector('.pri')||$('bacts').querySelector('button:not([disabled])');if(f)f.focus();return}
  if(cd&&cd.closest('#bph')){if(S.phase!=='cover'||S._anim)return;const i=+cd.dataset.dk;if(!coOk(i))return;if(dsel===i){const b=$('bacts').querySelector('.pri');if(b&&typeof b.click==='function'){b.click();return}}dsel=i;render();const b=$('bacts').querySelector('.pri');if(b)b.focus();return}
  if(S._anim){skipAnim();return}
  const b=e.target.closest('[data-da]');if(!b)return;
