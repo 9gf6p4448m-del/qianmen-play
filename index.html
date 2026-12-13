@@ -417,7 +417,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十版</span>・<span class="qnw">手機 App 版</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十一版</span>・<span class="qnw">習慣池</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -493,7 +493,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='40', BUILD='2026-12-13 21:44';
+  var VER='41', BUILD='2026-12-13 22:35';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
@@ -741,27 +741,30 @@ function text(k,side,u,mode){const d=K[k],f=face(k,side,u),c=d.c;const R=mode===
 const DECK=['quan','quan','du','du','duan','jing','jing','tbs','xian','jie','kan','thr'];
 const FOE={
  pa:{name:'扒手',hp:28,cards:['dao','dao','shai','zhen'],ai:'pa',
-  pool:['pa1','pa2','pa3'],habit:'急躁，手腳快。',shoutHabit:'喊牌多半說真話。'},
+  pool:['pa1','pa2','pa3','pa4','pa5','pa6','pa7'],habit:'急躁，手腳快。',shoutHabit:'喊牌多半說真話。'},
  da:{name:'打手',hp:31,cards:['gun','gun','dun','yao'],ai:'da',
-  pool:['da1','da2','da3'],habit:'老實，力氣大。',shoutHabit:'喊牌幾乎都說真話。'},
+  pool:['da1','da2','da3','da4','da5','da6','da7'],habit:'老實，力氣大。',shoutHabit:'喊牌幾乎都說真話。'},
  yao:{name:'藥師',hp:35,cards:['yao','yao','zhen','zhen'],ai:'yao',
-  pool:['yao1','yao2','yao3'],habit:'保守，會用毒。',shoutHabit:'喊牌多半說真話。'},
+  pool:['yao1','yao2','yao3','yao4','yao5','yao6','yao7'],habit:'保守，會用毒。',shoutHabit:'喊牌多半說真話。'},
  lao:{name:'老千',hp:34,cards:['zhen','shai','tou','dao'],ai:'lao',
-  pool:['lao1','lao2','lao3'],habit:'奸巧，滿嘴跑馬。',shoutHabit:'喊牌常常吹牛，你喊什麼他也常反著想。'},
+  pool:['lao1','lao2','lao3','lao4','lao5','lao6','lao7'],habit:'奸巧，滿嘴跑馬。',shoutHabit:'喊牌常常吹牛，你喊什麼他也常反著想。'},
  boss:{name:'賭坊老闆',hp:50,cards:['shai','shai','tou','yao'],ai:'boss',boss:1,
-  pool:['boss1','boss2','boss3'],habit:'沉得住氣，手上最多的那一類是他的明牌。',shoutHabit:'喊牌常常吹牛；他信不信你喊的，要看你之前老不老實。'},
+  pool:['boss1','boss2','boss3','boss4','boss5','boss6','boss7'],habit:'沉得住氣，手上最多的那一類是他的明牌。',shoutHabit:'喊牌常常吹牛；他信不信你喊的，要看你之前老不老實。'},
  // v24 千門八將. tier 2 = act 2 (reads one thing), 3 = act 3 (reads two), 4 = 正將／影子 (reads everything)
- feng:{name:'風將',hp:42,cards:['dun','zhen','zhen','shai'],ai:'feng',tier:2,pool:['feng1','feng2','feng3'],read:'讀你這一場出過哪些類別。',habit:'耳目靈通，記得你每一手。',shoutHabit:'從不喊牌，也不理你喊什麼。'},
- yaoj:{name:'謠將',hp:44,cards:['dao','dao','yao','zhen'],ai:'yaoj',tier:2,liar:1,pool:['yaoj1','yaoj2','yaoj3'],read:'讀你喊的牌。',habit:'專放消息，專聽消息。',shoutHabit:'他喊的牌一定是假的；謊話被拆穿也不扣他生命。'},
- fan:{name:'反將',hp:40,cards:['gun','dun','zhen','shai'],ai:'fan',tier:2,pool:['fan1','fan2','fan3'],read:'讀你手上各類有幾張。',habit:'看你的牌下菜。',shoutHabit:'永遠喊你手上最多的那一類。'},
- ti:{name:'提將',hp:58,cards:['zhen','zhen','dun','yao'],ai:'ti',tier:2,boss:1,amb0:2,pool:['ti1','ti2','ti3'],read:'讀你什麼時候加碼。',habit:'開局就埋好兩個伏，半血再補一個。',shoutHabit:'喊牌一半真一半假；你喊的，他看你老不老實再決定信不信。'},
- tuo:{name:'脫將',hp:44,cards:['dao','dao','dun','yao'],ai:'tuo',tier:3,esc:1,pool:['tuo1','tuo2','tuo3'],read:'讀上一手誰剋誰，還有雙方血量。',habit:'打不贏就跑：半血後倒數三回合，沒打倒他就帶著你 20 兩溜走。',shoutHabit:'喊牌多半說真話。'},
- chu:{name:'除將',hp:46,cards:['dun','dun','yao','shai'],ai:'chu',tier:3,truce:1,pool:['chu1','chu2','chu3'],read:'讀你的血量和風聲。',habit:'半血時會開口求和一次。',shoutHabit:'喊牌多半說真話。'},
- huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手一定出「攻」並加碼。',shoutHabit:'從不喊牌。'},
- zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'喊牌一直是真的，直到收網那一手。'},
+ feng:{name:'風將',hp:42,cards:['dun','zhen','zhen','shai'],ai:'feng',tier:2,pool:['feng1','feng2','feng3','feng4','feng5','feng6','feng7'],read:'讀你這一場出過哪些類別。',habit:'耳目靈通，記得你每一手。',shoutHabit:'從不喊牌，也不理你喊什麼。'},
+ yaoj:{name:'謠將',hp:44,cards:['dao','dao','yao','zhen'],ai:'yaoj',tier:2,liar:1,pool:['yaoj1','yaoj2','yaoj3','yaoj4','yaoj5','yaoj6'],read:'讀你喊的牌。',habit:'專放消息，專聽消息。',shoutHabit:'他喊的牌一定是假的；謊話被拆穿也不扣他生命。'},
+ fan:{name:'反將',hp:40,cards:['gun','dun','zhen','shai'],ai:'fan',tier:2,pool:['fan1','fan2','fan3','fan4','fan5','fan6'],read:'讀你手上各類有幾張。',habit:'看你的牌下菜。',shoutHabit:'永遠喊你手上最多的那一類。'},
+ ti:{name:'提將',hp:58,cards:['zhen','zhen','dun','yao'],ai:'ti',tier:2,boss:1,amb0:2,pool:['ti1','ti2','ti3','ti4','ti5','ti6'],read:'讀你什麼時候加碼。',habit:'開局就埋好兩個伏，半血再補一個。',shoutHabit:'喊牌一半真一半假；你喊的，他看你老不老實再決定信不信。'},
+ tuo:{name:'脫將',hp:44,cards:['dao','dao','dun','yao'],ai:'tuo',tier:3,esc:1,pool:['tuo1','tuo2','tuo3','tuo4','tuo5','tuo6'],read:'讀上一手誰剋誰，還有雙方血量。',habit:'打不贏就跑：半血後倒數三回合，沒打倒他就帶著你 20 兩溜走。',shoutHabit:'喊牌多半說真話。'},
+ chu:{name:'除將',hp:46,cards:['dun','dun','yao','shai'],ai:'chu',tier:3,truce:1,pool:['chu1','chu2','chu3','chu4','chu5','chu6'],read:'讀你的血量和風聲。',habit:'半血時會開口求和一次。',shoutHabit:'喊牌多半說真話。'},
+ huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3','huo4','huo5','huo6'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手一定出「攻」並加碼。',shoutHabit:'從不喊牌。'},
+ zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3','zheng4','zheng5','zheng6'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'喊牌一直是真的，直到收網那一手。'},
  ying:{name:'影子',hp:75,cards:[],ai:'ying',tier:4,boss:1,shadow:1,fixed:1,pool:['ying1','ying2'],read:'什麼都讀：你出過的、上一手、你喊的、你加碼的。',habit:'拿你牌組的複本跟你打；半血後反著學你。',shoutHabit:'你多老實他就多老實；半血後反過來。'},
 };
 const TELL={y:'他用指節敲了兩下桌面。',n:'他神色如常，慢慢喝了口茶。'};
+// v41 習慣池: each foe has a pool of 6 to 8 habits; every fight draws CFG.habDraw (3) of them, shown at the start. Tutorial keeps its first three, 影子 keeps both.
+function habDraw(F,h,tut){const P=F.pool,n=CFG.habDraw||3;if(tut||F.fixed||P.length<=n)return P.slice(0,Math.max(n,F.fixed?P.length:n));
+ const rest=shuffle(P.filter(x=>x!==h));const o=h?[h].concat(rest.slice(0,n-1)):rest.slice(0,n);return o.sort((a,b)=>P.indexOf(a)-P.indexOf(b))}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // o: {deck:[{k,u}], hp, max, wind, relics:[], set, ehp}
 function create(fk,o){o=o||{};const F=FOE[fk];const ehp=Math.round((o.ehp||F.hp)*(o.tut?1:(CFG.eHp||1)));
@@ -771,7 +774,7 @@ function create(fk,o){o=o||{};const F=FOE[fk];const ehp=Math.round((o.ehp||F.hp)
   draw:shuffle(deck.concat(F.shadow?deck.map(c=>({k:c.k,u:c.u,sh:1})):F.cards.concat(o.extraE?F.cards.slice(0,o.extraE):[]).map(k=>({k,u:null}))).map((c,id)=>({id,k:c.k,u:c.u,sh:c.sh||0}))),disc:[],hand:{p:[],e:[]},log:[],phase:null,over:null,
   cover:{p:null,e:null},bet:{p:false,e:false},peek:{p:false,e:false},swap:{p:false,e:false},shield:{p:false,e:false},trickUsed:false,last:null,hist:[],
   shoutOn:true,shout:{p:null,e:null},rec:{p:{n:0,t:0},e:{n:0,t:0}},ePlan:null,tut:!!o.tut,hab:null,habSw:o.noSw?1:0,post:null,_lik:null,rel,set:o.set||null,freeTricks:0,lost:0,rage:0,tell:null,bossPlan:null,amb:{p:0,e:0},gall:{p:0,e:0},nerve:{p:0,e:0},chip:{p:0,e:0},carry:{p:{},e:{}},dstat:null,pmem:o.pmem||null,hero:o.hero||null,silver0:o.silver||0,windFloor:o.windFloor||0,reshuf:!!o.reshuf,hideHab:!!o.hideHab,silverGain:0,eat:{n:0,y:null},fol:0,baitEaten:0,huoQ:0,huoQs:0,huoEat:0,esc:0,lim:{p:0,e:0},aside:{p:[],e:[]}};
- if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.hab=o.hab||(S.tut||F.fixed?F.pool[0]:F.pool[Math.floor(rnd()*F.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主級的對手：開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出「守」就全踩中。`,'bad')}S.post={};F.pool.forEach(h=>S.post[h]=1/F.pool.length);
+ if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.pool=habDraw(F,o.hab,S.tut);S.hab=o.hab||(S.tut||F.fixed?S.pool[0]:S.pool[Math.floor(rnd()*S.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主級的對手：開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出「守」就全踩中。`,'bad')}S.post={};S.pool.forEach(h=>S.post[h]=1/S.pool.length);if(!S.tut&&!F.fixed&&!o.hideHab&&!o.noSw&&F.pool.length>S.pool.length)log(S,`${F.name}這場從他的 ${F.pool.length} 種習慣裡抽到這 ${S.pool.length} 種：${S.pool.map((h,i)=>`（${'一二三四五'[i]}）${HAB[h].n}`).join('')}。他用其中一種，剩一半生命時暗中換。`,'sys');
  S.handN=(CFG.handP||CFG.hand)+(rel.includes('xiu')?1:0);
  if(rel.includes('qian'))S.freeTricks++;
  if(S.set==='t'){S.freeTricks++;S.po.e+=CFG.setTpo;log(S,`暗算成套：${S.name}開局中毒 ${CFG.setTpo} 層。`,'sys')}
@@ -838,7 +841,7 @@ function useTrick(S,i,pay){if(!canTrick(S,i))return false;const c=S.hand.p.splic
  doTrick(S,'p',f.trick);
  draw(S,'p');if(!free)windUp(S);return true}
 // ---------- enemy AI: habits ----------
-// each enemy has a pool of 3 habits; one is drawn per fight and, at half HP, it silently switches to another.
+// each enemy has a pool of 6 to 8 habits (v41); every fight draws 3, uses one, and at half HP silently switches to another of those 3.
 const lastH=S=>S.hist[S.hist.length-1];
 const HAB={
  pa1:{n:'出「攻」時很愛加碼',truth:.8,react:{k:'bel',p:.5},bet:(S,c)=>c==='a'?.8:.1,w:(S,c)=>c==='a'?3:1},
@@ -856,7 +859,30 @@ const HAB={
  boss1:{n:'敲桌面就是在詐',truth:.45,react:{k:'bel',p:.15},bet:()=>.45,tell:1,w:(S,c,plan)=>plan&&c===plan?30:1},
  boss2:{n:'跟你喊同一類',truth:.45,react:{k:'same',p:.85},bet:()=>.35,w:(S,c)=>c===bossRead(S).m?4:1},
  boss3:{n:'落後才加碼',truth:.45,react:{k:'bel',p:.3},bet:S=>S.hp.e/S.max.e<S.hp.p/S.max.p?.8:.05,w:(S,c)=>c===bossRead(S).m?4:1},
+ // v41 習慣池: four more for each act-1 foe. Each one reads only what both sides can see (the last hand, HP, your calls and bets, your hand's classes, poison, 風聲).
+ pa4:{n:'上一手被剋，這手就加碼',truth:.8,react:{k:'bel',p:.3},bet:S=>lost2(lastH(S))?.85:.1,w:(S,c)=>c==='a'?3:1},
+ pa5:{n:'三類輪著出：攻、守、陷',truth:.8,react:{k:'bel',p:.3},bet:()=>.3,w:(S,c)=>{const h=lastH(S);return h&&h.ec?(c===NX[h.ec]?8:1):(c==='a'?2:1)}},
+ pa6:{n:'你喊什麼，他就跟著出什麼',truth:.8,react:{k:'same',p:.9},bet:()=>.3,w:(S,c)=>c==='a'?2:1},
+ pa7:{n:'剋到你就再出同一類並加碼',truth:.8,react:{k:'bel',p:.3},bet:S=>won2(lastH(S))?.85:.15,w:(S,c)=>{const h=lastH(S);return won2(h)?(c===h.ec?8:1):(c==='a'?2:1)}},
+ da4:{n:'被你剋了，就出剋你那張的類別',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return lost2(h)?(c===counter(h.pc)?8:1):(c==='a'?4:1)}},
+ da5:{n:'攻、守輪流出',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.ec==='a'?(c==='d'?8:1):(c==='a'?8:1)}},
+ da6:{n:'剋你上一手',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.pc?(c===counter(h.pc)?8:1):(c==='a'?4:1)}},
+ da7:{n:'你加碼了，他下一手就出「守」',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.pb?(c==='d'?8:1):(c==='a'?4:1)}},
+ yao4:{n:'你手上「守」有兩張以上，他就出「陷」',truth:.85,react:{k:'bel',p:.3},bet:()=>.15,w:(S,c)=>cntOf(handCats(S.hand.p)).d>=2?(c==='t'?8:1):(c==='d'?4:1)},
+ yao5:{n:'「守」、「陷」輪流出',truth:.85,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.ec==='d'?(c==='t'?8:1):(c==='d'?8:1)}},
+ yao6:{n:'被你剋了就學你那一手',truth:.85,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return lost2(h)?(c===h.pc?8:1):(c==='t'?3:1)}},
+ yao7:{n:'你中毒時他出「守」拖時間',truth:.85,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>S.po.p>0?(c==='d'?8:1):(c==='t'?3:1)},
+ lao4:{n:'專剋你喊的那類',truth:.25,react:{k:'ctr',p:.9},bet:()=>.4,w:(S,c)=>c==='t'?2:1},
+ lao5:{n:'剋你上一手，喊的多半是假',truth:.25,react:{k:'bel',p:.2},bet:()=>.4,w:(S,c)=>{const h=lastH(S);return h&&h.pc?(c===counter(h.pc)?8:1):1}},
+ lao6:{n:'三類倒著輪：攻、陷、守',truth:.25,react:{k:'bel',p:.2},bet:()=>.4,w:(S,c)=>{const h=lastH(S);return h&&h.ec?(c===PV[h.ec]?8:1):(c==='a'?2:1)}},
+ lao7:{n:'你上一手加碼，他這手就跟著加碼',truth:.6,react:{k:'bel',p:.5},bet:S=>{const h=lastH(S);return h&&h.pb?.85:.15},w:(S,c)=>c==='t'&&handCats(S.hand.p).includes('d')?3:1},
+ boss4:{n:'血比你多就出「守」',truth:.45,react:{k:'bel',p:.2},bet:()=>.3,w:(S,c)=>S.hp.e/S.max.e>S.hp.p/S.max.p?(c==='d'?6:1):(c===bossRead(S).m?4:1)},
+ boss5:{n:'剋你上一手',truth:.45,react:{k:'bel',p:.2},bet:()=>.35,w:(S,c)=>{const h=lastH(S);return h&&h.pc?(c===counter(h.pc)?6:1):(c===bossRead(S).m?4:1)}},
+ boss6:{n:'專剋你喊的那類',truth:.45,react:{k:'ctr',p:.85},bet:()=>.35,w:(S,c)=>c===bossRead(S).m?4:1},
+ boss7:{n:'剋到你就換一類，被剋就照舊',truth:.45,react:{k:'bel',p:.3},bet:()=>.35,w:(S,c)=>{const h=lastH(S);if(!h||!h.ec)return c===bossRead(S).m?4:1;return won2(h)?(c===h.ec?.05:1):(c===h.ec?5:1)}},
 };
+const NX={a:'d',d:'t',t:'a'},PV={a:'t',t:'d',d:'a'};
+const won2=h=>h&&h.pc&&h.ec&&beats(h.ec,h.pc),lost2=h=>h&&h.pc&&h.ec&&beats(h.pc,h.ec); // from his side: he won / he lost the last hand
 // v23: enemies stick to their habit (habit weights sharpened, reaction to your call near-never or near-always)
 for(const h in HAB){const H=HAB[h],f=H.w;H.w=(S,c,p)=>{const v=f(S,c,p);return CFG.habPow&&CFG.habPow!==1?Math.pow(v,CFG.habPow):v};if(H.react&&CFG.reactDet)H.react.p0=H.react.p,H.react.p=H.react.p<.5?.05:.95}
 
@@ -867,6 +893,9 @@ const pcs=S=>S.hist.map(x=>x.pc).filter(Boolean);
 const cntOf=a=>{const f={a:0,d:0,t:0};a.forEach(c=>{if(c)f[c]++});return f};
 function most(f,S){const L=pcs(S);let b=null,bv=0,br=-2;for(const c of SH){const v=f[c]||0,r=L.lastIndexOf(c);if(v>bv||(v===bv&&v>0&&r>br)){bv=v;b=c;br=r}}return b} // ties: the one you played most recently, then 攻守陷
 const mostHeld=S=>most(cntOf(handCats(S.hand.p)),S);
+const heldOrder=S=>{const f=cntOf(handCats(S.hand.p)),L=pcs(S);return SH.filter(c=>f[c]>0).sort((a,b)=>f[b]-f[a]||L.lastIndexOf(b)-L.lastIndexOf(a))}; // most first; ties: the one you played most recently
+const leastHeld=S=>{const o=heldOrder(S);return o.length?o[o.length-1]:'a'};
+const secondHeld=S=>{const o=heldOrder(S);return o[1]||o[0]||'a'};
 const betCls=S=>cntOf(S.hist.filter(x=>x.pb).map(x=>x.pc));
 const sxOf=S=>S._sxo!==undefined?S._sxo:S.shout.p;
 const ratio=(S,s)=>S.hp[s]/S.max[s];
@@ -906,6 +935,32 @@ const GH={
  zheng1:{n:'記總帳：剋你這一場出最多的那類',call:1,tg:S=>pcs(S).length<2?null:T(counter(most(cntOf(pcs(S)),S)))},
  zheng2:{n:'記上一手：剋你上一手',call:1,tg:S=>pcs(S).length<2?null:T(counter(pcs(S).slice(-1)[0]))},
  zheng3:{n:'記你有把握的：剋你加碼時最常出的那類',call:1,tg:S=>{const m=most(betCls(S),S);return m?T(counter(m)):null}},
+ // v41 習慣池: more reads for each of the 八將, each on the same thing he already reads
+ feng4:{n:'記上兩手：你上兩手同類就剋它，不然出你上兩手都沒出的那類',call:'none',tg:S=>{const L=pcs(S);if(L.length<2)return null;const a=L[L.length-1],b=L[L.length-2];return a===b?T(counter(a)):T(SH.find(c=>c!==a&&c!==b))}},
+ feng5:{n:'記最少：剋你這一場出最少的那類',call:'none',tg:S=>{const L=pcs(S);if(L.length<2)return null;const f=cntOf(L);let b=null,bv=1e9;for(const c of SH)if(f[c]<bv){bv=f[c];b=c}return T(counter(b))}},
+ feng6:{n:'跟你打平：出你這一場出最多的那類',call:'none',tg:S=>pcs(S).length<2?null:T(most(cntOf(pcs(S)),S))},
+ feng7:{n:'猜你輪著出：剋你上一手的下一類（攻、守、陷）',call:'none',tg:S=>{const L=pcs(S);return L.length<2?null:T(counter(NX[L[L.length-1]]))}},
+ yaoj4:{n:'把你喊的當真：剋你喊的那類',call:'lie',tg:S=>{const x=sxOf(S);return x?T(counter(x)):T(counter(mostHeld(S)),3)}},
+ yaoj5:{n:'看你老不老實：上一手你說真話他就剋你喊的，不然跟你喊的打平',call:'lie',tg:S=>{const x=sxOf(S);if(!x)return T(counter(mostHeld(S)),3);const l=lastX(S);return T(l&&l.ps&&l.ps===l.pc?counter(x):x)}},
+ yaoj6:{n:'你不喊就剋你上一手，喊了就跟你喊的打平',call:'lie',tg:S=>{const x=sxOf(S);if(x)return T(x);const L=pcs(S);return L.length?T(counter(L[L.length-1])):T(counter(mostHeld(S)),3)}},
+ fan4:{n:'剋你手上最少的那類',call:'held',tg:S=>T(counter(leastHeld(S)))},
+ fan5:{n:'陪你打平：出你手上最少的那類',call:'held',tg:S=>T(leastHeld(S))},
+ fan6:{n:'剋你手上第二多的那類',call:'held',tg:S=>T(counter(secondHeld(S)))},
+ ti4:{n:'你沒加碼就剋你上一手；加碼了就偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const l=lastX(S);return l&&!l.pb&&l.pc?T(counter(l.pc)):T('t',3)}},
+ ti5:{n:'記你沒把握的：剋你沒加碼時最常出的那類；不然偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const f=cntOf(S.hist.filter(x=>!x.pb).map(x=>x.pc));const m=pcs(S).length>=2?most(f,S):null;return m?T(counter(m)):T('t',3)}},
+ ti6:{n:'你加碼比他多就出「守」，不然偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const a=S.hist.filter(x=>x.pb).length,b=S.hist.filter(x=>x.eb).length;return a>b?T('d'):T('t',3)}},
+ tuo4:{n:'被剋就學你：被你剋了就出你上一手；不然剋你上一手',call:.8,tg:S=>{const l=lastX(S);if(!l||!l.ec||!l.pc)return null;return T(won(l)?l.pc:counter(l.pc))}},
+ tuo5:{n:'看血量反著來：你的血比例比他高他就攻，比他低他就守',call:.8,tg:S=>{const a=ratio(S,'p'),b=ratio(S,'e');return a>b?T('a'):a<b?T('d'):null}},
+ tuo6:{n:'打平就換：上一手打平就剋你上一手，不然照舊',call:.8,tg:S=>{const l=lastX(S);if(!l||!l.ec||!l.pc)return null;return T(!won(l)&&!lost(l)?counter(l.pc):l.ec)}},
+ chu4:{n:'看風聲：你風聲 2 以上他出「攻」，1 以下他出「守」',call:.7,tg:S=>T(S.wind>=2?'a':'d')},
+ chu5:{n:'看你的血：過半他剋你喊的，不到一半他跟你喊的打平',call:.7,tg:S=>{const x=sxOf(S);if(!x)return null;return T(ratio(S,'p')>.5?counter(x):x)}},
+ chu6:{n:'看你的血：不到一半他出「陷」，過半他剋你上一手',call:.7,tg:S=>{if(ratio(S,'p')<=.5)return T('t');const L=pcs(S);return L.length?T(counter(L[L.length-1])):null}},
+ huo4:{n:'學你上一手',call:'none',tg:S=>{const L=pcs(S);return L.length?T(L[L.length-1]):null}},
+ huo5:{n:'你風聲 2 以上他出「守」，不然硬攻',call:'none',tg:S=>S.wind>=2?T('d'):T('a',3)},
+ huo6:{n:'隔一手：剋你上上一手',call:'none',tg:S=>{const L=pcs(S);return L.length>=2?T(counter(L[L.length-2])):null}},
+ zheng4:{n:'記最少：剋你這一場出最少的那類',call:1,tg:S=>GH.feng5.tg(S)},
+ zheng5:{n:'記你沒把握的：剋你沒加碼時最常出的那類',call:1,tg:S=>{const f=cntOf(S.hist.filter(x=>!x.pb).map(x=>x.pc));const m=pcs(S).length>=2?most(f,S):null;return m?T(counter(m)):null}},
+ zheng6:{n:'跟你打平：出你這一場出最多的那類',call:1,tg:S=>pcs(S).length<2?null:T(most(cntOf(pcs(S)),S))},
  // 影子: everything, and after half HP the opposite of you
  ying1:{n:'學你',call:'mirror',tg:S=>yingW(S,0),b:S=>yingBet(S,0)},
  ying2:{n:'反著學你',call:'mirror',tg:S=>yingW(S,1),b:S=>yingBet(S,1)},
@@ -967,7 +1022,7 @@ function readF(S,H){if(!H.read||!H.read.length)return null;const M=pModel(S);con
 // bait: he calls honestly until your record shows you play the counter to his call, then he calls the class that his real card beats
 function baitOn(S,H){if(!H.bait)return false;const M=pModel(S);return M.fol.n>=(H.bait.n||2)&&M.fol.f/M.fol.n>=(H.bait.r||.5)}
 
-function habCheck(S){if(S.tut||S.habSw||S.hp.e<=0||S.hp.e>S.max.e/2)return;S.habSw=1;const o=S.F.pool.filter(x=>x!==S.hab);S.hab=o[Math.floor(rnd()*o.length)];gHalf(S);if(S.reshuf&&S.F.boss){S.draw=shuffle(S.draw.concat(S.hand.p,S.hand.e,S.disc));S.hand.p=[];S.hand.e=[];S.disc=[];log(S,`${S.name}拍桌：「重來！」牌堆和雙方手牌全部洗回去重發。`,'bad')}}
+function habCheck(S){if(S.tut||S.habSw||S.hp.e<=0||S.hp.e>S.max.e/2)return;S.habSw=1;const o=S.pool.filter(x=>x!==S.hab);S.hab=o[Math.floor(rnd()*o.length)];gHalf(S);if(S.reshuf&&S.F.boss){S.draw=shuffle(S.draw.concat(S.hand.p,S.hand.e,S.disc));S.hand.p=[];S.hand.e=[];S.disc=[];log(S,`${S.name}拍桌：「重來！」牌堆和雙方手牌全部洗回去重發。`,'bad')}}
 function normO(o){let t=0;for(const k in o)t+=o[k];const r={};for(const k in o)r[k]=t?o[k]/t:0;return r}
 function pickC(d){let x=rnd(),last=null;for(const c in d){last=c;x-=d[c];if(x<0)return c}return last}
 // plan distribution for habit h. live=true: the boss's actual plan; otherwise what can be inferred from the tell.
@@ -995,14 +1050,14 @@ function joint(S,h,sx,Y,fc){let L=0;const o0=S._sxo;S._sxo=sx===undefined?S.shou
  S._sxo=o0;return L*tellP(S,h)}
 // what a reader who knows his habit pool (but not which one) expects him to cover. sx = your call; Y = his call (undefined = not yet known); eb = his bet (undefined = not yet known)
 function predict(S,sx,Y,eb,post){post=post||S.post;const cs=[...new Set(handCats(S.hand.e))];const o={};cs.forEach(c=>o[c]=0);
- for(const h of S.F.pool){const w=post[h]||0;if(!w)continue;for(const c of cs){let v=joint(S,h,sx,Y,c);if(eb!==undefined){const b=HAB[h].bet(S,c);v*=eb?b:1-b}o[c]+=w*v}}
+ for(const h of S.pool){const w=post[h]||0;if(!w)continue;for(const c of cs){let v=joint(S,h,sx,Y,c);if(eb!==undefined){const b=HAB[h].bet(S,c);v*=eb?b:1-b}o[c]+=w*v}}
  return normO(o)}
 function eCover(S,pc){if(S.cover.e)return;const h=S.hand.e;const has=c=>h.findIndex(x=>K[x.k].c===c);
  if(!h.some(x=>K[x.k].c!=='s')){S.cover.e={k:null,id:-1};return}
  let c;
  if(pc&&has(counter(pc))>=0)c=counter(pc);
  else{const plan=S.ePlan&&has(S.ePlan)>=0?S.ePlan:pickC(planD(S,S.hab,true));c=pickC(finalD(S,S.hab,plan,S.shout.p));if(has(c)<0)c=plan;
-  if(!pc){S._lik={};for(const x of S.F.pool)S._lik[x]=joint(S,x,S.shout.p,S.shout.e==null?undefined:S.shout.e,c)}}
+  if(!pc){S._lik={};for(const x of S.pool)S._lik[x]=joint(S,x,S.shout.p,S.shout.e==null?undefined:S.shout.e,c)}}
  if(HAB[S.hab].g)S._gst=gState(S,HAB[S.hab]);
  let best=-1,bv=-1;h.forEach((x,j)=>{if(K[x.k].c===c){const v=pw(x.k,x.sh?'you':'foe');if(v>bv){bv=v;best=j}}});
  if(best<0)best=h.findIndex(x=>K[x.k].c!=='s');
@@ -1011,9 +1066,9 @@ function dpw(k,side){if(!CFG.deep)return 0;const D=(QD.DEEPX||DEEP)[k];const d=D
 function pw(k,side){const f=K[k][side];return dpw(k,side)+(f.dmg||0)+(f.po||0)+(f.blk||0)/2+(f.heal||0)+(f.trap||0)+(f.allin||f.hedge||f.rake?2:0)+(f.bluff||f.nerve?2:0)}
 function eBet(S){const c=S.cover.e.k?K[S.cover.e.k].c:null;if(!c)return false;
  if(S.peek.e)return true;if(S.cover.e.k==='suo'&&S.chip.e>0&&rnd()<.6)return true;const b=rnd()<HAB[S.hab].bet(S,c);
- if(S._lik)for(const x of S.F.pool){const q=HAB[x].bet(S,c);S._lik[x]*=b?q:1-q}
+ if(S._lik)for(const x of S.pool){const q=HAB[x].bet(S,c);S._lik[x]*=b?q:1-q}
  return b}
-function learn(S){if(!S._lik)return;const o={};for(const h of S.F.pool)o[h]=Math.pow(S.post[h]||1e-9,.75)*Math.max(1e-6,S._lik[h]);S.post=normO(o);S._lik=null}
+function learn(S){if(!S._lik)return;const o={};for(const h of S.pool)o[h]=Math.pow(S.post[h]||1e-9,.75)*Math.max(1e-6,S._lik[h]);S.post=normO(o);S._lik=null}
 // what the record shows: how often he covered each class, and his last three
 function eRecord(S){const n={a:0,d:0,t:0};const L=[];S.hist.forEach(x=>{if(x.ec){n[x.ec]++;L.push(x.ec)}});return{n,last:L.slice(-3)}}
 // ---------- shout (喊牌) ----------
@@ -1388,7 +1443,14 @@ const RN={b:'爆發',t:'暗算',c:'控場',m:'陷阱',g:'吹牛',k:'加碼'};
 const CC={a:'攻',d:'守',t:'陷',s:'術'};
 const ACTN={1:'茶樓街',2:'運河碼頭',3:'千門總壇'},ACTBOSS={1:'賭坊老闆',2:'提將',3:'影子'};
 const readLine=F=>F.read?`<b>他讀你</b>：${esc(F.read)}`:'';
-const habPool=(F,tut)=>run&&run.practice?(run.practice.show&&S?`練習桌：他現在用的習慣是「${esc(QD.HAB[S.hab].n)}」${run.practice.hab?'，整場不換':'，半血時會換'}。`:`練習桌：不顯示他用哪一種。可能的習慣：${F.pool.map(h=>esc(QD.HAB[h].n)).join('／')}`):run&&run.rank>=8&&!tut?'長老輩分：不列出他可能有哪幾種習慣，從牌路自己看。':tut?`教學局他只有一種習慣：${esc(QD.HAB[F.pool[0]].n)}，不會換。`:`他可能的習慣（每場用一種，剩一半生命時暗中換）：${F.pool.map(h=>esc(QD.HAB[h].n)).join('／')}`;
+const habList=a=>a.map(h=>esc(QD.HAB[h].n)).join('／');
+const habPool=(F,tut,live)=>{const P=live&&S&&S.pool?S.pool:null;
+ if(run&&run.practice)return run.practice.show&&S?`練習桌：他現在用的習慣是「${esc(QD.HAB[S.hab].n)}」${run.practice.hab?'，整場不換':'，半血時會換'}。`:`練習桌：不顯示他用哪一種。${P?`這場抽到的 ${P.length} 種`:'可能的習慣'}：${habList(P||F.pool)}`;
+ if(run&&run.rank>=8&&!tut)return'長老輩分：不列出他可能有哪幾種習慣，從牌路自己看。';
+ if(tut)return`教學局他只有一種習慣：${esc(QD.HAB[F.pool[0]].n)}，不會換。`;
+ if(F.fixed)return`他的習慣（剩一半生命時暗中換）：${habList(F.pool)}`;
+ if(P)return`這場他從 ${F.pool.length} 種習慣裡抽到這 ${P.length} 種，用其中一種，剩一半生命時暗中換：${P.map(h=>`<br>・${esc(QD.HAB[h].n)}`).join('')}`;
+ return`他有 ${F.pool.length} 種習慣，每場抽 ${QD.CFG.habDraw||3} 種：開打後對局紀錄和「牌局細節」會列出是哪幾種。`};
 const rt=k=>QM.TAG[k]?`<span class="rt rr${QM.TAG[k]}">${RN[QM.TAG[k]]}</span>`:'';
 const upB=u=>u?`<span class="upb ${u==='+'?'up':'dn'}">${u==='+'?'強':'削'}</span>`:'';
 const catB=k=>`<span class="dcat c-${D[k].c}">${CC[D[k].c]}</span>`;
@@ -1743,7 +1805,7 @@ function render(){
  const P=S.phase;
  $('runbar').innerHTML=runbar();
  {const bp=$('bport');if(bp.dataset.k!==S.fk){bp.dataset.k=S.fk;bp.innerHTML=por(S.fk)}$('bfz').classList.toggle('hasp',PORT.has(S.fk))}
- $('bname').innerHTML=esc(S.name)+(S.F.boss?'<small>這一幕的王</small>':'');$('bhabit').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+warnLine();$('bhfull').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+'<br>'+habPool(S.F,S.tut);
+ $('bname').innerHTML=esc(S.name)+(S.F.boss?'<small>這一幕的王</small>':'');$('bhabit').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+warnLine();$('bhfull').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+'<br>'+habPool(S.F,S.tut,1);
  if(!S._anim)diffs();
  $('bebar').innerHTML=hpbar('e');$('bpbar').innerHTML=hpbar('p');$('bedl').innerHTML=dlHtml('e');$('bpdl').innerHTML=dlHtml('p');
  {const fire=dl.fresh&&dl.p.some(x=>/火將/.test(x[1])),w=S._anim?S._pre.wind:S.wind;$('blant').innerHTML=lanterns();$('btz').className='tablez'+(w>=QD.CFG.windMax-1?' hot':'')+(fire?' fire':'');$('bpe').innerHTML=props('e');$('bpp').innerHTML=props('p')}
