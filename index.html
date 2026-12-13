@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1410">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="千門">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>千門</title>
+<meta name="claude:search" content="一個可以直接玩的回合制卡牌小旅程原型（第三十四版）：從破茶寮出發，可選十個輩分（難度）或每日牌局，輸給哪位八將就解開哪段故事；開局選四位主角之一，每過一幕挑一件改規則的遺物，三幕、每幕八站的地圖上選路，經過牌局、茶館、當鋪、江湖傳聞，第一幕打賭坊老闆，第二、三幕對上會讀你的千門八將，最後打影子。牌局是暗牌＋喊牌：雙方各拿三張暗牌，先喊牌（可以吹牛），再同時蓋牌亮牌，守剋攻、陷剋守、攻剋陷，每張牌依剋到、打平、被剋有不同附帶，還能加碼和用千術。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 深夜茶樓，一盞燈照著一張三十年的舊木桌。所有東西都是桌上的實物：宣紙牌、印章、銅錢、燈籠、茶杯。
+   COLOUR: 舊木 #3B2A1E、深影 #1A1410、宣紙 #EDE3CC、墨 #1C1A17、金箔 #B08D3E（你）、朱紅 #A3322A（他）、燈 #E6B566。
+   類別：攻 赭紅、守 橄欖綠、陷 深茶褐、術 淡灰墨。每類固定一個顏色和一枚印章。
+   TYPE: Noto Serif TC 為主；數字用 Noto Sans TC 900。全形標點。
+   不用：漸層背景、霓虹、外發光、毛玻璃、圓角面板、膠囊按鈕、emoji、紫藍青。 */
+:root{color-scheme:dark;--wood:#3B2A1E;--shade:#1A1410;--paper:#EDE3CC;--paper2:#E2D6BA;--ink:#1C1A17;--ink2:#4A4136;--gold:#B08D3E;--goldt:#D9B467;--ver:#A3322A;--vert:#D0664F;--lamp:#E6B566;--mute:#B3A68C;--pm:#6A5F4E;
+ --ca:#A0522D;--cd:#5B7553;--ct:#5A3D2B;--cs:#807A70;--line:#5E4A37}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--shade)}
+body{margin:0;color:var(--paper);font:16px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip;background:var(--shade) url(img/wood.jpg) center top/1600px auto repeat-y}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:rgba(18,13,9,.30);
+ /* 燈從桌子上方照下來，四周變暗：跟樣張一樣，只有這一層光的明暗 */
+ -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 30%,transparent 30%,#000 100%);mask:radial-gradient(ellipse 70% 60% at 50% 30%,transparent 30%,#000 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:rgba(18,13,9,.42)}
+.num,.hp b,.bn,.pile b,.cnt{font-family:"Noto Sans TC","Noto Serif TC",sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:10px max(3vw,10px) 48px}
+header{display:flex;align-items:flex-end;gap:14px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
+header .acts{margin:0 0 0 auto;display:flex;gap:8px;flex-shrink:0}
+h1{font-size:clamp(26px,5vw,38px);line-height:1;margin:0;font-weight:900;letter-spacing:.18em;color:var(--paper)}
+h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.02em;margin-top:6px}
+button{font:inherit;color:inherit}
+a{color:var(--goldt)}
+/* 按鈕：墨塊與紙條，直角 */
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--paper);background:transparent;color:var(--paper);border-radius:0;cursor:pointer;font-weight:700;letter-spacing:.04em}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.pri{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.pri:hover{background:var(--lamp);border-color:var(--lamp)}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:14px;text-align:left}
+.btn.sm small{display:block;font-size:12px;font-weight:400;line-height:1.3}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.card:focus-visible,.node:focus-visible,summary:focus-visible,.relic:focus-visible,.prop:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.mute{color:var(--mute)}.warn{color:var(--vert);font-weight:700}
+.g{color:var(--goldt)}.r{color:var(--vert)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
+/* 類別：小方印 */
+.c-a{--cc:var(--ca)}.c-d{--cc:var(--cd)}.c-t{--cc:var(--ct)}.c-s{--cc:var(--cs)}.c-ok{--cc:#5B7553}.c-bad{--cc:var(--ver)}.c-mid{--cc:#6E6354}
+.cc,.dcat{display:inline-block;background:var(--cc);color:#F3EAD6;font-weight:900;font-size:13px;line-height:20px;min-width:22px;padding:0 4px;text-align:center;border-radius:1px;letter-spacing:0}
+.c-s.cc,.c-s.dcat{color:var(--ink)}
+/* 上方紙條：主角、站、銀兩、風聲、遺物 */
+.runbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.runbar:empty{display:none}
+.hero{font-weight:900;color:var(--goldt)}.stage{font-weight:700}.silver{font-weight:700;color:var(--goldt)}
+.wind{display:inline-flex;align-items:flex-end;gap:2px}
+.wind i{display:inline-block;width:12px;height:20px;background:url(img/lantern-off.webp) center/contain no-repeat;opacity:.75}
+.wind i.on{background-image:url(img/lantern-on.webp);opacity:1}
+.rels{display:flex;flex-wrap:wrap;gap:6px}
+.relic{min-height:36px;padding:0 10px;border:1px solid var(--gold);border-radius:0;background:transparent;color:var(--goldt);cursor:pointer;font-size:13px;font-weight:700}
+.relic.rule{border-style:double;border-width:3px}.relic.set{border-color:var(--vert);color:var(--vert)}
+#deckbtn{min-height:40px}
+/* ---------- 牌：宣紙 ---------- */
+.card,.big{position:relative;display:block;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-size:13px;line-height:1.4}
+.card{width:clamp(104px,23vw,150px);min-height:clamp(168px,36vw,226px)}
+.big{width:176px;min-height:272px;cursor:default}
+.fc{perspective:900px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fc .fi{display:grid;min-height:inherit;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.fc.drag .fi{transition:none}.fc.tilt .fi{transition:transform .08s linear}
+.fc.show-bk .fi{transform:rotateY(180deg)}
+.fc .face{grid-area:1/1;position:relative;display:flex;flex-direction:column;gap:4px;min-height:inherit;padding:10% 9% 9%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:url(img/face.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.fc .face.bk{transform:rotateY(180deg)}
+.fc .face.bk::before{content:"";position:absolute;left:9%;right:9%;top:6.5%;height:2px;background:var(--ver)}
+.fc.flipped{z-index:4}
+.face .top{display:flex;align-items:flex-start;gap:3px}
+.face .top .sl{width:clamp(30px,7vw,40px);height:clamp(30px,7vw,40px);object-fit:contain}
+.face .top .mk{width:15px;height:15px;object-fit:contain;margin-top:1px}
+.face .bn{margin-left:auto;font-size:clamp(22px,5vw,30px);line-height:1;color:var(--ink)}
+.face .bn small{font-family:"Noto Serif TC",serif;font-size:12px;font-weight:700;margin-left:2px;color:var(--pm)}
+.face.bk .bn{color:var(--ver)}
+.face .nm{font-size:clamp(17px,3.8vw,22px);font-weight:900;letter-spacing:.12em;line-height:1.15;margin-top:2px}
+.face.bk .nm{color:var(--ver)}
+.face em{font-style:normal;font-size:11px;font-weight:700;color:var(--pm);letter-spacing:.1em}
+.face.bk em{color:var(--ver)}
+.face .bt{font-size:12px;color:var(--ink2);line-height:1.4}
+.rws{display:grid;gap:1px;margin-top:auto;border-top:1px solid rgba(28,26,23,.35);padding-top:4px;font-size:11.5px;line-height:1.35}
+.rws>span{display:grid;grid-template-columns:2.9em 1fr;gap:3px;color:var(--ink)}
+.rws .v{font-weight:inherit;min-width:0}
+.rws>span.no{color:#8C8170}
+.rws i{font-style:normal;font-weight:900;color:var(--pm)}
+.rws .w i{color:#3F5A38}.rws .l i{color:var(--ver)}
+.upb{position:absolute;z-index:3;top:-6px;left:-4px;font-size:12px;font-weight:900;line-height:20px;width:22px;height:22px;text-align:center;color:#F3EAD6;background:var(--ink);border:1px solid var(--paper)}
+.upb.up{background:var(--gold);color:var(--ink)}.upb.dn{background:var(--ink2)}
+.upb.in{position:static;display:inline-block;margin-left:6px;vertical-align:middle}
+/* 六路：墨色印記，形狀分路 */
+.rt{position:absolute;z-index:3;bottom:-8px;right:8px;font-size:12px;font-weight:700;line-height:18px;padding:0 5px;background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+.rrb{border-width:2px}.rrt{border-style:dashed}.rrc{border-style:double;border-width:3px;line-height:14px}.rrm{background:var(--ink2);color:var(--paper);border-color:var(--ink2)}.rrg{border-radius:50%/40%}.rrk{background:var(--ink);color:var(--paper)}
+.card.dim{opacity:.5}
+.dkc.dsel{transform:translateY(-14px) rotate(0deg)!important;z-index:5}
+.dkc.dsel .face.fr{outline:2px solid var(--lamp);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.fc .fi{transition:none}}
+/* ---------- 牌局：三層 ---------- */
+#battle{margin-top:6px}
+.foez{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 18px;align-items:start;padding:10px 0 6px}
+.foeid h2{margin:0;font-size:clamp(22px,4.4vw,30px);font-weight:900;letter-spacing:.1em;color:var(--paper);line-height:1.15}
+.foeid h2 small{font-size:14px;color:var(--vert);letter-spacing:0;margin-left:6px}
+.foeid p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.ehand{justify-self:end;text-align:right}
+.ehand .lbl{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.dkeh{display:flex;gap:6px;justify-content:flex-end}
+.eback{position:relative;isolation:isolate;width:52px;height:73px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.eback::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/back.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.ebw{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ebw em{font-style:normal;font-size:12px;font-weight:700;line-height:1.2;color:var(--paper);white-space:nowrap}
+.ebw:nth-child(2) .eback{transform:rotate(2deg) translateY(2px)}.ebw:nth-child(3) .eback{transform:rotate(-1.5deg)}.ebw:nth-child(4) .eback{transform:rotate(1deg) translateY(1px)}
+.eback img{width:62%;aspect-ratio:1;object-fit:contain}
+.eback small{font-size:10px;line-height:1.2;text-align:center;padding:0 1px;color:var(--ink2)}
+.eback small .qnw{font-size:9.5px}
+.qnw{white-space:nowrap}
+/* 段落避免最後一行只剩一個字；短標籤平均分行 */
+body{text-wrap:pretty}
+button,small,em,figcaption,h4,summary,.pn,.rws .v,.bt,.ebw em{text-wrap:balance}
+.eback b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hpw{display:grid;gap:3px}
+.hp{position:relative;height:20px;background:rgba(237,227,204,.12);border:1px solid rgba(237,227,204,.45)}
+.hp i{position:absolute;inset:0 auto 0 0;background:var(--ver);transition:width .45s ease}
+.mez .hp i{background:var(--gold)}
+.hp b{position:relative;display:block;font-size:13px;line-height:18px;padding-left:8px;color:var(--paper)}
+.chips2{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;align-items:center}
+.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 6px;border:1px solid rgba(237,227,204,.5);color:var(--paper);background:rgba(26,20,16,.55)}
+.chip.bad{border-color:var(--vert);color:#F0B3A3}
+.chip.ok{display:none}
+.chip.cry{border-style:dashed}
+.dl{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}
+.dlt{font-size:14px;font-weight:900;line-height:22px;padding:0 6px;color:var(--paper);font-family:"Noto Sans TC",sans-serif}
+.dlt.bad{color:#F0A28F;border-bottom:2px solid var(--ver)}.dlt.good{color:#C9D8A8;border-bottom:2px solid var(--cd)}.dlt.neu{color:var(--paper);border-bottom:2px solid var(--mute)}
+.dlt.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.btell{margin:6px 0 0;padding:6px 10px;background:rgba(26,20,16,.7);border-left:3px solid var(--ver);font-size:14px}
+.btell b{color:var(--lamp)}
+/* 桌面中段 */
+.tablez{position:relative;margin:8px -6px;padding:14px 12px 12px;border-top:1px solid rgba(230,181,102,.25);border-bottom:1px solid rgba(230,181,102,.25)}
+/* 三幕牌桌：第一幕茶樓街鋪舊棉布、暖黃燈；第二幕運河碼頭鋪粗麻布、油燈偏暗偏灰；第三幕千門總壇鋪暗朱絨布、燭光收窄、四周更暗 */
+body[data-act="2"]::before{background:rgba(12,13,9,.40)}
+body[data-act="2"]::after{background:rgba(17,17,11,.50)}
+body[data-act="3"]::before{background:rgba(10,4,3,.50);-webkit-mask:radial-gradient(ellipse 58% 50% at 50% 32%,transparent 26%,#000 100%);mask:radial-gradient(ellipse 58% 50% at 50% 32%,transparent 26%,#000 100%)}
+body[data-act="3"]::after{background:rgba(22,9,6,.44)}
+body[data-act="1"] .tablez{background:#9C8463 url(img/cloth1g.webp) 0 0/440px repeat;border:2px solid #4A3826;margin:10px -4px;box-shadow:inset 0 0 0 999px rgba(28,18,10,.38)}
+body[data-act="2"] .tablez{background:#706A52 url(img/cloth2g.webp) 0 0/400px repeat;border:2px solid #34301F;margin:10px -4px;box-shadow:inset 0 0 0 999px rgba(16,16,10,.42)}
+body[data-act="3"] .tablez{background:#5A231A url(img/cloth3g.webp) 0 0/440px repeat;border:2px solid #2A110D;margin:10px -4px;box-shadow:inset 0 0 0 999px rgba(18,6,4,.30)}
+body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
+.tablez.hot{box-shadow:inset 0 0 0 999px rgba(163,50,42,.16)}
+.tablez.fire{animation:firef 1.2s ease-out}
+@keyframes firef{0%{box-shadow:inset 0 0 0 999px rgba(163,50,42,.5)}100%{box-shadow:inset 0 0 0 999px rgba(163,50,42,0)}}
+.tabtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 6px}
+.lant{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 6px;align-items:flex-start;max-width:130px}
+.lant i{display:block;width:28px;height:46px;background:url(img/lantern-off.webp) center/contain no-repeat}
+.lant i.on{background-image:url(img/lantern-on.webp);width:30px;height:50px}
+.lant i:nth-child(2){margin-top:5px}
+.lant>span{flex-basis:100%;text-align:right;white-space:nowrap;font-size:13px;color:var(--paper)}
+.kzc{margin:0;width:184px;padding:6px 6px 4px;background:var(--paper);color:var(--ink);transform:rotate(-1.2deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.kzc svg{display:block;width:100%;height:auto}
+.kzc .ka{stroke:#6E4A2A;stroke-width:4;fill:none;stroke-linecap:round}
+.kzc text{fill:var(--ink);font-size:15px;font-weight:900;font-family:"Noto Serif TC",serif}
+.kzc figcaption{font-size:12px;text-align:center;color:var(--ink2);line-height:1.4}
+.dktable{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);gap:6px;align-items:center;max-width:560px;margin:14px auto 6px;padding:0 4px}
+.dktable .sl{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
+.dktable .sl:first-child{transform:translate(-8px,-6px) rotate(-1.5deg)}
+.dktable .sl:last-child{transform:translate(6px,8px) rotate(1deg)}
+.dktable .sl>small{font-size:12px;color:var(--mute);letter-spacing:.1em}
+.dktable .vs{font-size:13px;color:var(--mute);text-align:center}
+.slot{position:relative;width:min(100%,150px);min-height:178px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;padding:12% 10% 10%;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.slot.empty{border:1px dashed rgba(237,227,204,.35);align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.slot.cov::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/back.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.slot.cov{isolation:isolate;align-items:center;justify-content:flex-end;color:var(--ink2)}
+.slot.cov b{font-size:13px}.slot.cov small{font-size:12px;text-align:center}
+.slot.cov .dcat{position:absolute;top:10%;left:10%}
+.slot.rev{isolation:isolate}
+/* 紙面與陰影放在底層，字不經過濾鏡（Chrome 偶爾不畫出濾鏡裡的字） */
+.slot.rev::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/face.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.slot.rev .sl{width:36px;height:36px;object-fit:contain}
+.slot.rev b{font-size:17px;font-weight:900;letter-spacing:.08em}
+.slot.rev.red b{color:var(--ver)}
+.slot.rev small{color:var(--ink2)}
+.slot .own{font-style:normal;font-size:12px;color:var(--pm);margin-top:auto}
+.slot .own.stl{color:var(--ver);font-weight:700}
+.slot.rev.stolen{outline:2px solid var(--gold);outline-offset:2px}
+.slot.win::after{content:"剋";position:absolute;right:-10px;top:-12px;width:38px;height:38px;line-height:36px;text-align:center;font-size:22px;font-weight:900;color:#F3EAD6;background:var(--ver);border:2px solid #F3EAD6;transform:rotate(-8deg)}
+.slot.gg.win::after{background:var(--gold);color:var(--ink)}
+.shl{font-size:13px;font-weight:700;padding:0 6px;background:var(--paper);color:var(--ink);transform:rotate(-1deg)}
+.betflag{font-size:12px;font-weight:700;padding:0 6px;background:var(--ver);color:#F3EAD6}
+.flip{perspective:700px;width:min(100%,150px)}.flip .fin{position:relative;min-height:178px;transition:transform .45s ease;transform-style:preserve-3d}
+.flip .fb,.flip .ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .ff{transform:rotateY(180deg)}.flip .ff .slot{height:100%}
+.flip.open .fin{transform:rotateY(180deg)}
+.verd{grid-column:1/-1;justify-self:center;margin-top:8px;padding:2px 14px;font-size:18px;font-weight:900;letter-spacing:.2em;color:#F3EAD6;background:var(--ink);border:1px solid var(--paper);opacity:0}
+.verd.p{background:var(--gold);color:var(--ink)}.verd.e{background:var(--ver)}
+#btable.v .verd{opacity:1;transition:opacity .25s}
+@media(prefers-reduced-motion:reduce){.flip .fin{transition:none}.dlt.pop{animation:none}.tablez.fire{animation:none}}
+/* 桌上的東西：銅錢、茶杯、埋伏 */
+.props{display:flex;gap:14px;align-items:flex-end;min-height:0;flex-wrap:wrap}
+.props.e{justify-content:flex-start;margin:0 0 4px}
+.props.p{justify-content:flex-end;margin:-6px 8px 0 0}
+.prop{position:relative;display:inline-flex;align-items:flex-end;gap:4px;padding:0;border:0;background:none;color:var(--paper);cursor:help;font-size:12px}
+.prop img{display:block;height:34px;width:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.prop .cnt{font-size:18px;line-height:1}
+.prop small{font-size:11px;color:var(--mute);align-self:center}
+.prop.chips img{height:30px}
+.prop.chips::before{content:"";position:absolute;left:-6px;right:24px;bottom:-4px;height:16px;background:var(--lamp);opacity:.12;filter:blur(8px);border-radius:50%}
+.prop.amb i{display:inline-block;width:16px;height:22px;background:url(img/back.webp) center/100% 100%;margin-right:-6px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.prop.amb.bad i{outline:1px solid var(--ver)}
+.prop.bad .cnt{color:#F0A28F}
+/* 亮牌後的結算，一行一行出來 */
+.bfx{max-width:620px;margin:8px auto 0}
+.fx{margin:3px 0;padding:3px 0 3px 10px;font-size:14px;line-height:1.5;border-left:3px solid var(--mute);color:var(--paper);opacity:0;animation:fxin .3s ease-out forwards}
+.fx b{margin-right:8px;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.fxg{border-left-color:var(--gold)}.fxr{border-left-color:var(--ver)}.fxa{border-left-color:var(--ct)}.fxs{border-left-color:var(--paper)}.fxk{border-left-color:var(--lamp)}
+.fx:nth-child(2){animation-delay:.45s}.fx:nth-child(3){animation-delay:.9s}.fx:nth-child(4){animation-delay:1.35s}.fx:nth-child(5){animation-delay:1.8s}
+.bfx.now .fx{animation:none;opacity:1}
+@keyframes fxin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fx{animation:none;opacity:1}}
+/* 常駐對局紀錄：宣紙長條，最新在上 */
+.blogv{max-width:620px;margin:10px auto 0;background:var(--paper);color:var(--ink);padding:6px 10px 4px 12px;border-left:3px solid #6E4A2A;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.blogv h3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;color:#3B2A1E;display:flex;align-items:baseline;gap:10px}
+.blogv h3 small{font-size:11px;letter-spacing:0;font-weight:400;color:#6B5A48}
+.blogv ol{list-style:none;margin:0;padding:0 2px 0 0;max-height:11em;overflow-y:auto;overscroll-behavior:contain;font-size:13.5px;line-height:1.45}
+.blogv li{display:flex;gap:6px;align-items:baseline;padding:2px 0}
+.blogv li.rh{font-size:11px;color:#6B5A48;letter-spacing:.1em;border-top:1px solid rgba(59,42,30,.2);margin-top:3px;padding-top:3px}
+.blogv li.rh:first-child{border-top:0;margin-top:0;padding-top:0}
+.blogv li.old{color:#4A3B2E}.blogv li.old .lt{opacity:.75}
+.blogv .lt{flex:none;font-size:11px;font-weight:900;line-height:16px;padding:0 3px;border:1px solid currentColor}
+.blogv .le{color:var(--ver)}.blogv .le.k{font-weight:700}
+.blogv .lp{color:#6A4A12}.blogv .lp.k{font-weight:700}
+.blogv .lw{color:#6E4A2A}.blogv .lr{font-weight:700}
+/* 下層：你 */
+.mez{padding:10px 0 0}
+.mebar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;max-width:560px}
+.mebar>b{font-size:18px;color:var(--goldt);letter-spacing:.2em}
+.mebar .dl{grid-column:2}
+.dkprompt{font-weight:700;font-size:17px;margin:12px 0 6px;min-height:26px;line-height:1.5}
+.dkacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dkacts p{margin:2px 0;font-size:13px;flex-basis:100%;color:var(--mute)}
+.keys{font-size:12px;color:var(--mute);margin:2px 0 0}
+@media(hover:none){.keys{display:none}}
+.dkph{display:flex;gap:0;justify-content:flex-start;margin:16px 0 6px;padding-left:6px;padding-bottom:30px}
+.dkc .kz{position:absolute;z-index:6;left:50%;bottom:-28px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;line-height:22px;padding:0 8px;background:var(--ink);color:var(--paper);border:1px solid var(--lamp)}
+.dkph .card{margin-right:-10px;transition:transform .2s}
+.dkph .card:nth-child(1){transform:rotate(-3deg) translateY(4px)}.dkph .card:nth-child(2){transform:rotate(-1deg)}.dkph .card:nth-child(3){transform:rotate(1.2deg) translateY(2px)}.dkph .card:nth-child(4){transform:rotate(3deg) translateY(6px)}.dkph .card:nth-child(5){transform:rotate(4deg) translateY(10px)}
+.dkph .card:hover{transform:translateY(-6px);z-index:4}
+@media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
+.betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
+.betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
+/* 抽屜 */
+.drawer{margin-top:14px;border-top:1px solid var(--line);padding-top:4px;font-size:14px}
+.drawer>summary{color:var(--mute);font-weight:700}
+.drawer .dsec{margin:8px 0;padding:8px 10px;background:rgba(26,20,16,.62);border-left:2px solid var(--line)}
+.drawer h3{margin:0 0 4px;font-size:14px;color:var(--goldt);letter-spacing:.1em}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px}
+.legend .cyc{display:inline-flex;align-items:center;gap:4px}.legend .arr{font-size:12px;color:var(--mute)}
+.brec{font-size:13px;color:var(--paper)}
+.dkcount{font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dkcount .shared{margin:0 0 6px;flex-basis:100%}
+.dkcount details{flex-basis:100%;margin:4px 0 0}
+.own-g{color:var(--goldt);font-weight:700}.own-r{color:var(--vert);font-weight:700}
+.dklog{font-size:13px;max-height:220px;overflow:auto;margin:4px 0 0;padding-left:20px}
+.dklog .lg-good{color:var(--goldt);font-weight:700}.dklog .lg-bad{color:var(--vert);font-weight:700}.dklog .lg-rev{font-weight:700}
+/* ---------- 紙頁（彈出） ---------- */
+.modal{position:fixed;inset:0;background:rgba(18,13,9,.72);display:grid;place-items:center;padding:14px;z-index:6}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:var(--paper);color:var(--ink);max-width:560px;width:100%;padding:22px 22px 20px;border:0;border-radius:0;max-height:92vh;overflow:auto;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.sheet h2{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;font-weight:900;letter-spacing:.06em}
+.sheet .mute,.sheet small{color:var(--pm)}
+.sheet .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+.sheet .btn:hover{background:var(--ink);color:var(--paper)}
+.sheet .btn.pri{background:var(--ink);color:var(--paper)}
+.sheet .btn.pri:hover{background:#3a332a}
+.sheet .btn.pri small{color:#D8CCAE}
+.sheet .warn{color:var(--ver)}
+.sheet details{border-top:1px solid rgba(28,26,23,.2)}
+.sheet a{color:var(--ver)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rl{padding-inline-start:1.3em;margin:10px 0 16px;font-size:15px}.rl li{margin:8px 0}
+.sheet ol{padding-inline-start:1.3em;margin:12px 0 18px}.sheet li{margin:6px 0}
+.wel p{margin:10px 0}
+#rsub{margin:0 0 8px}
+#rsub .rest{display:block;margin-top:6px;color:var(--pm)}
+#rstep{font-weight:700}
+#rstep .setl{display:block;margin:3px 0 0 8px;font-weight:400}#rstep .setl b{display:inline-block;min-width:3em}
+.opts{display:flex;flex-wrap:wrap;gap:18px 16px;justify-content:flex-start;margin:14px 0}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.opt .fbtn{min-height:36px;font-size:13px;padding:0 10px;font-weight:400}
+.opt-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.opt.rel{width:166px;padding:12px;border-top:2px solid var(--ink);background:var(--paper2)}
+.opt.rel h4{margin:0;font-size:19px;line-height:1.3}.opt.rel h4 small{display:block;font-size:12px;font-weight:400}
+.opt.rel p{margin:0;font-size:14px}
+.opt.wide{width:100%;max-width:440px}
+.sect{width:100%;margin:6px 0 -6px;font-weight:900;letter-spacing:.1em}
+.plist{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.prow{border-top:1px solid rgba(28,26,23,.3);padding:8px 2px;text-align:left}
+.prow .pn{font-size:18px;display:flex;align-items:center;gap:8px}.prow .pn small{font-size:12px}
+.prow p{margin:3px 0;font-size:14px}.prow .pf{color:var(--ver)}
+.prow .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.nw{font-size:13px}
+.elist{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.eopt{text-align:left;padding:10px 14px;line-height:1.45}.eopt small{display:block;font-weight:400;font-size:12px}.eopt[disabled]{opacity:1;color:#7A6E5A;border-color:#B5A88E}.eopt[disabled] small{color:#6A5F4E}
+.unl{padding-inline-start:1.1em}.unl li{margin:8px 0}.unl .btn{margin-left:8px}
+/* 破茶寮：幾個角落 */
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.hubs{margin:0;padding:10px 12px;background:var(--paper2);border-top:2px solid var(--ink)}
+.hubs.big{grid-column:1/-1;width:auto;min-height:0;font-size:inherit;cursor:auto}
+.hubs>summary{font-size:17px;letter-spacing:.06em;flex-wrap:wrap;gap:0 10px}
+.hubs>summary small{font-size:13px;font-weight:400;color:var(--pm)}
+.hubs h4{margin:0 0 4px;font-size:17px}
+.hubs p{margin:6px 0;font-size:14px}
+.rks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rks .btn{min-height:40px;padding:0 10px}
+.hubs details{margin:4px 0}
+.endc{margin:10px 0}.endc .btn{margin:4px 6px 0 0}
+/* 結算表 */
+.etab{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.etab caption{text-align:left;font-weight:900;letter-spacing:.1em;padding:6px 0 2px}
+.etab td,.etab th{padding:3px 6px;border-bottom:1px solid rgba(28,26,23,.18);text-align:left;font-weight:400}
+.etab th{font-size:12px;color:var(--pm)}
+.etab td.n{font-family:"Noto Sans TC",sans-serif;font-weight:900;text-align:right}
+.etab tr.lost td{color:var(--ver);font-weight:700}
+/* ---------- 地圖：攤開的紙 ---------- */
+.mapm{place-items:start center;padding:0;overflow:auto}
+.mapsheet{max-width:480px;min-height:100%;max-height:none;padding:16px 16px 0;display:flex;flex-direction:column;overflow:visible;box-shadow:none}
+.mhead h2{margin:0 0 6px;font-size:22px}
+.mstat{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid rgba(28,26,23,.25)}
+.mstat b{font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.mstat .wind i{filter:none}
+.mstat .relic{color:#7A5A1E;border-color:#7A5A1E}
+.mtip{font-size:14px;margin:8px 0 2px}
+.mfoot{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:4px 0 8px;font-size:12px;color:var(--pm)}
+.mfoot .lg{display:inline-flex;align-items:center;gap:4px}
+.mfoot .lg i{font-style:normal;font-weight:900;font-size:12px;width:20px;height:20px;line-height:18px;text-align:center;border:1px solid}
+#mdeck{font-size:14px;border-top:1px solid rgba(28,26,23,.25);padding-top:6px}
+.map{position:relative;width:100%;margin:4px 0 8px}
+.mlines{position:absolute;inset:0;overflow:visible}
+.mlines line{stroke:#A79A80;stroke-width:1.5;stroke-dasharray:3 6}
+.mlines line.op{stroke:var(--gold);stroke-width:2.5;stroke-dasharray:none}
+.mlines line.wk{stroke:var(--ink);stroke-width:3;stroke-dasharray:none}
+.node{position:absolute;transform:translate(-50%,-50%) rotate(-3deg);width:46px;height:46px;border-radius:0;border:2px solid var(--nc);background:var(--paper);color:var(--nc);display:grid;place-items:center;padding:0;cursor:default;opacity:.5}
+.node:nth-child(odd){transform:translate(-50%,-50%) rotate(2deg)}
+.node .ic{font-size:24px;font-weight:900;line-height:1}
+.node .nl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.t-fight{--nc:var(--ver)}.t-tea{--nc:var(--cd)}.t-pawn{--nc:#6B4A2A}.t-rumor{--nc:#5F5A52}.t-elite{--nc:var(--ver)}.t-boss{--nc:var(--ver)}
+.node.t-boss,.node.t-elite{width:56px;height:56px;border-width:4px;border-style:double}
+.node.done{opacity:.9;background:var(--nc);color:var(--paper)}
+.node.cur{opacity:1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.node .here{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:900;background:var(--ink);color:var(--paper);padding:0 6px}
+.node.can{opacity:1;cursor:pointer;background:var(--paper);border-width:3px;outline:2px solid var(--gold);outline-offset:3px}
+.node.can.sel{background:var(--nc);color:var(--paper)}
+.mpanel{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);padding:10px 2px 12px;margin:0 -2px;z-index:2}
+.mpanel p{margin:0 0 8px;font-size:15px}
+/* 其他 */
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);padding:10px 16px;font-weight:700;font-size:16px;z-index:30;pointer-events:none;opacity:0;max-width:min(92vw,560px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.toast.on{animation:tst 2.6s ease}
+@keyframes tst{0%{transform:translate(-50%,-150%);opacity:0}10%,82%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.toast.on{animation:none;opacity:1;transform:translate(-50%,0)}.hp i{transition:none}}
+#deckd{position:relative;z-index:1;margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+#deck{font-size:14px}#deck ul{padding-inline-start:1.2em;margin:4px 0 10px}
+.rules{position:relative;z-index:1;font-size:15px;border-top:1px solid var(--line);padding-top:4px}.rules ul{padding-inline-start:1.2em;margin:6px 0}
+/* ---------- 立繪 ---------- */
+.por{display:block;width:100%;height:auto;filter:brightness(.88) saturate(.9)}
+.foez.hasp{grid-template-columns:118px minmax(0,1.15fr) minmax(0,1fr)}
+.foep{display:none}
+.foez.hasp .foep{display:block;margin:-4px 0 -18px;position:relative}
+.foep .por{filter:brightness(.8) saturate(.85);-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 58%,transparent 100%)}
+.foep .por.tall{-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 76%,transparent 100%)}
+.foep .por.tall.low{-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+.porf{width:100%;max-width:200px;border-bottom:1px solid var(--ink)}
+.porf .por{aspect-ratio:1/1.05;object-fit:cover;object-position:50% 10%}
+.opt.wide.hasp{flex-direction:row;align-items:flex-start;gap:14px;max-width:560px}
+.opt.wide.hasp>.porf{flex:0 0 132px}
+.opt.wide.hasp>.ft{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.opt.wide.hasp .ft p{margin:0;font-size:14px}
+.hubp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:8px 0 10px}
+.hubp figure{margin:0}
+.hubp .por{aspect-ratio:1/1.1;object-fit:cover;object-position:50% 10%}
+.hubp figcaption{font-size:13px;padding-top:3px;border-top:1px solid var(--ink)}
+.hubp figcaption small{display:block;font-size:11px;color:var(--pm)}
+@media(max-width:620px){
+ .foez.hasp{grid-template-columns:84px minmax(0,1fr)}.foez.hasp .foep{grid-row:1/3;margin-bottom:-10px}
+ .opt.wide.hasp>.porf{flex-basis:96px}
+ .blogv ol{max-height:10.5em;font-size:13px}
+ .foez{grid-template-columns:1fr}.ehand{justify-self:start;text-align:left}.dkeh{justify-content:flex-start}
+ .kzc{width:150px}
+ .dktable{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);margin-top:14px}
+ .slot,.flip .fin{min-height:150px}
+ .dkph{padding-left:2px}.dkph .card{margin-right:-14px}
+ .big{width:150px;min-height:240px}
+ .opt.rel{width:100%}
+ .opts{column-gap:10px}.opts>.opt:not(.rel):not(.wide){width:calc(50% - 5px)}.opts>.opt:not(.rel):not(.wide)>.big{width:100%;max-width:150px}
+ .dkph .card{flex-shrink:0}.dkph:has(>.card:nth-child(4)) .card{margin-right:min(-10px,calc((100% - 4 * clamp(104px,23vw,150px)) / 3))}.dkph:has(>.card:nth-child(5)) .card{margin-right:min(-10px,calc((100% - 5 * clamp(104px,23vw,150px)) / 4))}.dkph:has(>.card:nth-child(6)) .card{margin-right:min(-10px,calc((100% - 6 * clamp(104px,23vw,150px)) / 5))}
+}
+
+
+/* 手機 App（PWA）：瀏海與底部橫條的安全區、更新提示條、破茶寮的版本欄 */
+.wrap{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(3vw,10px,env(safe-area-inset-left));padding-right:max(3vw,10px,env(safe-area-inset-right));padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.modal{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.toast{top:calc(14px + env(safe-area-inset-top))}
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}body{-webkit-tap-highlight-color:transparent}}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(94vw,560px);background:var(--paper);color:var(--ink);border:1px solid var(--ink2);border-left:4px solid var(--gold);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.updbar[hidden]{display:none}
+.updbar span{flex:1 1 200px;font-weight:700}
+.updbar .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+.updbar .btn.pri{background:var(--ink);color:var(--paper)}
+.appv p{margin:4px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>千門<small><span class="qnw">原型第四十版</span>・<span class="qnw">手機 App 版</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<div class="runbar" id="runbar"></div>
+<section id="battle" hidden aria-label="牌局">
+<div class="foez" id="bfz">
+ <div class="foep" id="bport" aria-hidden="true"></div>
+ <div class="foeid"><h2 id="bname"></h2><p id="bhabit"></p>
+  <div class="hpw"><div id="bebar"></div><div class="dl" id="bedl" aria-live="polite"></div></div></div>
+ <div class="ehand"><span class="lbl" id="behl"></span><div class="dkeh" id="beh"></div></div>
+</div>
+<div class="btell" id="btell" hidden aria-live="polite"></div>
+<div class="tablez" id="btz">
+<div class="tabtop">
+ <figure class="kzc" role="img" aria-label="剋制：守剋攻、攻剋陷、陷剋守。術不參加剋制。"><svg viewBox="0 0 180 128" aria-hidden="true">
+  <defs><marker id="kzh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E4A2A"/></marker></defs>
+  <path class="ka" d="M76 40 L40 80" marker-end="url(#kzh)"/><path class="ka" d="M52 104 L126 104" marker-end="url(#kzh)"/><path class="ka" d="M140 80 L104 40" marker-end="url(#kzh)"/>
+  <image href="img/seal-d.webp" x="70" y="2" width="40" height="40"/><image href="img/seal-a.webp" x="6" y="84" width="40" height="40"/><image href="img/seal-t.webp" x="134" y="84" width="40" height="40"/>
+  <text x="44" y="54">剋</text><text x="82" y="122">剋</text><text x="124" y="54">剋</text></svg>
+  <figcaption>箭頭指向被剋的一方</figcaption></figure>
+ <div class="lant" id="blant"></div>
+</div>
+ <div class="props e" id="bpe"></div>
+ <div class="dktable" id="btable"></div>
+ <div class="props p" id="bpp"></div>
+ <div class="bfx" id="bfx" hidden aria-live="polite"></div>
+</div>
+<section class="blogv" aria-label="對局紀錄"><h3>對局紀錄<small>最新在上，往下捲看更早的</small></h3><ol id="blogv"></ol></section>
+<div class="mez">
+ <div class="mebar"><b>你</b><div id="bpbar"></div><div class="dl" id="bpdl" aria-live="polite"></div></div>
+ <div class="dkprompt" id="bprompt" aria-live="polite"></div>
+ <div class="dkacts" id="bacts"></div>
+ <div class="dkph" id="bph"></div>
+</div>
+<details class="drawer" id="bdrawer"><summary>牌局細節：他的習慣、雙方紀錄、牌堆、戰鬥紀錄</summary>
+ <div class="dsec"><h3>他的習慣</h3><div id="bhfull"></div></div>
+ <div class="dsec"><h3>四類牌</h3><div class="legend"><span class="cyc"><span class="cc c-d">守</span><span class="arr">剋</span><span class="cc c-a">攻</span><span class="arr">剋</span><span class="cc c-t">陷</span><span class="arr">剋</span><span class="cc c-d">守</span></span><span><b>攻</b>攻擊　<b>守</b>防禦　<b>陷</b>陷阱，只對出「守」的人有用；沒被剋也沒人踩就留下埋伏　<b>術</b>千術，不能蓋，蓋牌前用</span></div></div>
+ <div class="dsec"><h3>喊牌和出牌紀錄</h3><div class="brec" id="brec"></div></div>
+ <div class="dsec"><h3>共用牌堆</h3><div class="dkcount" id="bcount"></div></div>
+ <div class="dsec"><h3>戰鬥紀錄（最新在上）</h3><ol class="dklog" id="blog" reversed></ol></div>
+</details>
+</section>
+<details id="deckd"><summary>你的牌組與遺物</summary><div id="deck"></div></details>
+<details class="rules"><summary>規則速記</summary><ul><li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
+<li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
+<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="cc c-s">術</span>。</li>
+<li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
+<li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
+<li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
+<li>加碼：你剋他，效果加倍；他剋你，多賠 8 生命；互不相剋不賠不賺。他也會加碼，加碼的時機跟他這場的習慣有關。</li>
+<li>埋伏：你出「陷」，他沒出「攻」也沒出「守」（陷阱沒被拆也沒人踩），這張就留在桌上變成 1 個埋伏，最多 3 個。之後他只要出「守」，你所有埋伏一起被踩中，每個 5 傷害；他出「攻」，只拆掉你 1 個埋伏。他也一樣會埋伏你，規則反過來。你埋伏越多，他越愛出「攻」，這時正好出「守」擋他。</li>
+<li>千術（術牌）不能蓋，要在蓋牌前用，每回合一次，用完補抽一張，風聲 +1。看破：先看他蓋哪一類，這回合打平就補抽一張。偷天換日：被剋時換成剋回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你沒效果，加碼也不用賠。</li>
+<li>中毒：每回合開始失去跟層數一樣多的生命，然後少 1 層。</li><li>風聲滿 3 點，火將出手，你失去 10 生命，風聲歸零。迷香和鐵布衫打出後風聲 −1。</li>
+<li>每個對手有三種習慣，列在牌局畫面最下面的「牌局細節」裡。每場只用其中一種，不告訴你是哪種；打到剩一半生命時，他會暗中換成另一種，也不會提醒你。看他喊牌、加碼，還有「他出過幾次、最近三手」去猜。他很守自己的習慣，大多照習慣出；對你喊的牌，不是幾乎不理就是幾乎照做。賭坊老闆有時會敲桌面，只有一種習慣是敲桌就在詐。</li>
+<li>破茶寮：每趟從這裡出發。可以選輩分（十級難度，每級多一條規則，用任一位主角通關就解開下一級），或打「今日牌局」（每天同一位主角、同一張地圖、同一副開局牌）。輸給哪一位八將，瞎眼琴師就講那個人當年在天仙局做了什麼；通關後可以選主角的結局和千門的結局，四位主角都通關才會出現「離開江湖」。</li>
+<li>破茶寮的人：老掌櫃收銅錢（每趟依勝場、打贏頭目和通關給），用來把三張新牌、三件新遺物和三件改規則的遺物放進以後的隨機池；師父不露面，用某位主角打贏提將，就寄信解開那位主角的第二套起始牌組；小乞丐阿福會說下一趟第二、三幕先碰到哪位八將，和第一個江湖傳聞是什麼。</li>
+<li>練習桌：在破茶寮自選對手和習慣（也可以隨機），打一場不算輩分、不存檔的牌局，打完會告訴你剋到、打平、被剋各幾次，和他用了哪個習慣。</li>
+<li>改規則的遺物：打倒第一、二幕的王之後，從三件裡挑一件，整趟有效。和氣生財（打平時你的牌 ×1.25）；風生水起（風聲滿了火將只打你 3，而且你下一手兩倍）；一言九鼎（說到做到多打 6，但吹牛被拆穿風聲升 2）；押上身家（加碼押錯賠 15 兩不賠生命，押中多拿 10 兩）；借刀殺人（你打出他帶來的牌時改用敵用面打他，效果再 ×1.5）；背水一戰（生命一半以下剋到他效果兩倍，但不能加碼）。遺物列上框線是雙線的就是這種。</li>
+<li>主角：開局四選一。沈三手（控牌，新手推薦）生命多 5，每回合看得到他一張暗牌的牌名；柳如煙（陷阱流）的「陷」沒被攻拆掉就一定留下埋伏，吹牛被拆穿不升風聲，開局多帶絆索；鐵算盤（經濟流）加碼押中多拿 5 兩，開局多 20 兩和一張抽水；啞巴阿七（風聲流）不能喊牌，剋到他時風聲每 1 點效果多 65%，用守剋到他會把風聲壓下 1。</li>
+<li>千門八將：第二幕的風將、謠將、反將和提將各讀你一件事；第三幕的脫將、除將、火將各讀你兩件事，正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他們讀什麼寫在名字底下，他們看到的你也看得到（「牌局細節」的紀錄裡「你出過」那行）。你連續兩次照同一個破綻剋他，他就會反過來釣你：照舊喊，卻出剋你的牌。脫將半血後倒數三回合要逃，除將半血時求和一次，火將在你升風聲後一定出攻加碼，影子拿你牌組的複本跟你打。</li>
+<li>升級：強化你用面（數字 +3，千術改成不升風聲），或削弱敵用面（他用時減半，千術直接沒效果）。每張牌只能升級一次。</li>
+<li>新牌分六路：爆發、暗算、控場、陷阱、吹牛、加碼，每次拿新牌只出其中三路。同一路收滿 3 張就成套：爆發每張攻 +3 傷害；暗算每場第一次千術不升風聲、他開局中毒 3 層；控場開局風聲 −1、守回血多 3；陷阱你的埋伏每個多 4 傷害。吹牛、加碼、陷阱這三路是流派：牌組裡每張這路的牌，讓你每場開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2（不用收滿 3 張）。陷阱這路的三張：絆索（就算被剋也留下埋伏）、連環扣（他踩中埋伏時每個多算一次）、引蛇（喊「守」打它不算吹牛，他出「陷」想剋你就多埋 1 個）。這些牌他也可能抽到，用朱紅那面埋伏你。</li>
+<li>底氣（吹牛流）：你喊的跟你出的不一樣，而且你剋到他，就是吹牛成功，底氣 +1（最多 5，每場歸零）；互不相剋不加。虛張（攻）：吹牛成功時再加底氣 ×2 傷害。面不改色（守）：打出就加 1 底氣，下次吹牛被拆穿不升風聲。注意兩邊不一樣：你吹牛被拆穿是升風聲，他吹牛被你拆穿是扣他 4 生命，所以他用面不改色時是免掉那 4 生命。空城計（千術）：造成底氣 ×4 傷害，底氣歸零。底氣越高，他越不信你喊的牌，越常出跟你喊的同一類。他抽到虛張時也比較常吹牛。</li>
+<li>籌碼（加碼流）：加碼又剋到他，籌碼 +1；加碼被他剋，籌碼 −1；互不相剋不變（最多 5，每場歸零）。梭哈（攻）：加碼又剋到他，就花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後就算互不相剋也拿 1 籌碼。用千術時，可以付 1 個籌碼代替風聲 +1。你籌碼越多，他越常出跟你喊的同一類，想打成平手。他抽到梭哈又有籌碼時，比較敢加碼。</li>
+<li>第一場扒手是教學局，他只有 18 生命。按住任何一張牌左右拖，可以翻面看敵用。</li>
+</ul></details>
+</div>
+<div class="modal" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="etitle"><div class="sheet">
+<h2 id="etitle"></h2><p id="esub"></p><div id="estory"></div>
+<p><b>打完想一想：</b></p>
+<ol><li>喊牌時你多半說真話還是吹牛？哪一次騙到他最得意？</li><li>老闆敲桌面那一下，你有沒有看出來？跟著改牌之後有沒有比較好打？</li><li>你這趟走的是哪一路？有沒有收成套？哪張牌被他抽到時讓你最痛？</li><li>一場大概幾回合？有沒有哪幾回合覺得只是在按按鈕？</li></ol>
+<button class="btn pri" id="again">回破茶寮</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="updbar" id="qmUpdBar" hidden role="status" aria-live="polite"><span id="qmUpdTxt">發現新版本</span><button class="btn pri" id="qmUpdGo">立即更新</button><button class="btn" id="qmUpdNo">等一下</button></div>
+<script>// 千門 手機 App（PWA）：註冊離線快取、顯示版本、「檢查更新」按鈕和新版本提示條。
+// 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
+// 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
+(function(){
+  var VER='40', BUILD='2026-12-13 21:44';
+  var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
+  var reg=null,newLabel='',lastCheck=0,resetT=0;
+  function el(id){return document.getElementById(id)}
+  function setBtn(t){Q.label=t;var b=el('qmUpd');if(b)b.textContent=t}
+  function show(label){
+    newLabel=label||newLabel||'新版';
+    var t=el('qmUpdTxt');if(t)t.textContent='發現新版本 '+newLabel+'（目前 v'+VER+'）';
+    var bar=el('qmUpdBar');if(bar)bar.hidden=false;
+    setBtn('有新版・點此更新');
+  }
+  function hardReload(){
+    var p=('caches' in window)?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('qianmen-')===0&&k!=='qianmen-fonts'}).map(function(k){return caches.delete(k)}))}).catch(function(){}):Promise.resolve();
+    p.then(function(){location.reload()});
+  }
+  function getWaiting(){
+    if(!reg)return Promise.resolve(null);
+    if(reg.waiting)return Promise.resolve(reg.waiting);
+    return reg.update().catch(function(){}).then(function(){
+      if(reg.waiting)return reg.waiting;
+      var w=reg.installing;if(!w)return null;
+      return new Promise(function(res){
+        var to=setTimeout(function(){res(null)},15000);
+        w.addEventListener('statechange',function(){
+          if(w.state==='installed'){clearTimeout(to);res(w)}
+          else if(w.state==='redundant'){clearTimeout(to);res(null)}
+        });
+      });
+    });
+  }
+  function apply(){
+    setBtn('更新中…');var g=el('qmUpdGo');if(g)g.textContent='更新中…';
+    getWaiting().then(function(w){
+      if(!w){hardReload();return}
+      var done=false;
+      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!done){done=true;location.reload()}});
+      w.postMessage('SKIP_WAITING');
+      setTimeout(function(){if(!done){done=true;hardReload()}},5000);
+    }).catch(hardReload);
+  }
+  function check(manual){
+    lastCheck=Date.now();
+    if(manual)setBtn('檢查中…');
+    if(reg)reg.update().catch(function(){});
+    return fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw 0;return r.json();
+    }).then(function(v){
+      var newer=(v.version&&String(v.version)!==VER)||(v.buildId&&v.buildId!==BUILD);
+      if(newer){show('v'+v.version+(v.buildId?'（'+v.buildId+'）':''));return}
+      if(reg&&reg.waiting&&navigator.serviceWorker.controller){show();return}
+      if(manual&&!newLabel){setBtn('已是最新 v'+VER);clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
+    }).catch(function(){
+      if(manual&&!newLabel){setBtn('連不上網路，等一下再試');clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    if(t.closest('#qmUpd')){e.preventDefault();if(newLabel)apply();else check(true)}
+    else if(t.closest('#qmUpdGo')){e.preventDefault();apply()}
+    else if(t.closest('#qmUpdNo')){e.preventDefault();var b=el('qmUpdBar');if(b)b.hidden=true}
+  });
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').then(function(r){
+        reg=r;
+        if(r.waiting&&navigator.serviceWorker.controller)show();
+        r.addEventListener('updatefound',function(){
+          var w=r.installing;if(!w)return;
+          w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)show()});
+        });
+      }).catch(function(){});
+      setTimeout(function(){check(false)},2500);
+    });
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'&&Date.now()-lastCheck>60000)check(false);
+    });
+  }
+})();
+</script>
+<div class="modal" id="reward" hidden role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="sheet" style="max-width:640px">
+<h2 id="rtitle"></h2><p id="rsub"></p><p><b id="rstep"></b></p><div class="opts" id="ropts"></div>
+<button class="btn" id="rskip">都不要</button></div></div>
+<div class="modal mapm" id="mapv" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet mapsheet">
+<div class="mhead"><h2 id="mtitle">第一幕・往賭坊去</h2><div class="mstat" id="mstat"></div></div>
+<p class="mtip" id="mtip"></p>
+<div class="mfoot"><span class="lg t-fight"><i style="color:var(--nc);border-color:var(--nc)">牌</i>牌局</span><span class="lg t-tea"><i style="color:var(--nc);border-color:var(--nc)">茶</i>茶館</span><span class="lg t-pawn"><i style="color:var(--nc);border-color:var(--nc)">當</i>當鋪</span><span class="lg t-rumor"><i style="color:var(--nc);border-color:var(--nc)">聞</i>江湖傳聞</span><span class="lg t-elite"><i style="color:var(--nc);border-color:var(--nc);border-style:double;border-width:3px">將</i>正將</span><span class="lg t-boss"><i style="color:var(--nc);border-color:var(--nc);border-style:double;border-width:3px">王</i>這一幕的王</span><button class="btn sm" id="mdecktg" style="margin-left:auto">看牌組</button></div>
+<div id="mdeck" hidden></div>
+<div class="map" id="mapbox"></div>
+<div class="mpanel" id="mpanel" aria-live="polite"></div>
+</div></div>
+<div class="modal" id="rules" hidden role="dialog" aria-modal="true" aria-labelledby="rt"><div class="sheet">
+<h2 id="rt">千門</h2>
+<div class="wel"><p>你拿四張暗牌，對手拿三張。你看得到他手上每張是哪一類（攻、守、陷、術），看不到是哪一張。</p>
+<p>每回合先喊牌，可以說真話，也可以吹牛；再同時蓋一張、亮牌。<b>守剋攻、陷剋守、攻剋陷</b>。剋到他，你的牌照打，他的牌多半落空；被他剋就反過來。</p>
+<p>牌是共用的：每張牌兩面，<b class="g">金箔</b>是你打出的效果，<b class="r">朱紅</b>是他抽到這張打你的效果。</p>
+<p>這趟有三幕，每幕八站，在地圖上自己選路：牌局、茶館、當鋪、江湖傳聞。第一幕打賭坊老闆，第二、三幕對上會讀你的千門八將，最後一關是拿你牌組跟你打的影子。第一場對扒手，他血比較少，先熟悉一下。</p>
+<details><summary>完整規則（想先看再點開）</summary>
+<ol class="rl">
+<li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
+<li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
+<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="cc c-s">術</span>。</li>
+<li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
+<li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
+<li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
+<li>加碼：你剋他，效果加倍；他剋你，多賠 8 生命；互不相剋不賠不賺。他也會加碼，加碼的時機跟他這場的習慣有關。</li>
+<li>埋伏：你出「陷」，他沒出「攻」也沒出「守」（陷阱沒被拆也沒人踩），這張就留在桌上變成 1 個埋伏，最多 3 個。之後他只要出「守」，你所有埋伏一起被踩中，每個 5 傷害；他出「攻」，只拆掉你 1 個埋伏。他也一樣會埋伏你，規則反過來。你埋伏越多，他越愛出「攻」，這時正好出「守」擋他。</li>
+<li>千術（術牌）不能蓋，要在蓋牌前用，每回合一次，用完補抽一張，風聲 +1。看破：先看他蓋哪一類，這回合打平就補抽一張。偷天換日：被剋時換成剋回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你沒效果，加碼也不用賠。</li>
+<li>中毒：每回合開始失去跟層數一樣多的生命，然後少 1 層。</li><li>風聲滿 3 點，火將出手，你失去 10 生命，風聲歸零。迷香和鐵布衫打出後風聲 −1。</li>
+<li>每個對手有三種習慣，列在牌局畫面最下面的「牌局細節」裡。每場只用其中一種，不告訴你是哪種；打到剩一半生命時，他會暗中換成另一種，也不會提醒你。看他喊牌、加碼，還有「他出過幾次、最近三手」去猜。他很守自己的習慣，大多照習慣出；對你喊的牌，不是幾乎不理就是幾乎照做。賭坊老闆有時會敲桌面，只有一種習慣是敲桌就在詐。</li>
+<li>破茶寮：每趟從這裡出發。可以選輩分（十級難度，每級多一條規則，用任一位主角通關就解開下一級），或打「今日牌局」（每天同一位主角、同一張地圖、同一副開局牌）。輸給哪一位八將，瞎眼琴師就講那個人當年在天仙局做了什麼；通關後可以選主角的結局和千門的結局，四位主角都通關才會出現「離開江湖」。</li>
+<li>破茶寮的人：老掌櫃收銅錢（每趟依勝場、打贏頭目和通關給），用來把三張新牌、三件新遺物和三件改規則的遺物放進以後的隨機池；師父不露面，用某位主角打贏提將，就寄信解開那位主角的第二套起始牌組；小乞丐阿福會說下一趟第二、三幕先碰到哪位八將，和第一個江湖傳聞是什麼。</li>
+<li>練習桌：在破茶寮自選對手和習慣（也可以隨機），打一場不算輩分、不存檔的牌局，打完會告訴你剋到、打平、被剋各幾次，和他用了哪個習慣。</li>
+<li>改規則的遺物：打倒第一、二幕的王之後，從三件裡挑一件，整趟有效。和氣生財（打平時你的牌 ×1.25）；風生水起（風聲滿了火將只打你 3，而且你下一手兩倍）；一言九鼎（說到做到多打 6，但吹牛被拆穿風聲升 2）；押上身家（加碼押錯賠 15 兩不賠生命，押中多拿 10 兩）；借刀殺人（你打出他帶來的牌時改用敵用面打他，效果再 ×1.5）；背水一戰（生命一半以下剋到他效果兩倍，但不能加碼）。遺物列上框線是雙線的就是這種。</li>
+<li>主角：開局四選一。沈三手（控牌，新手推薦）生命多 5，每回合看得到他一張暗牌的牌名；柳如煙（陷阱流）的「陷」沒被攻拆掉就一定留下埋伏，吹牛被拆穿不升風聲，開局多帶絆索；鐵算盤（經濟流）加碼押中多拿 5 兩，開局多 20 兩和一張抽水；啞巴阿七（風聲流）不能喊牌，剋到他時風聲每 1 點效果多 65%，用守剋到他會把風聲壓下 1。</li>
+<li>千門八將：第二幕的風將、謠將、反將和提將各讀你一件事；第三幕的脫將、除將、火將各讀你兩件事，正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他們讀什麼寫在名字底下，他們看到的你也看得到（「牌局細節」的紀錄裡「你出過」那行）。你連續兩次照同一個破綻剋他，他就會反過來釣你：照舊喊，卻出剋你的牌。脫將半血後倒數三回合要逃，除將半血時求和一次，火將在你升風聲後一定出攻加碼，影子拿你牌組的複本跟你打。</li>
+<li>升級：強化你用面（數字 +3，千術改成不升風聲），或削弱敵用面（他用時減半，千術直接沒效果）。每張牌只能升級一次。</li>
+<li>新牌分六路：爆發、暗算、控場、陷阱、吹牛、加碼，每次拿新牌只出其中三路。同一路收滿 3 張就成套：爆發每張攻 +3 傷害；暗算每場第一次千術不升風聲、他開局中毒 3 層；控場開局風聲 −1、守回血多 3；陷阱你的埋伏每個多 4 傷害。吹牛、加碼、陷阱這三路是流派：牌組裡每張這路的牌，讓你每場開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2（不用收滿 3 張）。陷阱這路的三張：絆索（就算被剋也留下埋伏）、連環扣（他踩中埋伏時每個多算一次）、引蛇（喊「守」打它不算吹牛，他出「陷」想剋你就多埋 1 個）。這些牌他也可能抽到，用朱紅那面埋伏你。</li>
+<li>底氣（吹牛流）：你喊的跟你出的不一樣，而且你剋到他，就是吹牛成功，底氣 +1（最多 5，每場歸零）；互不相剋不加。虛張（攻）：吹牛成功時再加底氣 ×2 傷害。面不改色（守）：打出就加 1 底氣，下次吹牛被拆穿不升風聲。注意兩邊不一樣：你吹牛被拆穿是升風聲，他吹牛被你拆穿是扣他 4 生命，所以他用面不改色時是免掉那 4 生命。空城計（千術）：造成底氣 ×4 傷害，底氣歸零。底氣越高，他越不信你喊的牌，越常出跟你喊的同一類。他抽到虛張時也比較常吹牛。</li>
+<li>籌碼（加碼流）：加碼又剋到他，籌碼 +1；加碼被他剋，籌碼 −1；互不相剋不變（最多 5，每場歸零）。梭哈（攻）：加碼又剋到他，就花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後就算互不相剋也拿 1 籌碼。用千術時，可以付 1 個籌碼代替風聲 +1。你籌碼越多，他越常出跟你喊的同一類，想打成平手。他抽到梭哈又有籌碼時，比較敢加碼。</li>
+<li>第一場扒手是教學局，他只有 18 生命。按住任何一張牌左右拖，可以翻面看敵用。</li>
+
+</ol></details></div><button class="btn pri" id="go">開始</button></div></div>
+<script>
+const QD=(()=>{
+// ---------- 暗牌＋喊牌 engine (v13) ----------
+let rnd=Math.random;
+const CAT={a:'攻',d:'守',t:'陷',s:'術'};
+const CATN={a:'攻擊',d:'防禦',t:'陷阱',s:'千術'};
+const BEAT={d:'a',t:'d',a:'t'}; // key beats value
+const beats=(x,y)=>BEAT[x]===y;
+const counter=y=>Object.keys(BEAT).find(x=>BEAT[x]===y);
+const CFG={truceSilver:30,truceWind:2,escSilver:20,escN:3,baitBet:.3,huoBet:1,qiAtk:3,qiMode:1,qiW:.65,qiCalm:1,qiStart:0,tieSilver:5,readMul:27,handP:4,habPow:3,reactDet:1,eHp:1.2,deep:1,dmul:1,peekTie:1,chipMax:5,chipTie:.05,gallMax:5,xuMul:2,kongMul:4,gallDistrust:.15,gallReact:.08,amb:5,ambMax:3,ambClear:1,ambWin:0,startMax:2,setM:4,lean:1,avoid:1,hp:40,bet:8,betMul:2,windMax:3,windDmg:10,hand:3,refl:0.5,truthBonus:4,jiuding:6,hexiP:1.25,hexiE:1,fsDmg:3,jdMul:1.5,sjLose:15,sjWin:10,msDmg:5,up:3,glove:2,setB:3,setC:3,setTpo:3,rage:3,rageEvery:8};
+const TRUTH={pa:.8,da:.95,yao:.85,lao:.6,boss:.45},REACT={pa:.9,da:.7,yao:.6,lao:.8,boss:.15};
+// face fields: dmg, po, blk, heal (on 攻 = heal when it hits), trap, self, calm, stir, trick
+// r: route for run cards (b 爆發 / t 千術 / c 控場), bait: dangerous card
+const K={
+ quan:{name:'拳腳',c:'a',o:'p',you:{dmg:6},foe:{dmg:5}},
+ du:{name:'毒刃',c:'a',o:'p',you:{dmg:3,po:3},foe:{dmg:3}},
+ jing:{name:'鏡盾',c:'d',o:'p',you:{blk:8},foe:{blk:8}},
+ jie:{name:'借刀',c:'t',o:'p',you:{trap:7},foe:{trap:5}},
+ er:{name:'餌',c:'t',o:'p',you:{trap:5},foe:{trap:2}},
+ kan:{name:'看破',c:'s',o:'p',you:{trick:'peek'},foe:{trick:'peek'}},
+ duan:{name:'斷魂刀',c:'a',o:'p',r:'b',you:{dmg:10},foe:{dmg:8}},
+ tgj:{name:'透骨釘',c:'a',o:'p',r:'b',you:{dmg:8,po:1},foe:{dmg:4}},
+ zui:{name:'孤注一擲',c:'a',o:'p',r:'b',you:{dmg:14},foe:{dmg:11}},
+ xue:{name:'血契',c:'a',o:'p',r:'b',you:{dmg:12,self:3},foe:{dmg:6}},
+ xian:{name:'對賭',c:'t',o:'p',r:'t',you:{trap:9},foe:{trap:6}},
+ jili:{name:'鐵蒺藜',c:'t',o:'p',r:'t',you:{trap:5,po:2},foe:{trap:4}},
+ thr:{name:'偷天換日',c:'s',o:'p',r:'t',you:{trick:'swap'},foe:{trick:'swap'}},
+ sq:{name:'順手牽羊',c:'s',o:'p',r:'t',you:{trick:'steal'},foe:{trick:'steal'}},
+ mi:{name:'迷香',c:'d',o:'p',r:'c',you:{blk:7,calm:1},foe:{blk:5}},
+ tbs:{name:'鐵布衫',c:'d',o:'p',r:'c',you:{blk:6,heal:4,calm:1},foe:{blk:6,heal:3}},
+ xi:{name:'吸星',c:'a',o:'p',r:'c',you:{dmg:6,heal:4},foe:{dmg:4,heal:3}},
+ ban:{name:'絆索',c:'t',o:'p',r:'m',you:{trap:9,lay:1},foe:{trap:1,lay:1}},
+ lian:{name:'連環扣',c:'t',o:'p',r:'m',you:{trap:11,chain:1},foe:{trap:2,chain:1}},
+ yin:{name:'引蛇',c:'t',o:'p',r:'m',you:{trap:10,lure:1},foe:{trap:2,lure:1}},
+ xu:{name:'虛張',c:'a',o:'p',r:'g',you:{dmg:5,bluff:2},foe:{dmg:4,bluff:1}},
+ mian:{name:'面不改色',c:'d',o:'p',r:'g',you:{blk:6,nerve:1},foe:{blk:5,nerve:1}},
+ kong:{name:'空城計',c:'s',o:'p',r:'g',you:{trick:'kong'},foe:{trick:'kong'}},
+ suo:{name:'梭哈',c:'a',o:'p',r:'k',you:{dmg:7,allin:3},foe:{dmg:4,allin:3}},
+ dui:{name:'對沖',c:'d',o:'p',r:'k',you:{blk:9,hedge:4},foe:{blk:5,hedge:4}},
+ chou:{name:'抽水',c:'t',o:'p',r:'k',you:{trap:7,rake:1},foe:{trap:3,rake:1}},
+ jc:{name:'金蟬脫殼',c:'s',o:'p',r:'c',you:{trick:'shield'},foe:{trick:'shield'}},
+  tlw:{name:'天羅地網',c:'t',o:'p',r:'m',lock:1,you:{trap:8,lay:1,po:2},foe:{trap:2,lay:1}},
+ tiez:{name:'鐵嘴',c:'d',o:'p',r:'g',lock:1,you:{blk:7,bluff:1},foe:{blk:5,bluff:1}},
+ fanb:{name:'翻本',c:'d',o:'p',r:'k',lock:1,you:{blk:7,rake:1},foe:{blk:5,rake:1}},
+ pozhan:{name:'破綻',c:'a',o:'p',fixed:1,you:{dmg:0},foe:{dmg:10}},
+ hu:{name:'虎頭鍘',c:'a',o:'p',bait:1,you:{dmg:12},foe:{dmg:12}},
+ huo:{name:'火藥桶',c:'a',o:'p',bait:1,you:{dmg:10,stir:1},foe:{dmg:10,stir:1}},
+ jin:{name:'金元寶',c:'d',o:'p',bait:1,you:{blk:2,heal:6},foe:{blk:2,heal:12}},
+ dao:{name:'短刀',c:'a',o:'e',you:{dmg:4},foe:{dmg:7}},
+ shai:{name:'灌鉛骰',c:'a',o:'e',you:{dmg:5},foe:{dmg:9}},
+ gun:{name:'棍棒',c:'a',o:'e',you:{dmg:5},foe:{dmg:8}},
+ dun:{name:'藤牌',c:'d',o:'e',you:{blk:5},foe:{blk:9}},
+ zhen:{name:'銀針',c:'t',o:'e',you:{trap:4},foe:{trap:8}},
+ yao:{name:'回春散',c:'d',o:'e',you:{blk:4,heal:3},foe:{blk:6,heal:8}},
+ tou:{name:'千里眼',c:'s',o:'e',you:{trick:'peek'},foe:{trick:'peek'}},
+ huoq:{name:'火拳',c:'a',o:'e',you:{dmg:9,stir:1},foe:{dmg:12}},
+ tian:{name:'甜言蜜語',c:'s',o:'e',you:{trick:'sweet'},foe:{trick:'sweet'}},
+};
+// ---------- 卡牌深化（草稿）：剋到 w / 打平 t / 被剋 l 的附帶。只在 CFG.deep 時生效 ----------
+const DEEP={
+ quan:{you:{t:{dmg:2}},foe:{t:{dmg:2}}},
+ du:{you:{w:{po:2}},foe:{w:{po:1}}},
+ duan:{you:{w:{dmg:3,chainW:5,chainNL:1}},foe:{w:{dmg:2,chainW:4,chainNL:1}}},
+ zui:{you:{w:{dmg:5},l:{self:5}},foe:{w:{dmg:3},l:{self:4}}},
+ tgj:{you:{l:{poO:3}},foe:{l:{poO:1}}},
+ xue:{you:{l:{nAtk:6}},foe:{l:{nAtk:2}}},
+ xi:{you:{t:{heal:3}},foe:{t:{heal:2}}},
+ dao:{you:{t:{dmg:2}},foe:{t:{dmg:2}}},
+ shai:{you:{w:{dmg:2}},foe:{w:{dmg:3}}},
+ gun:{you:{l:{nAtk:2}},foe:{l:{nAtk:2}}},
+ jing:{you:{w:{rfull:.75}},foe:{w:{rfull:.75}}},
+ mi:{you:{t:{nPeek:1}},foe:{t:{nPeek:1}}},
+ tbs:{you:{l:{nMul:1}},foe:{l:{nMul:1}}},
+ mian:{you:{t:{gall:1}},foe:{t:{gall:1}}},
+ dun:{you:{t:{nBlk:2}},foe:{t:{nBlk:3}}},
+ yao:{you:{l:{healHalf:1}},foe:{l:{healHalf:1}}},
+ jie:{you:{w:{trap:3}},foe:{w:{trap:2}}},
+ er:{you:{l:{hurtO:4}},foe:{l:{hurtO:1}}},
+ xian:{you:{t:{steal:1}},foe:{}},
+ jili:{you:{w:{po:2}},foe:{w:{po:2}}},
+ tlw:{you:{w:{trap:3},t:{poO:2}},foe:{w:{trap:2}}},
+ tiez:{you:{w:{nAtk:3},t:{gall:1}},foe:{t:{gall:1}}},
+ fanb:{you:{t:{heal:2},l:{nBlk:4}},foe:{l:{nBlk:2}}},
+ zhen:{you:{w:{po:1}},foe:{w:{po:2}}},
+};
+const RES={w:'剋到',t:'打平',l:'被剋'};
+// 一條附帶的短句。side 'p' = 你用那面（你是出牌的人），'e' = 敵用那面（他是出牌的人）
+function rdesc(x,side){const P=side==='p',me=P?'你':'他',ot=P?'他':'你',o=[];
+ if(x.dmg)o.push(`多打 ${x.dmg}`+(x.chainW?`；上一手沒被剋就改多打 ${x.chainW}`:''));
+ if(x.trap)o.push(`多打 ${x.trap}`);if(x.po)o.push(`${ot}再中毒 ${x.po} 層`);if(x.heal)o.push(`多回 ${x.heal}`);
+ if(x.self)o.push(`${me}多失去 ${x.self}`);if(x.rfull)o.push(`改成擋下的${x.rfull>=1?'全部':'四分之三'}反彈`);
+ if(x.healHalf)o.push('還是回一半');if(x.poO)o.push(`${ot}還是中毒 ${x.poO} 層`);if(x.hurtO)o.push(`${ot}也受 ${x.hurtO}`);
+ if(x.nAtk)o.push(`${me}下一手出攻多打 ${x.nAtk}`);if(x.nBlk)o.push(`${me}下一手出守多擋 ${x.nBlk}`);if(x.nMul)o.push(`${me}下一手效果 ×1.5`);
+ if(x.nPeek)o.push(P?'下一手你先看到他蓋的類別':'下一手他先看到你蓋的類別');if(x.steal)o.push(P?'拿走他一張手牌':'他拿走你一張手牌');if(x.gall)o.push(`${me}底氣再 +${x.gall}`);
+ return o.join('，')}
+function riders(k,side){if(!CFG.deep)return[];const D=(QD.DEEPX||DEEP)[k];const d=D&&D[side==='p'?'you':'foe'];if(!d)return[];return['w','t','l'].filter(r=>d[r]).map(r=>[r,rdesc(d[r],side)])}
+const DS=(x,o)=>{const D={...DEEP};for(const k in o)D[k]=o[k];return D};
+const NUMS=['dmg','po','blk','heal','trap','self'];
+function face(k,side,u){const f={...K[k][side==='p'?'you':'foe']};
+ if(side==='p'&&u==='+'){if(f.trick)f.free=1;else{let n=0;for(const x of['dmg','blk','trap'])if(f[x]){f[x]+=CFG.up;n++}if(!n&&f.heal)f.heal+=CFG.up}}
+ if(side==='e'&&u==='-'){for(const x of NUMS)if(f[x])f[x]=Math.floor(f[x]/2);if(f.trick)f.dud=1}
+ return f}
+const TRICK={kong:`造成你底氣 ×${CFG.kongMul} 的傷害，底氣歸零`,peek:'看破他這回合先蓋的牌是哪一類；這回合打平就補抽一張',swap:'亮牌後如果被剋，自動換成手上能剋回去的牌',steal:'從他手上隨機拿走 1 張牌',shield:'這回合如果被剋，他的牌對你沒效果，加碼也不賠',sweet:`他下回合只拿 ${2} 張牌`};
+const ETRICK={kong:`造成他底氣 ×${CFG.kongMul} 的傷害，他的底氣歸零`,peek:'他先看你蓋的是哪一類，再出剋你的牌；打平他補抽一張',swap:'他亮牌後如果被你剋，會換成手上能剋你的牌',steal:'他從你手上隨機拿走 1 張牌',shield:'這回合如果被你剋，你的牌對他沒效果',sweet:`你下回合只拿 ${3} 張牌`};
+function text(k,side,u,mode){const d=K[k],f=face(k,side,u),c=d.c;const R=mode==='base'?[]:riders(k,side).map(([r,t])=>`${RES[r]}：${t}`);
+ if(f.trick){if(side==='p')return`千術（${f.free?'不升風聲':'風聲 +1'}）：${TRICK[f.trick]}`;return f.dud?'他用了也沒效果':ETRICK[f.trick]}
+ const o=[];
+ if(side==='p'){
+  if(f.dmg)o.push(`造成 ${f.dmg} 傷害`);if(f.po)o.push(c==='t'?`踩中再讓他中毒 ${f.po} 層`:`他沒出「守」就中毒 ${f.po} 層`);if(f.blk)o.push(`擋 ${f.blk}，擋下的一半反彈`);
+  if(f.heal)o.push(c==='a'?`打中就回 ${f.heal} 生命`:`他沒出「陷」就回 ${f.heal} 生命`);if(f.trap)o.unshift(`他出「守」就受 ${f.trap} 傷害`);
+  if(f.self)o.push(`你失去 ${f.self} 生命`);if(f.calm)o.push('風聲 −1');if(f.stir)o.push('風聲 +1');
+  if(f.lay)o.push('就算被剋也留下 1 個埋伏');if(f.chain)o.push('這回合他踩中埋伏時，你每個埋伏多算一次');if(f.lure)o.push('喊「守」打這張不算吹牛；他若出「陷」想剋你，多留 1 個埋伏');
+  if(f.bluff)o.push(`喊別的類別又剋到他，再加底氣 ×${f.bluff} 傷害`);if(f.nerve)o.push('打出就加 1 底氣；下次吹牛被拆穿不升風聲');
+  if(f.allin)o.push(`加碼又剋到他，就花光籌碼，每個多打 ${f.allin}`);if(f.hedge)o.push(`加碼被剋只賠 ${f.hedge}`);if(f.rake)o.push('加碼後就算互不相剋也拿 1 籌碼');
+ }else{
+  if(f.dmg)o.push(`對你造成 ${f.dmg} 傷害`);if(f.po)o.push(c==='t'?`踩中再讓你中毒 ${f.po} 層`:`你沒出「守」就中毒 ${f.po} 層`);if(f.blk)o.push(`他擋 ${f.blk}，擋下的一半反彈`);
+  if(f.heal)o.push(c==='a'?`打中就回 ${f.heal} 生命`:`你沒出「陷」他就回 ${f.heal} 生命`);if(f.trap)o.unshift(`你出「守」就受 ${f.trap} 傷害`);
+  if(f.stir)o.push('風聲 +1');
+  if(f.lay)o.push('就算被剋也留下 1 個埋伏');if(f.chain)o.push('這回合你踩中埋伏時，他每個埋伏多算一次');if(f.lure)o.push('他喊「守」打這張不算吹牛；你若出「陷」，他多留 1 個埋伏');
+  if(f.bluff)o.push(`他喊別的類別又剋到你，再加他的底氣 ×${f.bluff} 傷害；他拿著這張時比較常吹牛`);if(f.nerve)o.push('他打出就加 1 底氣；他下次吹牛被拆穿不扣生命');
+  if(f.allin)o.push(`他加碼又剋到你，就花光他的籌碼，每個多打 ${f.allin}；他拿著這張時比較敢加碼`);if(f.hedge)o.push(`他加碼被剋只賠 ${f.hedge}`);if(f.rake)o.push('他加碼後就算互不相剋也拿 1 籌碼');
+ }
+ const b=o.join('，')||'沒有效果';return R.length?b+'。'+R.join('。'):b;}
+const DECK=['quan','quan','du','du','duan','jing','jing','tbs','xian','jie','kan','thr'];
+const FOE={
+ pa:{name:'扒手',hp:28,cards:['dao','dao','shai','zhen'],ai:'pa',
+  pool:['pa1','pa2','pa3'],habit:'急躁，手腳快。',shoutHabit:'喊牌多半說真話。'},
+ da:{name:'打手',hp:31,cards:['gun','gun','dun','yao'],ai:'da',
+  pool:['da1','da2','da3'],habit:'老實，力氣大。',shoutHabit:'喊牌幾乎都說真話。'},
+ yao:{name:'藥師',hp:35,cards:['yao','yao','zhen','zhen'],ai:'yao',
+  pool:['yao1','yao2','yao3'],habit:'保守，會用毒。',shoutHabit:'喊牌多半說真話。'},
+ lao:{name:'老千',hp:34,cards:['zhen','shai','tou','dao'],ai:'lao',
+  pool:['lao1','lao2','lao3'],habit:'奸巧，滿嘴跑馬。',shoutHabit:'喊牌常常吹牛，你喊什麼他也常反著想。'},
+ boss:{name:'賭坊老闆',hp:50,cards:['shai','shai','tou','yao'],ai:'boss',boss:1,
+  pool:['boss1','boss2','boss3'],habit:'沉得住氣，手上最多的那一類是他的明牌。',shoutHabit:'喊牌常常吹牛；他信不信你喊的，要看你之前老不老實。'},
+ // v24 千門八將. tier 2 = act 2 (reads one thing), 3 = act 3 (reads two), 4 = 正將／影子 (reads everything)
+ feng:{name:'風將',hp:42,cards:['dun','zhen','zhen','shai'],ai:'feng',tier:2,pool:['feng1','feng2','feng3'],read:'讀你這一場出過哪些類別。',habit:'耳目靈通，記得你每一手。',shoutHabit:'從不喊牌，也不理你喊什麼。'},
+ yaoj:{name:'謠將',hp:44,cards:['dao','dao','yao','zhen'],ai:'yaoj',tier:2,liar:1,pool:['yaoj1','yaoj2','yaoj3'],read:'讀你喊的牌。',habit:'專放消息，專聽消息。',shoutHabit:'他喊的牌一定是假的；謊話被拆穿也不扣他生命。'},
+ fan:{name:'反將',hp:40,cards:['gun','dun','zhen','shai'],ai:'fan',tier:2,pool:['fan1','fan2','fan3'],read:'讀你手上各類有幾張。',habit:'看你的牌下菜。',shoutHabit:'永遠喊你手上最多的那一類。'},
+ ti:{name:'提將',hp:58,cards:['zhen','zhen','dun','yao'],ai:'ti',tier:2,boss:1,amb0:2,pool:['ti1','ti2','ti3'],read:'讀你什麼時候加碼。',habit:'開局就埋好兩個伏，半血再補一個。',shoutHabit:'喊牌一半真一半假；你喊的，他看你老不老實再決定信不信。'},
+ tuo:{name:'脫將',hp:44,cards:['dao','dao','dun','yao'],ai:'tuo',tier:3,esc:1,pool:['tuo1','tuo2','tuo3'],read:'讀上一手誰剋誰，還有雙方血量。',habit:'打不贏就跑：半血後倒數三回合，沒打倒他就帶著你 20 兩溜走。',shoutHabit:'喊牌多半說真話。'},
+ chu:{name:'除將',hp:46,cards:['dun','dun','yao','shai'],ai:'chu',tier:3,truce:1,pool:['chu1','chu2','chu3'],read:'讀你的血量和風聲。',habit:'半血時會開口求和一次。',shoutHabit:'喊牌多半說真話。'},
+ huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手一定出「攻」並加碼。',shoutHabit:'從不喊牌。'},
+ zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'喊牌一直是真的，直到收網那一手。'},
+ ying:{name:'影子',hp:75,cards:[],ai:'ying',tier:4,boss:1,shadow:1,fixed:1,pool:['ying1','ying2'],read:'什麼都讀：你出過的、上一手、你喊的、你加碼的。',habit:'拿你牌組的複本跟你打；半血後反著學你。',shoutHabit:'你多老實他就多老實；半血後反過來。'},
+};
+const TELL={y:'他用指節敲了兩下桌面。',n:'他神色如常，慢慢喝了口茶。'};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// o: {deck:[{k,u}], hp, max, wind, relics:[], set, ehp}
+function create(fk,o){o=o||{};const F=FOE[fk];const ehp=Math.round((o.ehp||F.hp)*(o.tut?1:(CFG.eHp||1)));
+ const deck=(o.deck||DECK.map(k=>({k,u:null}))).map(c=>({k:c.k,u:c.u||null}));
+ const rel=o.relics||[];
+ const S={F,fk,ai:F.ai,name:F.name,hp:{p:o.hp??CFG.hp,e:ehp},max:{p:o.max??CFG.hp,e:ehp},po:{p:0,e:0},wind:o.wind||0,round:0,
+  draw:shuffle(deck.concat(F.shadow?deck.map(c=>({k:c.k,u:c.u,sh:1})):F.cards.concat(o.extraE?F.cards.slice(0,o.extraE):[]).map(k=>({k,u:null}))).map((c,id)=>({id,k:c.k,u:c.u,sh:c.sh||0}))),disc:[],hand:{p:[],e:[]},log:[],phase:null,over:null,
+  cover:{p:null,e:null},bet:{p:false,e:false},peek:{p:false,e:false},swap:{p:false,e:false},shield:{p:false,e:false},trickUsed:false,last:null,hist:[],
+  shoutOn:true,shout:{p:null,e:null},rec:{p:{n:0,t:0},e:{n:0,t:0}},ePlan:null,tut:!!o.tut,hab:null,habSw:o.noSw?1:0,post:null,_lik:null,rel,set:o.set||null,freeTricks:0,lost:0,rage:0,tell:null,bossPlan:null,amb:{p:0,e:0},gall:{p:0,e:0},nerve:{p:0,e:0},chip:{p:0,e:0},carry:{p:{},e:{}},dstat:null,pmem:o.pmem||null,hero:o.hero||null,silver0:o.silver||0,windFloor:o.windFloor||0,reshuf:!!o.reshuf,hideHab:!!o.hideHab,silverGain:0,eat:{n:0,y:null},fol:0,baitEaten:0,huoQ:0,huoQs:0,huoEat:0,esc:0,lim:{p:0,e:0},aside:{p:[],e:[]}};
+ if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.hab=o.hab||(S.tut||F.fixed?F.pool[0]:F.pool[Math.floor(rnd()*F.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主級的對手：開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出「守」就全踩中。`,'bad')}S.post={};F.pool.forEach(h=>S.post[h]=1/F.pool.length);
+ S.handN=(CFG.handP||CFG.hand)+(rel.includes('xiu')?1:0);
+ if(rel.includes('qian'))S.freeTricks++;
+ if(S.set==='t'){S.freeTricks++;S.po.e+=CFG.setTpo;log(S,`暗算成套：${S.name}開局中毒 ${CFG.setTpo} 層。`,'sys')}
+ {const st=o.start||{},n=x=>Math.min(CFG.startMax,st[x]||0);S.gall.p=n('g');S.chip.p=n('k');S.amb.p=Math.min(CFG.ambMax,n('m'));const t=[S.gall.p?`${S.gall.p} 點底氣`:'',S.chip.p?`${S.chip.p} 個籌碼`:'',S.amb.p?`${S.amb.p} 個埋伏`:''].filter(Boolean);if(t.length)log(S,`你牌組裡的流派牌讓你開局就有 ${t.join('、')}。`,'sys')}
+ if(S.set==='c'&&S.wind>0){S.wind--;log(S,`控場成套：風聲降到 ${S.wind}。`,'sys')}
+ for(let i=0;i<S.handN;i++)draw(S,'p');for(let i=0;i<CFG.hand;i++)draw(S,'e');
+ startRound(S);return S;}
+function log(S,t,c){S.log.push({t,c:c||''})}
+function draw(S,s){if(!S.draw.length){if(!S.disc.length)return null;S.draw=shuffle(S.disc);S.disc=[];log(S,'牌堆抽完了，棄牌洗回去。','sys')}let c=S.draw.pop();if(s==="e"&&QD.drawHook)c=QD.drawHook(S,c);S.hand[s].push(c);return c}
+const NM=(S,s)=>s==='p'?'你':S.name;
+function hurt(S,s,n){if(n<=0)return 0;S.hp[s]=Math.max(0,S.hp[s]-n);
+ if(s==='p'&&S.rel.includes('xuegu')){S.lost+=n;while(S.lost>=CFG.rageEvery){S.lost-=CFG.rageEvery;S.rage+=CFG.rage}}
+ return n}
+function heal(S,s,n){const h=Math.max(0,Math.min(n,S.max[s]-S.hp[s]));S.hp[s]+=h;return h}
+function checkOver(S){if(S.over)return true;if(S.hp.p<=0||S.hp.e<=0){S.over={winner:S.hp.e<=0&&S.hp.p>0?'p':'e'};S.phase='over';log(S,S.over.winner==='p'?`你贏了${S.name}。`:`你被${S.name}打倒了。`,'sys');return true}return false}
+function windUp(S){S.wind++;if(S.F.huo){S.huoQ++;log(S,`火將聽到風聲：他下一手一定出「攻」並加碼。`,'bad')}let t=`風聲 ${S.wind}／${CFG.windMax}`;if(S.wind>=CFG.windMax){S.wind=S.windFloor||0;if(S.rel.includes('fengsheng')){S.windX=1;if(CFG.fsDmg)hurt(S,'p',CFG.fsDmg);t+=`，風聲滿了。風生水起：火將只打你 ${CFG.fsDmg}，你下一手效果兩倍`}else{const dm=S.rel.includes('menshen')&&!S.msUsed?(S.msUsed=1,CFG.msDmg):CFG.windDmg;hurt(S,'p',dm);t+=`，風聲滿了，火將出手，你失去 ${dm} 生命${dm<CFG.windDmg?'（門神擋了一半）':''}`}}log(S,t,'wind');checkOver(S)}
+function calm(S){if(S.wind>0){S.wind--;log(S,`風聲降到 ${S.wind}／${CFG.windMax}`,'sys')}}
+const handCats=h=>h.filter(c=>K[c.k].c!=='s').map(c=>K[c.k].c);
+function bossRead(S){ // public: his most common cat (明牌) and the cat that beats your counter to it
+ const cs=handCats(S.hand.e);if(!cs.length)return{m:null,tgt:null};const cnt={};cs.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ const m=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||'adt'.indexOf(a)-'adt'.indexOf(b))[0];
+ const px=handCats(S.hand.p).includes(counter(m))?counter(m):null;const tgt=px&&cs.includes(counter(px))?counter(px):null;return{m,tgt}}
+function startRound(S){
+ if(checkOver(S))return;
+ S.round++;S.cover={p:null,e:null};S.bet={p:false,e:false};S.peek={p:false,e:false};S.swap={p:false,e:false};S.shield={p:false,e:false};S.trickUsed=false;S.eCommitted=false;S.last=null;S.tell=null;S.bossPlan=null;
+ for(const s of['p','e'])if(S.po[s]){hurt(S,s,S.po[s]);log(S,`${NM(S,s)}中毒，失去 ${S.po[s]} 生命。`,'po');S.po[s]--}
+ if(checkOver(S))return;
+ habCheck(S);S.huoQs=S.huoQ;
+ for(const s of['p','e'])if(S.lim[s]){const n=S.lim[s];S.lim[s]=0;while(S.hand[s].length>n){const j=Math.floor(rnd()*S.hand[s].length);S.aside[s].push(S.hand[s].splice(j,1)[0])}if(S.aside[s].length)log(S,s==='p'?`甜言蜜語：這回合你只拿 ${n} 張牌。`:`甜言蜜語：這回合${S.name}只拿 ${n} 張牌。`,s==='p'?'bad':'good')}
+ if(S.F.truce&&!S.truceAsk&&S.hp.e>0&&S.hp.e<=S.max.e/2){S.truceAsk=1;S.phase='truce';log(S,`${S.name}開口求和：「到此為止，給你 ${CFG.truceSilver} 兩，風聲我替你壓下 ${CFG.truceWind} 點。」接受就結束這場，但沒有牌和遺物可拿。`,'tell');return}
+ contRound(S)}
+function truce(S,yes){if(S.phase!=='truce')return false;if(yes){S.over={winner:'truce'};S.phase='over';log(S,`你接受了${S.name}的求和。`,'sys')}else{log(S,`你拒絕求和，${S.name}只好繼續。`,'sys');contRound(S)}return true}
+function contRound(S){
+ // enemy trick
+ const allS=S.hand.e.every(c=>K[c.k].c==='s');const ti=S.hand.e.findIndex(c=>K[c.k].c==='s'&&!(face(c.k,'e',c.u).trick==='kong'&&S.gall.e<2&&!allS));
+ if(ti>=0&&eWantsTrick(S)){const c=S.hand.e.splice(ti,1)[0];S.disc.push(c);const f=face(c.k,c.sh?'p':'e',c.u);
+  if(f.dud)log(S,`${S.name}用了千術「${K[c.k].name}」，可是這張被你削弱過，沒有效果。`,'etrick');
+  else{log(S,`${S.name}用了千術「${K[c.k].name}」：${ETRICK[f.trick]}。`,'etrick');doTrick(S,'e',f.trick)}
+  if(c.sh)S.disc.pop();
+  if(K[c.k].o==='p'&&!c.sh&&S.rel.includes('glove')){hurt(S,'e',CFG.glove);log(S,`倒刺手套：${S.name}用了你的牌，失去 ${CFG.glove} 生命。`,'good')}
+  draw(S,'e');if(checkOver(S))return}
+ if(S.ai==='boss'){if(HAB[S.hab].tell){const{m,tgt}=bossRead(S);const bluff=!!tgt&&rnd()<.5;S.bossPlan=bluff?tgt:m;S.tell=rnd()<(bluff?.8:.2)}else S.tell=rnd()<.4;log(S,'賭坊老闆：'+(S.tell?TELL.y:TELL.n),'tell')}
+ S.shout={p:null,e:null};S.ePlan=null;S._lik=null;S.miPeek={p:false,e:false};
+ if(CFG.deep&&S.carry.e.nPeek){S.peek.e=true;S.miPeek.e=true;log(S,`${S.name}上一手打平看出了門道，這回合先看你蓋的類別。`,'peek')}
+ S.peekI=(S.hero==='shen'||(S.round===1&&S.rel.includes('laohua')))&&S.hand.e.length?Math.floor(rnd()*S.hand.e.length):-1;
+ const w=planD(S,S.hab,true);S.ePlan=pickC(w);S.phase='shout';
+}
+function eWantsTrick(S){if(!S.hand.e.some(c=>K[c.k].c!=='s'))return true;return S.ai==='boss'||S.ai==='lao'?rnd()<.7:rnd()<.5}
+function doTrick(S,s,tr){const o=s==='p'?'e':'p';
+ if(tr==='peek'){S.peek[s]=true;if(s==='p'){if(!S.peek.e){eCover(S);S.eCommitted=true;log(S,S.cover.e.k?`${S.name}先蓋了一張「${CAT[K[S.cover.e.k].c]}」。`:`${S.name}手上只有千術，只能空手。`,'peek')}else log(S,`可是${S.name}也在看你，兩邊互相看破，誰也沒佔到便宜。`,'peek')}}
+ else if(tr==='kong'){const n=S.gall[s]*CFG.kongMul;S.gall[s]=0;if(n){hurt(S,o,n);log(S,s==='p'?`空城計：你把底氣全押上，${S.name}受 ${n} 傷害，你的底氣歸零。`:`${S.name}用空城計把底氣全押上，你受 ${n} 傷害，他的底氣歸零。`,s==='p'?'good':'bad');checkOver(S)}else log(S,s==='p'?'空城計：你還沒有底氣，這次沒有效果。':`${S.name}用空城計，可是他沒有底氣，沒有效果。`,'sys')}
+ else if(tr==='swap')S.swap[s]=true;
+ else if(tr==='sweet'){S.lim[o]=s==='p'?2:3;log(S,s==='p'?`甜言蜜語：${S.name}下回合只拿 2 張牌。`:`${S.name}的甜言蜜語：你下回合只拿 3 張牌。`,s==='p'?'ptrick':'etrick')}
+ else if(tr==='shield')S.shield[s]=true;
+ else if(tr==='steal'){const h=S.hand[o];if(!h.length){log(S,`${NM(S,o)}手上沒牌可拿。`,'sys');return}const j=Math.floor(rnd()*h.length);const c=h.splice(j,1)[0];S.hand[s].push(c);
+  log(S,s==='p'?`你從${S.name}手上拿走「${K[c.k].name}」（${CAT[K[c.k].c]}）。`:`${S.name}從你手上拿走「${K[c.k].name}」（${CAT[K[c.k].c]}）。`,s==='p'?'ptrick':'etrick');
+  if(s==='p'&&S.eCommitted&&S.cover.e===c)S.eCommitted=false}}
+// ---------- tricks (player) ----------
+function trickCost(S,c){return face(c.k,'p',c.u).free||S.freeTricks>0?0:1}
+function canTrick(S,i){const c=S.hand.p[i];return S.phase==='cover'&&!S.trickUsed&&c&&K[c.k].c==='s'}
+function useTrick(S,i,pay){if(!canTrick(S,i))return false;const c=S.hand.p.splice(i,1)[0];if(!c.sh)S.disc.push(c);S.trickUsed=true;const f=face(c.k,'p',c.u);
+ const free=f.free?1:S.freeTricks>0?(S.freeTricks--,2):pay==='chip'&&S.chip.p>0?(S.chip.p--,3):0;
+ log(S,`你用了千術「${K[c.k].name}」${free===1?'（升級過，不升風聲）':free===2?'（這次不升風聲）':free===3?`（付 1 個籌碼，不升風聲；還剩 ${S.chip.p} 個）`:''}。`,'ptrick');
+ doTrick(S,'p',f.trick);
+ draw(S,'p');if(!free)windUp(S);return true}
+// ---------- enemy AI: habits ----------
+// each enemy has a pool of 3 habits; one is drawn per fight and, at half HP, it silently switches to another.
+const lastH=S=>S.hist[S.hist.length-1];
+const HAB={
+ pa1:{n:'出「攻」時很愛加碼',truth:.8,react:{k:'bel',p:.5},bet:(S,c)=>c==='a'?.8:.1,w:(S,c)=>c==='a'?3:1},
+ pa2:{n:'愛連出同一類',truth:.8,react:{k:'bel',p:.3},bet:()=>.3,w:(S,c)=>{const h=lastH(S);return h&&h.ec?(c===h.ec?8:1):(c==='a'?2:1)}},
+ pa3:{n:'被剋了一定換一類，沒被剋就照舊',truth:.8,react:{k:'bel',p:.3},bet:()=>.3,w:(S,c)=>{const h=lastH(S);if(!h||!h.ec)return c==='a'?2:1;return h.pc&&beats(h.pc,h.ec)?(c===h.ec?.02:1):(c===h.ec?5:1)}},
+ da1:{n:'硬攻到底',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>c==='a'?8:1},
+ da2:{n:'受了傷就改出「守」',truth:.95,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.eHurt?(c==='d'?8:1):(c==='a'?4:1)}},
+ da3:{n:'把你喊的當真，專出剋你喊的那類',truth:.95,react:{k:'ctr',p:.9},bet:()=>.15,w:(S,c)=>c==='a'?2:1},
+ yao1:{n:'愛下陷阱',truth:.85,react:{k:'bel',p:.3},bet:()=>.15,w:(S,c)=>c==='t'?5:1},
+ yao2:{n:'學你上一手',truth:.85,react:{k:'bel',p:.2},bet:()=>.15,w:(S,c)=>{const h=lastH(S);return h&&h.pc?(c===h.pc?8:1):1}},
+ yao3:{n:'你喊「守」，他就出「陷」',truth:.85,react:{k:'yaoD',p:.3},bet:()=>.15,w:(S,c)=>c==='d'?3:1},
+ lao1:{n:'愛吹牛',truth:.25,react:{k:'bel',p:.5},bet:()=>.4,w:(S,c)=>c==='t'&&handCats(S.hand.p).includes('d')?3:1},
+ lao2:{n:'喊的牌，正好被他出的那類剋',truth:'opp',react:{k:'bel',p:.2},bet:()=>.4,w:()=>1},
+ lao3:{n:'你風聲越高，他越愛加碼',truth:.6,react:{k:'bel',p:.5},bet:S=>Math.min(.9,.15+.28*S.wind),w:(S,c)=>c==='t'&&handCats(S.hand.p).includes('d')?3:1},
+ boss1:{n:'敲桌面就是在詐',truth:.45,react:{k:'bel',p:.15},bet:()=>.45,tell:1,w:(S,c,plan)=>plan&&c===plan?30:1},
+ boss2:{n:'跟你喊同一類',truth:.45,react:{k:'same',p:.85},bet:()=>.35,w:(S,c)=>c===bossRead(S).m?4:1},
+ boss3:{n:'落後才加碼',truth:.45,react:{k:'bel',p:.3},bet:S=>S.hp.e/S.max.e<S.hp.p/S.max.p?.8:.05,w:(S,c)=>c===bossRead(S).m?4:1},
+};
+// v23: enemies stick to their habit (habit weights sharpened, reaction to your call near-never or near-always)
+for(const h in HAB){const H=HAB[h],f=H.w;H.w=(S,c,p)=>{const v=f(S,c,p);return CFG.habPow&&CFG.habPow!==1?Math.pow(v,CFG.habPow):v};if(H.react&&CFG.reactDet)H.react.p0=H.react.p,H.react.p=H.react.p<.5?.05:.95}
+
+
+// ---------- v24 千門八將: enemies that read you, and bait you once you keep eating the same read ----------
+// Every read uses only what both sides can see (your revealed classes, your calls and bets, the classes in your hand, HP, 風聲), so a careful player can learn each one.
+const pcs=S=>S.hist.map(x=>x.pc).filter(Boolean);
+const cntOf=a=>{const f={a:0,d:0,t:0};a.forEach(c=>{if(c)f[c]++});return f};
+function most(f,S){const L=pcs(S);let b=null,bv=0,br=-2;for(const c of SH){const v=f[c]||0,r=L.lastIndexOf(c);if(v>bv||(v===bv&&v>0&&r>br)){bv=v;b=c;br=r}}return b} // ties: the one you played most recently, then 攻守陷
+const mostHeld=S=>most(cntOf(handCats(S.hand.p)),S);
+const betCls=S=>cntOf(S.hist.filter(x=>x.pb).map(x=>x.pc));
+const sxOf=S=>S._sxo!==undefined?S._sxo:S.shout.p;
+const ratio=(S,s)=>S.hp[s]/S.max[s];
+const lastX=S=>S.hist[S.hist.length-1]||null;
+const won=x=>x&&x.pc&&x.ec&&beats(x.pc,x.ec),lost=x=>x&&x.pc&&x.ec&&beats(x.ec,x.pc);
+const T=(c,m)=>c?{tg:c,m:m||8}:null;
+const GH={
+ // 風將: your classes this fight
+ feng1:{n:'記總帳：剋你這一場出最多的那類',call:'none',tg:S=>pcs(S).length<2?null:T(counter(most(cntOf(pcs(S)),S)))},
+ feng2:{n:'記上一手：剋你上一手',call:'none',tg:S=>pcs(S).length<2?null:T(counter(pcs(S).slice(-1)[0]))},
+ feng3:{n:'記你沒出的：剋你最久沒出的那類',call:'none',tg:S=>{const L=pcs(S);if(L.length<2)return null;let b=null,bi=1e9;for(const c of SH){const i=L.lastIndexOf(c);if(i<bi){bi=i;b=c}}return T(counter(b))}},
+ // 謠將: your call
+ yaoj1:{n:'你喊的不出：你沒喊的兩類裡，剋你手上較多的那類',call:'lie',tg:S=>{const x=sxOf(S);if(!x)return T(counter(mostHeld(S)),3);const h=cntOf(handCats(S.hand.p));const o=SH.filter(c=>c!==x);const f={};o.forEach(c=>f[c]=h[c]+.001);return T(counter(most(f,S)||o[0]))}},
+ yaoj2:{n:'跟你打平：出你喊的那類',call:'lie',tg:S=>{const x=sxOf(S);return x?T(x):T(counter(mostHeld(S)),3)}},
+ yaoj3:{n:'看你上一手：上一手你說真話就信你，否則當你喊的不出',call:'lie',tg:S=>{const x=sxOf(S);if(!x)return T(counter(mostHeld(S)),3);const l=lastX(S);if(l&&l.ps&&l.ps===l.pc)return T(counter(x));return GH.yaoj1.tg(S)}},
+ // 反將: the classes in your hand
+ fan1:{n:'投其所好：剋你手上最多的那類',call:'held',tg:S=>T(counter(mostHeld(S)))},
+ fan2:{n:'堵你缺的：出你手上剋不了的那類',call:'held',tg:S=>{const h=cntOf(handCats(S.hand.p));if(!h.d)return T('a');if(!h.t)return T('d');if(!h.a)return T('t');return T(counter(mostHeld(S)))}},
+ fan3:{n:'陪你打平：出你手上最多的那類',call:'held',tg:S=>T(mostHeld(S))},
+ // 提將 (act 2 王): your betting
+ ti1:{n:'你加碼就變招：你上一手加碼，他就剋你上一手；不然偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const l=lastX(S);return l&&l.pb&&l.pc?T(counter(l.pc)):T('t',3)}},
+ ti2:{n:'記你有把握的：剋你加碼時最常出的那類；不然偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const m=most(betCls(S),S);return m?T(counter(m)):T('t',3)}},
+ ti3:{n:'你贏了他就加碼：你上一手加碼又剋到他，他就剋你上一手並加碼；不然偏愛「陷」',call:.5,react:{k:'bel',p:.95},tg:S=>{const l=lastX(S);return l&&l.pb&&won(l)?T(counter(l.pc)):T('t',3)},b:S=>{const l=lastX(S);return l&&l.pb&&won(l)?.9:.2}},
+ // 脫將: last result and HP
+ tuo1:{n:'被剋就換：被你剋了就剋你上一手；沒被剋就照舊',call:.8,tg:S=>{const l=lastX(S);if(!l||!l.ec||!l.pc)return null;return T(won(l)?counter(l.pc):l.ec)}},
+ tuo2:{n:'被剋就止血：被你剋了就出跟你上一手同類；沒被剋就照舊',call:.8,tg:S=>{const l=lastX(S);if(!l||!l.ec||!l.pc)return null;return T(won(l)?l.pc:l.ec)}},
+ tuo3:{n:'看血量：你的血比例比他高他就守，比他低他就攻',call:.8,tg:S=>{const a=ratio(S,'p'),b=ratio(S,'e');return a>b?T('d'):a<b?T('a'):null}},
+ // 除將: your HP and 風聲
+ chu1:{n:'看血量：你的血比例比他低他就攻（多半加碼），比他高他就守',call:.7,tg:S=>{const a=ratio(S,'p'),b=ratio(S,'e');return a<b?T('a'):a>b?T('d'):null},b:(S,c,st)=>st.tg==='a'&&ratio(S,'p')<ratio(S,'e')?.7:.2},
+ chu2:{n:'看風聲：你風聲 2 以上他剋你喊的，1 以下他跟你喊的打平',call:.7,tg:S=>{const x=sxOf(S);if(!x)return null;return T(S.wind>=2?counter(x):x)}},
+ chu3:{n:'看你求穩：你風聲 2 以上他出「陷」，1 以下他剋你上一手',call:.7,tg:S=>{if(S.wind>=2)return T('t');const L=pcs(S);return L.length?T(counter(L[L.length-1])):null}},
+ // 火將: 風聲 you raised (fixed rule, see gState) and your last hand
+ huo1:{n:'硬攻',call:'none',tg:S=>T('a',3)},
+ huo2:{n:'記上一手：剋你上一手',call:'none',tg:S=>{const L=pcs(S);return L.length?T(counter(L[L.length-1])):null}},
+ huo3:{n:'等你守：偏愛「陷」',call:'none',tg:S=>T('t',4)},
+ // 正將: trust in his calls, your classes, your betting
+ zheng1:{n:'記總帳：剋你這一場出最多的那類',call:1,tg:S=>pcs(S).length<2?null:T(counter(most(cntOf(pcs(S)),S)))},
+ zheng2:{n:'記上一手：剋你上一手',call:1,tg:S=>pcs(S).length<2?null:T(counter(pcs(S).slice(-1)[0]))},
+ zheng3:{n:'記你有把握的：剋你加碼時最常出的那類',call:1,tg:S=>{const m=most(betCls(S),S);return m?T(counter(m)):null}},
+ // 影子: everything, and after half HP the opposite of you
+ ying1:{n:'學你',call:'mirror',tg:S=>yingW(S,0),b:S=>yingBet(S,0)},
+ ying2:{n:'反著學你',call:'mirror',tg:S=>yingW(S,1),b:S=>yingBet(S,1)},
+};
+function yingW(S,half){const w={a:1,d:1,t:1};const L=pcs(S);L.forEach(c=>w[counter(c)]+=1);if(L.length)w[counter(L[L.length-1])]+=3;
+ const x=sxOf(S);if(x&&trust(S,'p')>.6)w[counter(x)]+=3;const m=most(betCls(S),S);if(m)w[counter(m)]+=3;
+ if(half){const f=cntOf(L);let lc='a',lv=1e9;for(const c of SH)if(f[c]<lv){lv=f[c];lc=c}w[counter(lc)]*=3}return{w}}
+function yingBet(S,half){const n=S.hist.length;const r=n?S.hist.filter(x=>x.pb).length/n:.3;return half?1-r:r}
+for(const h in GH){const G=GH[h];G.g=1;G.truth=typeof G.call==='number'?G.call:1;HAB[h]={...G,bet:(S,c)=>gBet(S,HAB[h],c),w:()=>1}}
+// what he will do this hand: bait / 收網 / forced 攻 (火將) / escape (脫將) / his habit's read
+function gState(S,H){const F=S.F;const r=H.tg?H.tg(S):null;const base=r||{tg:null};if(base.w&&!base.tg){let bv=-1;for(const c of SH)if((base.w[c]||1)>bv){bv=base.w[c]||1;base.tg=c}base.ws=1}
+ if(!F.tier||F.tier<2)return base;
+ if(F.esc&&S.esc>0)return{mode:'esc',w:{d:3}};
+ if(F.huo&&S.huoQs>0){const fb=S.huoEat>=2;return{mode:'fz',tg:fb?'t':'a',fb}}
+ if(!QD.IGNB){const tg=base.tg||'a';
+  if(F.net&&S.fol>=2)return{mode:'net',tg,plan:counter(counter(tg))};
+  const n=F.tier>=4&&S.baitEaten?1:2;if(S.eat.n>=n&&S.eat.y)return{mode:'bait',tg,plan:counter(S.eat.y)}}
+ return base}
+function gPlanW(st){const b={a:1,d:1,t:1};if(st.plan)b[st.plan]=8;else if(st.w)Object.assign(b,st.w);else if(st.tg)b[st.tg]=st.m||8;else b.a=2;return b}
+function gBet(S,H,c){const st=gState(S,H);if(st.mode==='esc')return 0;if(st.mode==='fz')return CFG.huoBet;
+ const base=H.b?H.b(S,c,st):S.F.shadow?0:S.F.ai==='feng'?(lastX(S)&&lastX(S).tg&&lastX(S).tg===st.tg?.7:.1):S.F.ai==='yaoj'?(()=>{const l=lastX(S);return l&&l.ps&&l.ps!==l.pc&&!won(l)?.8:.2})():S.F.ai==='fan'?(Object.values(cntOf(handCats(S.hand.p))).some(v=>v>=3)?.8:.1):S.F.ai==='tuo'?(lost(lastX(S))?.7:.15):S.F.ai==='huo'?.15:.2;
+ if(st.mode==='bait'||st.mode==='net')return S.F.tier>=3?1:Math.min(1,base+CFG.baitBet);
+ if(S.F.shadow){const pd=planD(S,S.hab,true);if(Math.max(...Object.values(pd))>=.6)return 1}
+ return base}
+function gCall(S,H,plan){if(H.call==='none'||!plan)return{};const st=gState(S,H);
+ if(H.call==='lie'){const o={};SH.filter(c=>c!==plan).forEach(c=>o[c]=.5);return o}
+ if(H.call==='held')return{[mostHeld(S)||plan]:1};
+ if(st.mode==='bait'||st.mode==='net')return{[st.tg]:1};
+ let t=H.call==='mirror'?(S.hab==='ying2'?1-trust(S,'p'):trust(S,'p')):H.truth;const o={[plan]:t};SH.filter(c=>c!==plan).forEach(c=>o[c]=(o[c]||0)+(1-t)/2);return o}
+// after the reveal: count what you ate, reset after a bait, explain it in the log
+function gAfter(S,x){const F=S.F;if(!F.tier||F.tier<2||!x.ec)return;const pc=x.pc,ec=x.ec;
+ if(x.gm==='fz'){if(S.huoQ>0)S.huoQ--;if(x.fb){S.huoEat=0;log(S,pc&&beats(ec,pc)?`他早料到你聽到風聲會出「守」。`:'火將想反過來釣你，被你看穿了。',pc&&beats(ec,pc)?'tell':'good')}else if(ec==='a'&&pc==='d')S.huoEat++;return}
+ if(x.gm==='bait'||x.gm==='net'){S.eat={n:0,y:null};S.fol=0;const c=pc&&beats(ec,pc);
+  log(S,c?`${x.gm==='net'?'收網：':''}他早料到你會照舊出「${CAT[pc]}」。`:pc&&beats(pc,ec)?`${x.gm==='net'?'他想收網':'他想反過來釣你'}，被你看穿了。`:`${x.gm==='net'?'他想收網':'他想反過來釣你'}，沒得逞。`,c?'tell':'good');
+  if(pc&&beats(pc,ec))S.baitEaten=1;return}
+ if(x.gm==='esc')return;
+ if(F.net&&x.es&&pc===counter(x.es))S.fol++;
+ if(x.tg&&ec===x.tg&&pc===counter(x.tg)){S.eat.n++;S.eat.y=pc}}
+function gHalf(S){S.eat={n:0,y:null};S.fol=0;
+ if(S.F.amb0&&S.amb.e<CFG.ambMax){S.amb.e++;log(S,`${S.name}半血，又補埋了 1 個伏（現在 ${S.amb.e} 個）。`,'bad')}
+ if(S.F.esc){S.esc=CFG.escN;log(S,`${S.name}想脫身：再 ${S.esc} 回合沒打倒他，他就帶著你的銀兩溜走。這幾手他多半出「守」、不加碼。`,'tell')}}
+
+// ---------- v24 prep: enemies that read YOU (反讀) and bait you (釣) ----------
+// Everything here is computed only from what both sides can see (your revealed cards, both calls), so a reader can be learned, not guessed.
+// pModel: what he knows about you. This fight's hands, plus (for enemies that remember) your whole run so far (S.pmem, kept by the run).
+function pModel(S){const f={a:0,d:0,t:0},L=[];S.hist.forEach(x=>{if(x.pc){f[x.pc]++;L.push(x.pc)}});
+ const fol={n:0,f:0};S.hist.forEach(x=>{if(x.es&&x.pc){fol.n++;if(x.pc===counter(x.es))fol.f++}}); // how often you play the counter to his call
+ const h=lastH(S);return{f,last:L[L.length-1]||null,lastH:h,n:L.length,fol,run:S.pmem}}
+// READ[k](S,M) -> the class he expects you to cover, or null (no read yet). He then leans to the class that beats it.
+const READ={
+ freq:(S,M)=>{if(M.n<2)return null;let b=null,bv=-1;for(const c of SH){const v=M.f[c];if(v>bv||(v===bv&&c===M.last)){bv=v;b=c}}return b}, // your most-played class this fight
+ last:(S,M)=>M.last,                                                                    // you repeat your last class
+ loss:(S,M)=>{const h=M.lastH;return h&&h.pc&&h.ec&&beats(h.ec,h.pc)?counter(h.ec):null}, // you got countered, so you go for what beats his last card
+ win:(S,M)=>{const h=M.lastH;return h&&h.pc&&h.ec&&beats(h.pc,h.ec)?h.pc:null},        // you won, so you keep the winner
+ runFav:(S,M)=>{const r=M.run;if(!r)return null;let b=null,bv=0;for(const c of SH)if((r[c]||0)>bv){bv=r[c];b=c}return bv>=3?b:null}, // your favourite class across the whole run
+};
+function readF(S,H){if(!H.read||!H.read.length)return null;const M=pModel(S);const o={};
+ for(const r of H.read){const k=r.k||r,x=READ[k](S,M);if(!x)continue;const c=counter(x);o[c]=(o[c]||1)*(r.m||CFG.readMul)}return o}
+// bait: he calls honestly until your record shows you play the counter to his call, then he calls the class that his real card beats
+function baitOn(S,H){if(!H.bait)return false;const M=pModel(S);return M.fol.n>=(H.bait.n||2)&&M.fol.f/M.fol.n>=(H.bait.r||.5)}
+
+function habCheck(S){if(S.tut||S.habSw||S.hp.e<=0||S.hp.e>S.max.e/2)return;S.habSw=1;const o=S.F.pool.filter(x=>x!==S.hab);S.hab=o[Math.floor(rnd()*o.length)];gHalf(S);if(S.reshuf&&S.F.boss){S.draw=shuffle(S.draw.concat(S.hand.p,S.hand.e,S.disc));S.hand.p=[];S.hand.e=[];S.disc=[];log(S,`${S.name}拍桌：「重來！」牌堆和雙方手牌全部洗回去重發。`,'bad')}}
+function normO(o){let t=0;for(const k in o)t+=o[k];const r={};for(const k in o)r[k]=t?o[k]/t:0;return r}
+function pickC(d){let x=rnd(),last=null;for(const c in d){last=c;x-=d[c];if(x<0)return c}return last}
+// plan distribution for habit h. live=true: the boss's actual plan; otherwise what can be inferred from the tell.
+function planD(S,h,live){const cs=[...new Set(handCats(S.hand.e))];if(!cs.length)return{};const H=HAB[h];
+ const af=c=>c==='a'?1+CFG.lean*S.amb.p:c==='d'?1/(1+CFG.avoid*S.amb.p):1; // he leans to 攻 (and away from 守) the more ambushes you have
+ if(H.g){const b=gPlanW(gState(S,H));const o={};cs.forEach(c=>o[c]=Math.pow(b[c]||1,CFG.habPow||1)*af(c));return normO(o)}
+ const rf=readF(S,H)||{};const rx=H.readOnly&&Object.keys(rf).length; // readOnly: when he has a read on you, it replaces his habit; until then the habit leads
+ const one=plan=>{const o={};cs.forEach(c=>o[c]=(rx?1:H.w(S,c,plan))*af(c)*(rf[c]||1));return normO(o)};
+ if(!H.tell)return one(null);
+ if(live)return one(S.bossPlan);
+ const{m,tgt}=bossRead(S);const pb=tgt?(S.tell?.8:.2):0;const A=one(m),B=tgt?one(tgt):{};const o={};cs.forEach(c=>o[c]=A[c]*(1-pb)+(B[c]||0)*pb);return o}
+function tellP(S,h){if(S.ai!=='boss'||S.tell==null)return 1;if(!HAB[h].tell)return S.tell?.4:.6;const{tgt}=bossRead(S);const p=tgt?.5:.2;return S.tell?p:1-p}
+function shoutD(S,h,plan){const H=HAB[h];if(H.g)return gCall(S,H,plan);let t=H.truth;if(H.bait)t=baitOn(S,H)?'opp':(H.bait.t??1);if(!plan)return{};if(t==='opp')return{[counter(plan)]:1};const o={[plan]:t};SH.filter(c=>c!==plan).forEach(c=>o[c]=(1-t)/2);return o}
+function finalD(S,h,plan,sx){const o={};const av=new Set(handCats(S.hand.e));const put=(c,p)=>{if(!av.has(c))c=plan;o[c]=(o[c]||0)+p};
+ const r=HAB[h].react;if(!sx){put(plan,1);return o}
+ if(HAB[h].g&&!r){const q=S.chip.p?Math.min(.5,CFG.chipTie*S.chip.p):0;put(plan,1-q);if(q)put(sx,q);return o}
+ let p=Math.min(.95,r.p+CFG.gallReact*S.gall.p);const tg={};const bel=()=>{const b=believe(S)*Math.max(0,1-CFG.gallDistrust*S.gall.p);tg[counter(sx)]=b;tg[sx]=(tg[sx]||0)+1-b};
+ if(r.k==='bel')bel();else if(r.k==='ctr')tg[counter(sx)]=1;else if(r.k==='same')tg[sx]=1;
+ else if(r.k==='yaoD'){if(sx==='d'){p=.9;tg.t=1}else bel()}
+ if(S.chip.p){const q=Math.min(.5,CFG.chipTie*S.chip.p);for(const c in tg)tg[c]*=1-q;tg[sx]=(tg[sx]||0)+q;p=Math.max(p,q)}
+ put(plan,1-p);for(const c in tg)put(c,p*tg[c]);return o}
+// joint likelihood under habit h of what was seen this round: tell, his shout Y, his final cat (and his bet)
+function joint(S,h,sx,Y,fc){let L=0;const o0=S._sxo;S._sxo=sx===undefined?S.shout.p:sx;const pd=planD(S,h,false);
+ for(const pl in pd){const y=Y===undefined?1:(shoutD(S,h,pl)[Y]||0);if(!y)continue;const f=finalD(S,h,pl,sx);L+=pd[pl]*y*(fc===undefined?1:(f[fc]||0))}
+ S._sxo=o0;return L*tellP(S,h)}
+// what a reader who knows his habit pool (but not which one) expects him to cover. sx = your call; Y = his call (undefined = not yet known); eb = his bet (undefined = not yet known)
+function predict(S,sx,Y,eb,post){post=post||S.post;const cs=[...new Set(handCats(S.hand.e))];const o={};cs.forEach(c=>o[c]=0);
+ for(const h of S.F.pool){const w=post[h]||0;if(!w)continue;for(const c of cs){let v=joint(S,h,sx,Y,c);if(eb!==undefined){const b=HAB[h].bet(S,c);v*=eb?b:1-b}o[c]+=w*v}}
+ return normO(o)}
+function eCover(S,pc){if(S.cover.e)return;const h=S.hand.e;const has=c=>h.findIndex(x=>K[x.k].c===c);
+ if(!h.some(x=>K[x.k].c!=='s')){S.cover.e={k:null,id:-1};return}
+ let c;
+ if(pc&&has(counter(pc))>=0)c=counter(pc);
+ else{const plan=S.ePlan&&has(S.ePlan)>=0?S.ePlan:pickC(planD(S,S.hab,true));c=pickC(finalD(S,S.hab,plan,S.shout.p));if(has(c)<0)c=plan;
+  if(!pc){S._lik={};for(const x of S.F.pool)S._lik[x]=joint(S,x,S.shout.p,S.shout.e==null?undefined:S.shout.e,c)}}
+ if(HAB[S.hab].g)S._gst=gState(S,HAB[S.hab]);
+ let best=-1,bv=-1;h.forEach((x,j)=>{if(K[x.k].c===c){const v=pw(x.k,x.sh?'you':'foe');if(v>bv){bv=v;best=j}}});
+ if(best<0)best=h.findIndex(x=>K[x.k].c!=='s');
+ S.cover.e=h.splice(best,1)[0]}
+function dpw(k,side){if(!CFG.deep)return 0;const D=(QD.DEEPX||DEEP)[k];const d=D&&D[side];if(!d)return 0;let v=0;for(const r in d){const x=d[r];v+=(x.dmg||0)+(x.po||0)+(x.trap||0)+(x.heal||0)+(x.poO||0)+(x.hurtO||0)+(x.nAtk||0)*.5+(x.nBlk||0)*.3+(x.nMul?3:0)+(x.nPeek?3:0)+(x.rfull?3:0)+(x.steal?2:0)+(x.gall?2:0)+(x.healHalf?1.5:0)-(x.self||0)}return v/3}
+function pw(k,side){const f=K[k][side];return dpw(k,side)+(f.dmg||0)+(f.po||0)+(f.blk||0)/2+(f.heal||0)+(f.trap||0)+(f.allin||f.hedge||f.rake?2:0)+(f.bluff||f.nerve?2:0)}
+function eBet(S){const c=S.cover.e.k?K[S.cover.e.k].c:null;if(!c)return false;
+ if(S.peek.e)return true;if(S.cover.e.k==='suo'&&S.chip.e>0&&rnd()<.6)return true;const b=rnd()<HAB[S.hab].bet(S,c);
+ if(S._lik)for(const x of S.F.pool){const q=HAB[x].bet(S,c);S._lik[x]*=b?q:1-q}
+ return b}
+function learn(S){if(!S._lik)return;const o={};for(const h of S.F.pool)o[h]=Math.pow(S.post[h]||1e-9,.75)*Math.max(1e-6,S._lik[h]);S.post=normO(o);S._lik=null}
+// what the record shows: how often he covered each class, and his last three
+function eRecord(S){const n={a:0,d:0,t:0};const L=[];S.hist.forEach(x=>{if(x.ec){n[x.ec]++;L.push(x.ec)}});return{n,last:L.slice(-3)}}
+// ---------- shout (喊牌) ----------
+const SH=['a','d','t'];
+function trust(S,s){const r=S.rec[s];return(r.t+1)/(r.n+2)}
+function believe(S){const t=trust(S,'p');return S.ai==='boss'||S.ai==='lao'?t*t:t}
+function shout(S,x){if(S.phase!=='shout')return false;S.shout.p=SH.includes(x)&&S.hero!=='qi'?x:null;
+ if(HAB[S.hab].g&&S.ePlan)S.ePlan=pickC(planD(S,S.hab,true));
+ const pl=S.ePlan;let e=pl?pickC(shoutD(S,S.hab,pl)):null;
+ if(pl==='a'&&S.hand.e.some(c=>c.k==='xu')&&rnd()<.6)e=rnd()<.5?'d':'t';
+ S.shout.e=e;
+ log(S,`你${S.shout.p?`喊「${CAT[S.shout.p]}」`:'不喊'}；${S.name}${e?`喊「${CAT[e]}」`:'不喊'}。`,'shout');
+ S.phase='cover';
+ if(CFG.deep&&S.carry.p.nPeek){S.miPeek.p=true;log(S,'迷香：上一手打平，這回合你先看他蓋的類別。','peek');doTrick(S,'p','peek')}
+ return true}
+// ---------- player actions ----------
+function canCover(S,i){const c=S.hand.p[i];return S.phase==='cover'&&c&&K[c.k].c!=='s'}
+function cover(S,i){
+ if(S.phase!=='cover')return false;
+ const hasReal=S.hand.p.some(c=>K[c.k].c!=='s');
+ if(i===-1){if(hasReal)return false;S.cover.p={k:null,id:-1}}else{if(!canCover(S,i))return false;S.cover.p=S.hand.p.splice(i,1)[0]}
+ if(!S.cover.e)eCover(S,S.peek.e&&S.cover.p.k?K[S.cover.p.k].c:null);
+ S.bet.e=eBet(S);
+ S.phase='bet';return true}
+function noBet(S){return S.rel.includes('beishui')&&S.hp.p<=S.max.p/2}
+function bet(S,yes){if(S.phase!=='bet')return false;S.bet.p=!!yes&&!noBet(S);resolve(S);return true}
+// ---------- resolve ----------
+function resolve(S){
+ let P=S.cover.p,E=S.cover.e;const eh0=S.hp.e;
+ const cp=()=>P.k?K[P.k].c:null,ce=()=>E.k?K[E.k].c:null;
+ const own=(c,s)=>c.k&&K[c.k].o!==(s==='p'?'p':'e')?(s==='p'?'，他的牌':'，你的牌'):'';
+ log(S,`亮牌：你「${P.k?K[P.k].name:'空手'}」（${P.k?CAT[cp()]:'—'}${own(P,'p')}） 對 ${S.name}「${E.k?K[E.k].name:'空手'}」（${E.k?CAT[ce()]:'—'}${own(E,'e')}）。`,'rev');
+ const trySwap=(s)=>{const me=s==='p'?P:E,ot=s==='p'?E:P;if(!me.k||!ot.k)return;const mc=K[me.k].c,oc=K[ot.k].c;if(!beats(oc,mc))return;
+  const want=counter(oc);const h=S.hand[s];const j=h.findIndex(c=>K[c.k].c===want);if(j<0){log(S,`${NM(S,s)}想偷天換日，可是手上沒有能剋回去的牌。`,'sys');return}
+  const nc=h.splice(j,1)[0];h.push(me);if(s==='p')P=nc;else E=nc;log(S,`${NM(S,s)}偷天換日！換成「${K[nc.k].name}」（${CAT[K[nc.k].c]}）。`,s==='p'?'ptrick':'etrick')};
+ if(S.swap.p)trySwap('p');if(S.swap.e)trySwap('e');
+ S.cover.p=P;S.cover.e=E;
+ const a=cp(),b=ce();
+ const win={p:a&&b?beats(a,b):false,e:a&&b?beats(b,a):false};
+ const mul={p:S.bet.p&&win.p?CFG.betMul:1,e:S.bet.e&&win.e?CFG.betMul:1};
+ if(S.round===1&&S.rel.includes('shuang')&&a&&!win.e){mul.p*=2;log(S,'雙響砲：第一回合你的牌效果兩倍。','good')}
+ if(S.rel.includes('hexi')&&a&&a===b){mul.p*=CFG.hexiP;mul.e*=CFG.hexiE;log(S,`和氣生財：打平，你的牌效果 ×${CFG.hexiP}，他的 ×${CFG.hexiE}。`,'good')}
+ if(S.windX&&a){S.windX=0;mul.p*=2;log(S,'風生水起：這一手你的牌效果兩倍。','good')}
+ if(S.hero==='qi'&&CFG.qiMode&&win.p&&S.wind){const x=1+CFG.qiW*S.wind;mul.p*=x;log(S,`啞巴阿七：風聲 ${S.wind}，這一手剋到他，效果 ×${+x.toFixed(2)}。`,'good');if(a==='d'&&CFG.qiCalm)S._qiCalm=1}
+ if(S.rel.includes('beishui')&&win.p&&S.hp.p<=S.max.p/2){mul.p*=2;log(S,'背水一戰：你剋到他，效果兩倍。','good')}
+ const out={p:{},e:{}};
+ const jd=S.rel.includes('jiedao')&&P.k&&K[P.k].o==='e'&&K[P.k].c!=='s';if(jd&&a){mul.p*=CFG.jdMul}
+ let fp=P.k?face(P.k,jd?'e':'p',P.u):{},fe=E.k?face(E.k,E.sh?'p':'e',E.u):{};
+ const RS={p:win.p?'w':win.e?'l':(a&&b&&a===b)?'t':null,e:win.e?'w':win.p?'l':(a&&b&&a===b)?'t':null};
+ const RD={p:{},e:{}};const CR={p:S.carry.p,e:S.carry.e};S.carry={p:{},e:{}};
+ if(CFG.deep){const D=QD.DEEPX||DEEP;const prevW=(s,nl)=>{const h=S.hist[S.hist.length-1];if(!h||!h.pc||!h.ec)return false;const w=s==='p'?beats(h.pc,h.ec):beats(h.ec,h.pc),l=s==='p'?beats(h.ec,h.pc):beats(h.pc,h.ec);return nl?!l:w};
+  const mod=(s,f,cs)=>{f={...f};const c=CR[s];
+   if(c.nMul&&cs){for(const x of['dmg','blk','trap','heal','po'])if(f[x])f[x]=Math.floor(f[x]*1.5);RD[s].carryUsed=1}
+   if(c.nAtk&&cs==='a'){f.dmg=(f.dmg||0)+c.nAtk;RD[s].carryUsed=1}
+   if(c.nBlk&&cs==='d'){f.blk=(f.blk||0)+c.nBlk;RD[s].carryUsed=1}
+   const card=s==='p'?P:E;const r=RS[s];const dd=card.k&&D[card.k]&&D[card.k][s==='p'||card.sh?'you':'foe'];const x=dd&&r&&dd[r];
+   if(x){RD[s].fired=r;const m=CFG.dmul;
+    if(x.dmg){let v=x.dmg;if(x.chainW&&prevW(s,x.chainNL))v=x.chainW;f.dmg=(f.dmg||0)+Math.round(v*m)}
+    if(x.po)f.po=(f.po||0)+Math.round(x.po*m);if(x.trap)f.trap=(f.trap||0)+Math.round(x.trap*m);if(x.heal)f.heal=(f.heal||0)+Math.round(x.heal*m);
+    if(x.self)f.self=(f.self||0)+Math.round(x.self*m);if(x.rfull)f.rfull=x.rfull;if(x.healHalf)f.healHalf=1;
+    if(x.poO)f.poO=Math.round(x.poO*m);if(x.hurtO)f.hurtO=Math.round(x.hurtO*m);
+    if(x.nAtk)S.carry[s].nAtk=Math.round(x.nAtk*m);if(x.nBlk)S.carry[s].nBlk=Math.round(x.nBlk*m);if(x.nMul)S.carry[s].nMul=1;if(x.nPeek)S.carry[s].nPeek=1;
+    if(x.steal)f.dsteal=1;if(x.gall)f.dgall=x.gall}
+   return f};
+  if(a)fp=mod('p',fp,a);if(b)fe=mod('e',fe,b);
+  for(const s of['p','e']){const c=CR[s],card=s==='p'?P:E,cs=s==='p'?a:b,who=s==='p'?'你':S.name;
+   if(RD[s].carryUsed){const t=[];if(c.nMul)t.push('效果 ×1.5');if(c.nAtk&&cs==='a')t.push(`多打 ${c.nAtk}`);if(c.nBlk&&cs==='d')t.push(`多擋 ${c.nBlk}`);if(t.length)log(S,`${who}上一手留下的後勁：這一手${t.join('、')}。`,s==='p'?'good':'bad')}
+   if(RD[s].fired){const d=(D[card.k]||{})[s==='p'||card.sh?'you':'foe'];const x=d&&d[RD[s].fired];if(x){let t=rdesc(x,s);if(x.chainW&&x.dmg)t=prevW(s,x.chainNL)?`上一手沒被剋，多打 ${x.chainW}`:`多打 ${x.dmg}`;log(S,`${who}的「${K[card.k].name}」${RES[RD[s].fired]}：${t}。`,s==='p'?'good':'bad')}}}}
+ const safe=(s,o)=>S.shield[s]&&win[o]; // s shielded and countered by o: o's card does nothing to s
+ const add=(s,k,n)=>{if(n)out[s][k]=(out[s][k]||0)+n};
+ const act=(s,f,g,cs,co)=>{const o=s==='p'?'e':'p';const m=mul[s];
+  if(cs==='a'){let d=(f.dmg||0)*m;if(s==='p'){if(S.set==='b')d+=CFG.setB;if(S.hero==='qi'&&S.wind&&!CFG.qiMode)d+=S.wind*CFG.qiAtk;if(S.rage){d+=S.rage;log(S,`血換骨：這次傷害 +${S.rage}。`,'good');S.rage=0}}
+   if(safe(o,s))d=0;
+   if(co==='d'){const bl=g.blk||0;const r=Math.floor(Math.min(d,bl)*(g.rfull||CFG.refl))*mul[o];const dealt=Math.max(0,d-bl);if(Math.min(d,bl))add(o,'blk',Math.min(d,bl));if(dealt){hurt(S,o,dealt);add(o,'dmg',dealt)}if(r&&!safe(s,o)){hurt(S,s,r);add(s,'refl',r)}if(dealt&&f.heal)add(s,'heal',heal(S,s,f.heal*m))}
+   else if(d){hurt(S,o,d);add(o,'dmg',d);if(f.po){S.po[o]+=f.po*m;add(o,'po',f.po*m)}if(f.heal)add(s,'heal',heal(S,s,f.heal*m))}}
+  if(cs==='d'&&co!=='t'&&f.heal){let hv=f.heal*m;if(s==='p'&&S.set==='c')hv+=CFG.setC;add(s,'heal',heal(S,s,hv))}
+  if(cs==='d'&&co==='t'&&f.heal&&f.healHalf)add(s,'heal',heal(S,s,Math.floor(f.heal*m/2)));
+  if(f.poO&&!safe(o,s)){S.po[o]+=f.poO;add(o,'po',f.poO)}
+  if(f.hurtO&&!safe(o,s)){hurt(S,o,f.hurtO);add(o,'dmg',f.hurtO)}
+  if(cs==='t'&&co==='d'&&!safe(o,s)){const d=(f.trap||0)*m;hurt(S,o,d);add(o,'trap',d);if(f.po){S.po[o]+=f.po*m;add(o,'po',f.po*m)}}
+  if(f.self){hurt(S,s,f.self);add(s,'self',f.self)}
+ };
+ if(a)act('p',fp,fe,a,b);if(b)act('e',fe,fp,b,a);
+ // 埋伏: an uncountered 陷 that didn't spring stays on the table. 守 springs all of the other side's; 攻 clears them.
+ const ambTxt=[];const A0={...S.amb};
+ for(const s of['p','e']){const o=s==='p'?'e':'p',cs=s==='p'?a:b,co=s==='p'?b:a,f=s==='p'?fp:fe,who=s==='p'?'你':S.name,them=s==='p'?S.name:'你';
+  if(S.amb[s]&&co==='d'){const x=(f.chain&&cs==='t')?2:1;const d=S.amb[s]*(CFG.amb+(s==='p'&&S.set==='m'?CFG.setM:0))*x;hurt(S,o,d);add(o,'amb',d);ambTxt.push(`${them}出「守」，踩中${who}的 ${S.amb[s]} 個埋伏${x>1?'（連環扣，每個多算一次）':''}，受 ${d} 傷害`);S.amb[s]=0}
+  else if(S.amb[s]&&co==='a'){const x=Math.min(S.amb[s],CFG.ambClear);S.amb[s]-=x;ambTxt.push(S.amb[s]?`${them}出「攻」，拆了${who}的 ${x} 個埋伏（還剩 ${S.amb[s]} 個）`:`${them}出「攻」，把${who}的埋伏全拆了`)}
+  if(cs==='t'&&!(s==='e'&&CFG.foeNoAmbP&&K[(E.k)].o==='p')){let n=(co!=='a'&&(co!=='d'||CFG.ambWin))?1:0;if(f.lay||(s==='p'&&S.hero==='liu'))n=1;if(f.lure&&S.shout[s]==='d'&&co==='t')n++;
+   const nn=Math.min(CFG.ambMax,S.amb[s]+n)-S.amb[s];if(nn>0){S.amb[s]+=nn;ambTxt.push(`${who}留下 ${nn} 個埋伏（現在 ${S.amb[s]} 個）`)}}}
+ if(E.k&&K[E.k].o==='p'&&!E.sh&&S.rel.includes('glove')){hurt(S,'e',CFG.glove);add('e','glove',CFG.glove)}
+ const shTxt=[];
+ for(const s of['p','e']){const x=S.shout[s];if(!x)continue;const real=s==='p'?a:b;
+  if(x==='d'&&real==='t'&&(s==='p'?fp:fe).lure){shTxt.push(`${NM(S,s)}喊「守」引蛇，不算吹牛`);continue}const truth=x===real;S.rec[s].n++;if(truth)S.rec[s].t++;
+  const o=s==='p'?'e':'p';
+  if(truth&&!win[o]&&real){const tb=s==='p'&&S.rel.includes('jiuding')?CFG.jiuding:CFG.truthBonus;hurt(S,o,tb);add(o,'dmg',tb);shTxt.push(`${NM(S,s)}說到做到，多打 ${tb}`)}
+  else if(!truth&&!win[s]){if(s==='e'&&S.F.liar){shTxt.push(`${S.name}喊的本來就是假話，不扣他生命`)}else if(S.nerve[s]){S.nerve[s]=0;shTxt.push(s==='p'?'你吹牛被拆穿，可是你面不改色，風聲不升':`${S.name}吹牛被你拆穿，可是他面不改色，不扣生命`)}else{if(s==='p')S._lieCaught=1;shTxt.push(s==='p'?'你吹牛被拆穿，風聲 +1':`${S.name}吹牛被你拆穿，他少 ${CFG.truthBonus} 生命`);if(s==='e'){hurt(S,'e',CFG.truthBonus);add('e','dmg',CFG.truthBonus)}}}
+  else if(!truth&&win[s]){const g0=S.gall[s];S.gall[s]=Math.min(CFG.gallMax,g0+1);shTxt.push((s==='p'?'你吹牛騙到他了':`${S.name}吹牛騙到你了`)+(S.gall[s]>g0?`，${NM(S,s)==='你'?'你的':'他的'}底氣 +1（現在 ${S.gall[s]}）`:`，底氣已經滿了（${CFG.gallMax}）`));
+   const f=s==='p'?fp:fe;if(f.bluff&&S.gall[s]){const x=S.gall[s]*f.bluff;hurt(S,o,x);add(o,'gall',x);shTxt.push(`虛張聲勢：${s==='p'?S.name:'你'}多受 ${x} 傷害（底氣 ${S.gall[s]} × ${f.bluff}）`)}}}
+ for(const s of['p','e']){const f=s==='p'?fp:fe,cs=s==='p'?a:b;if(f.nerve&&cs){const g0=S.gall[s];S.gall[s]=Math.min(CFG.gallMax,g0+1);S.nerve[s]=1;shTxt.push(`${NM(S,s)}面不改色${S.gall[s]>g0?`，底氣 +1（現在 ${S.gall[s]}）`:''}`)}}
+ for(const s of['p','e']){const f=s==='p'?fp:fe;if(f.dgall){const g0=S.gall[s];S.gall[s]=Math.min(CFG.gallMax,g0+f.dgall);if(S.gall[s]>g0)shTxt.push(`${NM(S,s)}打平，底氣再 +1（現在 ${S.gall[s]}）`)}}
+ const loss={p:fp.hedge&&a?fp.hedge:CFG.bet,e:fe.hedge&&b?fe.hedge:CFG.bet};
+ for(const s of['p','e'])if(S.bet[s]&&win[s==='p'?'e':'p']&&!S.shield[s]){if(s==='p'&&S.rel.includes('shenjia')){const have=(S.silver0||0)+S.silverGain;if(have>=CFG.sjLose){S.silverGain-=CFG.sjLose;log(S,`押上身家：押錯，賠 ${CFG.sjLose} 兩銀子，不賠生命。`,'bad');continue}}hurt(S,s,loss[s]);out[s].lostBet=loss[s]}
+ if(S.bet.p&&win.p&&S.rel.includes('shenjia')){S.silverGain+=CFG.sjWin;log(S,`押上身家：押中，多拿 ${CFG.sjWin} 兩。`,'good')}
+ // 籌碼: bet and counter +1, bet and countered −1, 抽水 tie +1; 梭哈 spends all on a winning bet
+ const chTxt=[];
+ for(const s of['p','e']){if(!S.bet[s])continue;const o=s==='p'?'e':'p',f=s==='p'?fp:fe,cs=s==='p'?a:b,who=NM(S,s),his=s==='p'?'你的':'他的',c0=S.chip[s];
+  if(win[s]){S.chip[s]=Math.min(CFG.chipMax,c0+1);if(s==='p'&&S.hero==='tie'){S.silverGain+=CFG.tieSilver;chTxt.push(`鐵算盤：押中多拿 ${CFG.tieSilver} 兩`)}}else if(win[o])S.chip[s]=Math.max(0,c0-1);else if(f.rake&&cs)S.chip[s]=Math.min(CFG.chipMax,c0+1);
+  if(S.chip[s]!==c0)chTxt.push(`${his}籌碼 ${S.chip[s]>c0?'+1':'−1'}（現在 ${S.chip[s]}）`+(!win[s]&&!win[o]?'，抽水':''));
+  if(f.allin&&cs==='a'&&win[s]&&S.chip[s]){const x=S.chip[s]*f.allin;hurt(S,o,x);add(o,'allin',x);chTxt.push(`${who}梭哈，花光 ${S.chip[s]} 個籌碼，${s==='p'?S.name:'你'}多受 ${x} 傷害`);S.chip[s]=0}}
+ const res=[];
+ if(win.p)res.push(`你的「${CAT[a]}」剋他的「${CAT[b]}」`);else if(win.e)res.push(`他的「${CAT[b]}」剋你的「${CAT[a]}」`);else res.push('互不相剋');
+ if(win.e&&S.shield.p)res.push('金蟬脫殼：他的牌對你沒效果');if(win.p&&S.shield.e)res.push(`${S.name}金蟬脫殼，你的牌對他沒效果`);
+ const desc=s=>{const x=out[s],o=[];if(x.dmg)o.push(`受 ${x.dmg} 傷害`);if(x.trap)o.push(`踩陷阱受 ${x.trap} 傷害`);if(x.amb)o.push(`踩埋伏受 ${x.amb} 傷害`);if(x.blk)o.push(`擋下 ${x.blk}`);if(x.refl)o.push(`被反彈 ${x.refl}`);if(x.po)o.push(`中毒 ${x.po} 層`);if(x.heal)o.push(`回 ${x.heal} 生命`);if(x.self)o.push(`自損 ${x.self}`);if(x.glove)o.push(`被倒刺手套扎 ${x.glove}`);if(x.lostBet)o.push(`加碼賠 ${x.lostBet}`);return o};
+ const dp=desc('p'),de=desc('e');
+ if(S.bet.p)res.push(win.p?'你加碼押中，效果加倍':win.e?(S.shield.p?'你加碼押錯，但金蟬脫殼不用賠':`你加碼押錯，賠 ${loss.p} 生命${loss.p<CFG.bet?'（對沖）':''}`):'你加碼，沒分勝負，不賠不賺');
+ if(S.bet.e)res.push(win.e?`${S.name}加碼押中，效果加倍`:win.p?`${S.name}加碼押錯，賠 ${loss.e} 生命${loss.e<CFG.bet?'（對沖）':''}`:`${S.name}加碼，沒分勝負`);
+ res.push(...chTxt);
+ res.push(...shTxt,...ambTxt);
+ log(S,res.join('；')+'。'+(dp.length?'你'+dp.join('、')+'。':'')+(de.length?S.name+de.join('、')+'。':''),win.p?'good':win.e?'bad':'');
+ S.last={p:P,e:E,win,bet:{...S.bet},out,a,b,rs:RS,rd:RD,shield:{...S.shield},amb:ambTxt,sh:shTxt,ch:chTxt};
+ S.hist.push({r:S.round,amb0:A0,pc:a,ec:b,ps:S.shout.p,es:S.shout.e,eb:S.bet.e,pb:S.bet.p,tell:S.tell,eHurt:S.hp.e<eh0,tg:S._gst&&S._gst.tg||null,gm:S._gst&&S._gst.mode||null,fb:S._gst&&S._gst.fb||0});S._gst=null;gAfter(S,S.hist[S.hist.length-1]);learn(S);
+ if(S.esc>0&&S.hp.e>0&&S.hp.p>0){S.esc--;if(!S.esc){S.over={winner:'esc'};S.phase='over';log(S,`${S.name}趁亂溜了，順手摸走你的銀兩。`,'bad')}else log(S,`${S.name}還差 ${S.esc} 回合就要溜了。`,'tell')}
+ habCheck(S);
+ for(const c of[P,E])if(c.k&&!c.sh)S.disc.push(c);
+ if(checkOver(S))return;
+ if(a&&fp.calm)calm(S);
+ if(S._qiCalm){S._qiCalm=0;log(S,'啞巴阿七用「守」剋到他，把風聲壓下去一點。','good');calm(S)}
+ if(fp.stir&&a)windUp(S);if(S.over)return;
+ if(fe.stir&&b){log(S,`${S.name}的「${K[E.k].name}」驚動了街坊。`,'wind');windUp(S);if(S.over)return}
+ if(S._lieCaught){S._lieCaught=0;if(S.hero!=='liu'){windUp(S);if(S.over)return;if(S.rel.includes('jiuding')){log(S,'一言九鼎：吹牛被拆穿，風聲多升 1。','bad');windUp(S);if(S.over)return}}}
+ if(CFG.deep){for(const s of['p','e']){const o=s==='p'?'e':'p';const f=s==='p'?fp:fe;
+   if(f.dsteal&&S.hand[o].length){const j=Math.floor(rnd()*S.hand[o].length);const c=S.hand[o].splice(j,1)[0];S.hand[s].push(c);log(S,s==='p'?`對賭打平：你拿走${S.name}的「${K[c.k].name}」。`:`對賭打平：${S.name}拿走你的「${K[c.k].name}」。`,s==='p'?'good':'bad')}
+   if(CFG.peekTie&&RS[s]==='t'&&S.peek[s]&&!S.miPeek[s]){draw(S,s);log(S,s==='p'?'看破了也只打平：你補抽一張。':`${S.name}看破後打平，補抽一張。`,'sys')}}}
+ for(const s of['p','e'])if(S.aside[s].length){S.hand[s].push(...S.aside[s]);S.aside[s]=[]}
+ while(S.hand.p.length<S.handN&&draw(S,'p'));while(S.hand.e.length<CFG.hand&&draw(S,'e'));
+ S.phase='done';
+}
+function next(S){if(S.phase==='done')startRound(S)}
+function remaining(S){const n={a:0,d:0,t:0,s:0};S.draw.forEach(c=>n[K[c.k].c]++);return n}
+return{truce,gState,GH,READ,pModel,readF,baitOn,DEEP,RES,riders,rdesc,DS,HAB,predict,eRecord,planD,SH,TELL,trust,believe,shout,K,CAT,CATN,BEAT,beats,counter,CFG,FOE,DECK,face,text,create,canTrick,trickCost,useTrick,canCover,cover,bet,next,remaining,bossRead,pw,handCats,setRnd:f=>{rnd=f}};
+})();
+if(typeof module!=='undefined')module.exports=QD;
+
+const QM=(()=>{
+// ---------- 地圖這一趟 (v13：牌局一律暗牌＋喊牌，打法在 dark.js) ----------
+const R={rnd:Math.random};
+const K=QD.K;
+const DEFS={};for(const k in K)DEFS[k]={name:K[k].name,o:K[k].o,c:K[k].c,you:QD.text(k,'p'),foe:QD.text(k,'e')};
+let STARTER=['quan','quan','du','jing','jing','jie','er','kan'];
+let POOL=['duan','tgj','zui','xue','xian','jili','thr','sq','mi','tbs','xi','jc','ban','lian','yin','xu','mian','kong','suo','dui','chou'];
+const FOE={};for(const k in QD.FOE)FOE[k]={name:QD.FOE[k].name,hp:QD.FOE[k].hp,boss:QD.FOE[k].boss,trait:QD.FOE[k].habit};
+const TIER={A:['pa','da'],B:['yao','lao']};
+const ACT={2:{pool:['feng','yaoj','fan'],boss:'ti'},3:{pool:['tuo','chu','huo'],elite:'zheng',boss:'ying'}}; // v24: three acts
+const RELICS={
+ glove:{name:'倒刺手套',txt:'他每打出一張你的金框牌（包括千術），他失去 2 生命。'},
+ shuang:{name:'雙響砲',txt:'每場第一回合，你的牌只要沒被剋，效果兩倍。'},
+ xuegu:{name:'血換骨',txt:'你每失去 8 生命，下一次「攻」的傷害 +3。'},
+ qian:{name:'灌鉛銅錢',txt:'每場第一次用千術，風聲不升。'},
+ xiu:{name:'百寶袖',txt:'手牌多 1 張（5 張）。'},
+ hexi:{rule:1,name:'和氣生財',txt:'打平（雙方出同一類）時，你的牌效果 ×1.25。'},
+ fengsheng:{rule:1,name:'風生水起',txt:'風聲滿了，火將只打你 3（原本 10），而且你下一手牌效果兩倍。'},
+ jiuding:{rule:1,name:'一言九鼎',txt:'說到做到多打 6（原本 4）；但吹牛被拆穿，風聲一次升 2。'},
+ shenjia:{rule:1,name:'押上身家',txt:'加碼押錯改賠 15 兩銀子，不賠生命（銀子不夠才賠生命）；押中多拿 10 兩。'},
+ jiedao:{rule:1,name:'借刀殺人',txt:'你打出他帶來的牌時，改用朱紅那面（敵用面）打他，效果再 ×1.5。'},
+ beishui:{rule:1,name:'背水一戰',txt:'生命一半以下時，你剋到他效果兩倍，但不能加碼。'},
+ laohua:{name:'老花鏡',txt:'每場第一回合，他手上有一張暗牌讓你看到牌名。'},
+ menshen:{name:'門神年畫',txt:'每場第一次風聲滿，火將只打你 5（原本 10）。'},
+ hufu:{name:'護身符',txt:'拿到時生命上限 +8，也立刻回 8。'}
+};
+const RULE=[],NORM=[],POOL0=POOL.slice();
+// v28 老掌櫃：這些內容一開始鎖著，花銅錢解開後才會出現在獎勵、當鋪和事件裡
+const UNL={tlw:{t:'card',p:25},tiez:{t:'card',p:25},fanb:{t:'card',p:25},laohua:{t:'relic',p:20},menshen:{t:'relic',p:20},hufu:{t:'relic',p:20},fengsheng:{t:'rule',p:30},shenjia:{t:'rule',p:30},jiedao:{t:'rule',p:30}};
+function setUnlocks(list){const u=list==='all'?Object.keys(UNL):(list||[]);POOL.length=0;POOL.push(...POOL0,...u.filter(k=>UNL[k]&&UNL[k].t==='card'));RULE.length=0;NORM.length=0;for(const r in RELICS){if(UNL[r]&&!u.includes(r))continue;(RELICS[r].rule?RULE:NORM).push(r)}}
+setUnlocks([]);
+function gainRelic(run,r){if(!r||run.relics.includes(r))return;run.relics.push(r);if(r==='hufu'){run.max+=8;run.hp+=8}}
+const TAG={};for(const k in K)if(K[k].r)TAG[k]=K[k].r;
+const CFG={minFights:3,teaCost:10,noTea5:1,silver0:20,winA:18,winB:24,teaHeal:14,rmCost:20,rmPer:1,rmInc:10,cardP:[25,35],relicP:45,mapRows:8,minDeck:6,setN:3,routeOffer:1,bait:0.5,startPick:1,hp:65,heal:38,tutHp:18,acts:3,hpMulA:{2:[1.28,1.28,1.28,1.44,1.55,1.66,1.71,1.55],3:[1.21,1.21,1.21,1.32,1.43,1.54,1.32,1.21]},actHeal:70,hpMul:[1,1,1,1.1,1.2,1.3,1.4,1.2],picks:3,ruleN:3,windMax:3,windDmg:10};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sample(a,n){return shuffle(a.slice()).slice(0,n)}
+const BAIT=['hu','huo','jin'];
+const SETS={b:{name:'爆發成套',txt:'你每張「攻」的傷害 +3'},t:{name:'暗算成套',txt:'每場第一次用千術不升風聲，而且每場開局他中毒 3 層'},m:{name:'埋伏成套',txt:'你的每個埋伏多 4 傷害（每場開局先埋好的伏見下方流派加成）'},c:{name:'控場成套',txt:'每場開局風聲 −1，你的「守」回血時多回 3'},g:{name:'吹牛成套',txt:'牌組每張吹牛牌讓你每場開局多 1 點底氣，最多 2 點'},k:{name:'加碼成套',txt:'牌組每張加碼牌讓你每場開局多 1 個籌碼，最多 2 個'}};
+function setOf(deck){for(const t of ['b','t','c','m','g','k'])if(deck.filter(k=>TAG[k]===t).length>=CFG.setN)return t;return null}
+function offerCards(){
+ if(!CFG.routeOffer)return sample(POOL,CFG.picks);
+ const by=t=>POOL.filter(k=>TAG[k]===t);
+ const out=sample(['b','t','c','m','g','k'],3).map(t=>sample(by(t),1)[0]); // six routes, three shown each time
+ if(CFG.bait&&R.rnd()<CFG.bait)out.push(sample(BAIT,1)[0]);
+ return sample(out,out.length);
+}
+const HEROES={shen:{name:'沈三手',tag:'控牌，新手推薦',hp:5,txt:'生命多 5。每回合他手上有一張暗牌讓你看到牌名，不只類別。'},liu:{name:'柳如煙',tag:'陷阱流',card:'ban',txt:'她出的「陷」只要沒被「攻」拆掉，一定留在桌上變成埋伏。吹牛被拆穿不升風聲。開局多帶一張絆索。'},tie:{name:'鐵算盤',tag:'經濟流',card:'chou',silver:20,txt:'加碼押中多拿 5 兩。開局多 20 兩、多帶一張抽水。'},qi:{name:'啞巴阿七',tag:'風聲流',txt:'不能喊牌，對手也讀不到他喊什麼。剋到他時，風聲每 1 點，這一手的效果多 65%；用「守」剋到他會把風聲壓下 1。風聲高就是本錢，但火將也更近。'}};
+// v28 師父：用該主角打倒提將（第二幕的王）就解開第二套起始牌組
+const ALT={shen:{name:'看穿起手',txt:'一張拳腳換成孤注一擲，一張鏡盾換成借刀：剋到就重傷他，被剋自己也痛，全靠看準他的牌。',deck:['zui','quan','du','jing','jie','jie','er','kan']},liu:{name:'埋伏起手',txt:'毒刃換成絆索，餌換成連環扣：開局就帶三張陷阱流的牌。',deck:['quan','quan','ban','jing','jing','jie','lian','kan']},tie:{name:'梭哈起手',txt:'一張拳腳換成梭哈，一張鏡盾換成對沖：加碼押中打更痛，押錯賠更少。',deck:['quan','suo','du','jing','dui','jie','er','kan']},qi:{name:'快刀起手',txt:'一張拳腳換成斷魂刀，餌換成迷香：一張重刀，加一張能壓風聲的守。',deck:['duan','quan','du','jing','jing','jie','mi','kan']}};
+function newRun(hero,opt){opt=opt||{};const H=HEROES[hero]||null,dk=(opt.alt&&ALT[hero]?ALT[hero].deck:QMX.starter).slice();if(H&&H.card)dk.push(H.card);const r={hero:H?hero:null,act:1,hp:CFG.hp+(H&&H.hp||0),max:CFG.hp+(H&&H.hp||0),deck:dk,ups:dk.map(()=>null),relics:[],wind:0,stage:0,offer:null,done:null,hist:[],silver:CFG.silver0+(H&&H.silver||0),removes:0,row:-1,col:0,map:genMap(),seen:[],foe:'pa',node:null,path:[]};r.rank=Math.max(1,Math.min(10,opt.rank||1));r.daily=opt.daily||null;r.alt=!!opt.alt;r.afu=!opt.daily&&opt.afu?{...opt.afu}:null;if(r.daily){const keep=R.rnd;R.rnd=mulberry(r.daily^0x9e3779b9);r.maps={1:genMap(1),2:genMap(2),3:genMap(3)};r.map=r.maps[1];R.rnd=keep}if(rk(r,10)){r.deck.push('pozhan');r.ups.push(null)}if(CFG.startPick)r.offer={cards:offerCards(),relics:[],start:1};return r}
+const QMX={starter:STARTER};
+function afuRoll(){return{f2:sample(ACT[2].pool,1)[0],f3:sample(ACT[3].pool,1)[0],ev:sample(Object.keys(EVENTS).filter(e=>e!=='tea2'),1)[0]}}
+function practice(hero,foe,hab,alt){const r=newRun(hero,{alt});r.offer=null;r.practice={foe,hab:hab||null};r.foe=foe;r.row=1;r.act=FOE[foe]&&QD.FOE[foe].tier?Math.min(3,QD.FOE[foe].tier):1;r.node={t:FOE[foe].boss?'boss':'fight'};r.foeHp=null;return r}
+const RANKS=[null,
+ {name:'外門',txt:'一般難度。'},
+ {name:'入門',txt:'一般牌局的對手生命 +15%。'},
+ {name:'記名',txt:'每場牌堆多 2 張對手自己的牌。'},
+ {name:'正式弟子',txt:'風聲滿了火將出手後，風聲回到 1，不是 0。'},
+ {name:'堂主',txt:'正將和每一幕的王開局多埋 2 個伏。'},
+ {name:'香主',txt:'打完一場少回 8 生命，茶館只回 8（原本 14），在茶館練手升級要付 10 兩。'},
+ {name:'護法',txt:'當鋪的牌、遺物和刪牌都貴 20%。'},
+ {name:'長老',txt:'開打前和打的時候，不再列出對手可能有哪三種習慣。'},
+ {name:'副掌門',txt:'王多一個階段：生命 +20%，打到一半換習慣時，牌堆、棄牌和雙方手牌全部洗回去重發。'},
+ {name:'掌門',txt:'開局帶一張丟不掉的「破綻」：你打出來沒有效果，他抽到打出就是 10 點的攻。'}];
+const rk=(run,n)=>(run.rank||1)>=n;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function unseed(){R.rnd=Math.random;QD.setRnd(Math.random)}
+function seedAll(seed){const f=mulberry(seed);R.rnd=f;QD.setRnd(f);return f}
+function dailySeed(d){d=d||new Date();const s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();return s}
+function dailyHero(seed){const h=Object.keys(HEROES);return h[mulberry(seed^0x5bd1e995)()*h.length|0]}
+// ---------- 牌局：交給暗牌＋喊牌 ----------
+function create(run){
+ const D=QD.create(run.foe,{deck:run.deck.map((k,i)=>({k,u:run.ups[i]||null})),hp:run.hp,max:run.max,wind:run.wind,relics:run.relics.slice(),set:setOf(run.deck),start:{g:run.deck.filter(k=>TAG[k]==='g').length,k:run.deck.filter(k=>TAG[k]==='k').length,m:run.deck.filter(k=>TAG[k]==='m').length},ehp:run.foeHp,tut:run.row===0&&run.act===1,pmem:run.pmem||null,hero:run.hero||null,silver:run.silver,extraE:rk(run,3)?2:0,windFloor:rk(run,4)?1:0,eliteAmb:rk(run,5)&&(run.node&&(run.node.t==='elite'||run.node.t==='boss'))?2:0,hideHab:rk(run,8),reshuf:rk(run,9),hab:run.practice&&run.practice.hab||undefined,noSw:!!(run.practice&&run.practice.hab)});
+ D.run=run;if(setOf(run.deck))D.setName=SETS[setOf(run.deck)].name;return D;
+}
+function finish(S){ // after battle; returns 'lost' | 'won' (whole run) | 'reward'
+ const run=S.run;{const m=run.pmem||(run.pmem={a:0,d:0,t:0});S.hist.forEach(x=>{if(x.pc)m[x.pc]++})}run.hist.push({foe:S.F.name,fk:S.fk,act:run.act,row:run.row,win:S.over.winner==='p',end:S.over.winner,rounds:S.round,hp:S.hp.p});
+ run.gained=0;run.healed=0;run.newAct=0;run.endKind=S.over.winner;
+ if(S.over.winner==='e'){run.wind=S.wind;run.hp=0;run.done='lost';return'lost'}
+ run.stage++;run.hp=S.hp.p;run.wind=S.wind;if(S.silverGain)run.silver+=S.silverGain;
+ if(S.over.winner==='esc'){const l=Math.min(run.silver,QD.CFG.escSilver);run.silver-=l;run.lost=l;return'esc'}
+ if(S.over.winner==='truce'){run.silver+=QD.CFG.truceSilver;run.gained=QD.CFG.truceSilver;run.wind=Math.max(0,run.wind-QD.CFG.truceWind);const b=run.hp;run.hp=Math.min(run.max,run.hp+CFG.heal);run.healed=run.hp-b;return'truce'}
+ if(S.F.boss&&run.act>=CFG.acts){run.done='won';return'won'}
+ const g=run.row>=4?CFG.winB:CFG.winA;run.silver+=g;run.gained=g;
+ const before=run.hp;
+ if(S.F.boss){run.act++;run.newAct=run.act;run.map=run.maps?run.maps[run.act]:genMap(run.act);run.row=-1;run.col=0;run.path=[];run.lastFoe=null;run.hp=Math.min(run.max,run.hp+CFG.actHeal)}
+ else run.hp=Math.min(run.max,run.hp+CFG.heal-(rk(run,6)?8:0));
+ run.healed=run.hp-before;
+ run.offer={cards:offerCards(),relics:[]};
+ if(run.newAct){const left=RULE.filter(r=>!run.relics.includes(r));if(left.length)run.offer.rule=sample(left,Math.min(CFG.ruleN,left.length))}
+ return'reward';
+}
+// ---------- map ----------
+const NODE={fight:'牌局',tea:'茶館',pawn:'當鋪',rumor:'江湖傳聞',boss:'賭坊',elite:'正將'};
+function rowType(r){
+ if(r===6)return'tea';
+ const w=r<=2?{fight:.6,rumor:.4}:r===5&&CFG.noTea5?{fight:.5,rumor:.27,pawn:.23}:{fight:.4,rumor:.22,pawn:.2,tea:.18};
+ let x=R.rnd(),t='fight';for(const k in w){x-=w[k];if(x<0){t=k;break}}return t;
+}
+function genMap(act){act=act||1;
+ const rows=[[{t:'fight',c:0,next:[0,1,2]}]];
+ for(let r=1;r<=6;r++){const row=[0,1,2].map(c=>({t:rowType(r),c,next:[]}));
+  if(r>=2&&r<=5&&row.every(n=>n.t===row[0].t))row[1+Math.floor(R.rnd()*2)].t=row[0].t==='fight'?'rumor':'fight';
+  rows.push(row)}
+ if(act===3)rows[6]=[0,1,2].map(c=>({t:'elite',c,next:[]}));
+ // make sure the middle rows have a pawn and a tea somewhere, and every row 1-5 has a fight
+ const mid=[2,3,4,5];
+ if(!mid.some(r=>rows[r].some(n=>n.t==='pawn'))){const r=2+Math.floor(R.rnd()*2);rows[r][Math.floor(R.rnd()*3)].t='pawn'}
+ if(!mid.some(r=>rows[r].some(n=>n.t==='tea'))){const r=(CFG.noTea5?3:4)+Math.floor(R.rnd()*2);rows[r][Math.floor(R.rnd()*3)].t='tea'}
+ for(let r=1;r<=5;r++)if(!rows[r].some(n=>n.t==='fight'))rows[r][Math.floor(R.rnd()*3)].t='fight';
+ rows.push([{t:'boss',c:0,next:[]}]);
+ for(let r=1;r<=5;r++){
+  for(const n of rows[r]){n.next=[n.c];if(R.rnd()<0.55){const d=n.c===0?1:n.c===2?-1:(R.rnd()<.5?-1:1);n.next.push(n.c+d)}}
+  for(let c=0;c<3;c++)if(!rows[r].some(n=>n.next.includes(c)))rows[r][c].next.push(c);
+  // no crossing edges: if a->a+1 and (a+1)->a both exist, drop one
+  for(let c=0;c<2;c++)if(rows[r][c].next.includes(c+1)&&rows[r][c+1].next.includes(c))rows[r][c+1].next=rows[r][c+1].next.filter(x=>x!==c);
+  for(let c=0;c<3;c++)if(!rows[r].some(n=>n.next.includes(c)))rows[r][c].next.push(c);
+ }
+ rows[6].forEach(n=>n.next=[0]);
+ rows.forEach(row=>row.forEach(n=>n.next.sort()));
+ // every route must pass at least CFG.minFights fights in rows 1-5
+ for(let guard=0;guard<20&&CFG.minFights;guard++){
+  const mn=[];for(let r=5;r>=1;r--){mn[r]=rows[r].map(n=>(n.t==='fight'?1:0)+(r<5?Math.min(...n.next.map(x=>mn[r+1][x])):0))}
+  const best=Math.min(...mn[1]);if(best>=CFG.minFights)break;
+  // walk one cheapest route and turn a non-fight stop on it into a fight
+  let c=mn[1].indexOf(best);const path=[];for(let r=1;r<=5;r++){path.push([r,c]);if(r<5){const n=rows[r][c];c=n.next.reduce((a,x)=>mn[r+1][x]<mn[r+1][a]?x:a,n.next[0])}}
+  const pawns=[2,3,4,5].reduce((a,r)=>a+rows[r].filter(n=>n.t==='pawn').length,0);let cand=path.filter(([r,c])=>rows[r][c].t!=='fight');const c2=cand.filter(([r,c])=>!(pawns<=1&&rows[r][c].t==='pawn'));if(c2.length)cand=c2;const pref=t=>t==='rumor'?0:t==='tea'?1:2;
+  cand.sort((a,b)=>pref(rows[a[0]][a[1]].t)-pref(rows[b[0]][b[1]].t)||R.rnd()-.5);
+  const [r,cc]=cand[0];rows[r][cc].t='fight';
+ }
+ // put back a pawn / tea if the fights pushed them out, only onto rumor stops (keeps the fight count)
+ const fix=(t,rs)=>{if([2,3,4,5].some(r=>rows[r].some(n=>n.t===t)))return;const sp=[];rs.forEach(r=>rows[r].forEach(n=>{if(n.t==='rumor')sp.push(n)}));if(sp.length)sp[Math.floor(R.rnd()*sp.length)].t=t};
+ fix('pawn',[2,3,4,5]);fix('tea',CFG.noTea5?[3,4]:[4,5]);
+ return rows;
+}
+function choices(run){if(run.done)return[];if(run.row<0)return[0];const n=run.map[run.row][run.col];return n?n.next.slice():[]}
+function enter(run,c){
+ if(!choices(run).includes(c))return null;
+ run.row++;run.col=c;const n=run.map[run.row][c];run.node=n;run.foeHp=run.row===0&&run.act===1?CFG.tutHp:null;run.path.push([run.row,c]);run.shop=null;run.event=null;run.teaDone=false;run.eventDone=false;
+ if(n.t==='fight'){const A=ACT[run.act];const pool=A?A.pool:run.row===0?['pa']:TIER[run.row>=4?'B':'A'];const left=pool.filter(k=>k!==run.lastFoe);run.foe=!A&&run.row===0?'pa':sample(left.length?left:pool,1)[0];if(A&&run.afu&&!run.afu['u'+run.act]&&run.afu['f'+run.act]){run.foe=run.afu['f'+run.act];run.afu['u'+run.act]=1}run.lastFoe=run.foe}
+ else if(n.t==='elite')run.foe=ACT[run.act].elite;
+ else if(n.t==='boss')run.foe=ACT[run.act]?ACT[run.act].boss:'boss';
+ else if(n.t==='pawn')run.shop=genShop(run);
+ else if(n.t==='rumor'){const left=Object.keys(EVENTS).filter(e=>!run.seen.includes(e)&&EVENTS[e].ok(run));let e=sample(left.length?left:['tea2'],1)[0];if(run.afu&&run.afu.ev&&!run.afu.uev&&left.includes(run.afu.ev)){e=run.afu.ev;run.afu.uev=1}run.seen.push(e);run.event=e}
+ if((n.t==='fight'||n.t==='boss'||n.t==='elite')&&(run.row>0||run.act>1)){const m=((run.act>1&&CFG.hpMulA[run.act])||CFG.hpMul)[run.row]||1;if(m!==1)run.foeHp=Math.round(FOE[run.foe].hp*m)}
+ if(n.t==='fight'&&rk(run,2)&&!(run.row===0&&run.act===1))run.foeHp=Math.round((run.foeHp||FOE[run.foe].hp)*1.15);
+ if(n.t==='boss'&&rk(run,9))run.foeHp=Math.round((run.foeHp||FOE[run.foe].hp)*1.2);
+ return n.t;
+}
+// ---------- deck edits ----------
+function addCard(run,k,u){run.deck.push(k);run.ups.push(u||null)}
+function canRemove(run){return run.deck.length>CFG.minDeck}
+function removeAt(run,i){if(i<0||i>=run.deck.length||!canRemove(run)||QD.K[run.deck[i]].fixed)return null;const k=run.deck.splice(i,1)[0];run.ups.splice(i,1);return k}
+function upgrade(run,i,m){if(i<0||i>=run.deck.length||run.ups[i]||K[run.deck[i]].fixed||(m!=='+'&&m!=='-')||(m==='-'&&!canWeaken(run.deck[i])))return false;run.ups[i]=m;return true}
+function canWeaken(k){return !!K[k]&&Object.keys(K[k].foe).length>0}
+function upText(k,m){
+ if(m==='-')return K[k].c==='s'?'敵用削弱：他用這張千術沒有效果':'敵用效果減半：他打出這張時，傷害、中毒、陷阱、回血和格擋都只剩一半';
+ return K[k].c==='s'?'你用面強化：用這張千術不升風聲':'你用面強化：'+QD.text(k,'p','+');}
+function teaRest(run){if(run.silver<(CFG.teaCost||0))return-1;run.silver-=CFG.teaCost||0;const h=Math.min(rk(run,6)?8:CFG.teaHeal,run.max-run.hp);run.hp+=h;run.teaDone=true;return h}
+// ---------- pawn shop ----------
+function genShop(run){
+ const cards=sample(POOL.concat(BAIT),3).map(k=>({k,p:Math.round((CFG.cardP[0]+Math.floor(R.rnd()*(CFG.cardP[1]-CFG.cardP[0]+1)))*(rk(run,7)?1.2:1)),sold:false}));
+ const left=NORM.filter(r=>!run.relics.includes(r));
+ return{cards,relic:left.length?{r:sample(left,1)[0],p:Math.round(CFG.relicP*(rk(run,7)?1.2:1)),sold:false}:null,rmUsed:0};
+}
+function rmCost(run){return Math.round((CFG.rmCost+CFG.rmInc*run.removes)*(rk(run,7)?1.2:1))}
+function teaUpCost(run){return rk(run,6)?10:0}
+function buyCard(run,i){const it=run.shop&&run.shop.cards[i];if(!it||it.sold||run.silver<it.p)return false;run.silver-=it.p;it.sold=true;addCard(run,it.k);return true}
+function buyRelic(run){const it=run.shop&&run.shop.relic;if(!it||it.sold||run.silver<it.p)return false;run.silver-=it.p;it.sold=true;gainRelic(run,it.r);return true}
+function pawnRemove(run,i){if(!run.shop||run.shop.rmUsed>=CFG.rmPer||run.silver<rmCost(run)||!canRemove(run))return null;const c=rmCost(run);const k=removeAt(run,i);if(!k)return null;run.silver-=c;run.removes++;run.shop.rmUsed++;return k}
+// ---------- wind outside battle ----------
+function windUp(run,n){run.wind+=n;let t=`風聲升到 ${Math.min(run.wind,CFG.windMax)}`;if(run.wind>=CFG.windMax){run.wind=0;const l=Math.min(CFG.windDmg,run.hp-1);run.hp-=l;t+=`，風聲滿了，火將出手，你失去 ${l} 生命`}return t}
+function hurt(run,n){const l=Math.min(n,run.hp-1);run.hp-=l;return l}
+// ---------- rumors (events) ----------
+const EVENTS={
+ dice:{title:'街頭賭局',text:'巷口有人擺攤擲骰，押 20 兩，點數比莊家大就拿回 50 兩。看起來公道，但攤子上的骰子可能灌了鉛。',ok:r=>true,
+  opts:[{label:'押 20 兩',can:r=>r.silver>=20,go:r=>{r.silver-=20;if(R.rnd()<0.45){r.silver+=50;return'你擲出大點，拿回 50 兩。'}return'莊家點數比你大，20 兩沒了。'}},
+   {label:'看穿他的灌鉛骰，當場拆穿（風聲 +1，拿 30 兩封口費）',can:r=>true,go:r=>{r.silver+=30;return'他塞給你 30 兩，求你別聲張。'+windUp(r,1)+'。'}},
+   {label:'走開',can:r=>true,go:r=>'你沒停下腳步。'}]},
+ teller:{title:'落難說書人',text:'茶棚角落一位說書人窮得沒飯吃。他說年輕時混過千門，給他 15 兩，他就教你一手。',ok:r=>true,
+  opts:[{label:'給 15 兩，升級一張牌',can:r=>r.silver>=15&&r.ups.some(u=>!u),go:r=>{r.silver-=15;return{t:'他把手法教給你。選一張牌升級。',pick:'up'}}},
+   {label:'請他喝酒換一招（免費升級一張牌，風聲 +1）',can:r=>r.ups.some(u=>!u),go:r=>({t:'酒過三巡，他教了你一手。選一張牌升級。'+windUp(r,1)+'。',pick:'up'})},
+   {label:'聽完故事就走（回 8 生命）',can:r=>true,go:r=>{const h=Math.min(8,r.max-r.hp);r.hp+=h;return`故事很下飯，你回了 ${h} 生命。`}}]},
+ drug:{title:'黑市藥販',text:'一個蒙面藥販攔住你：「試試我的新藥，不收錢，只要借你一點血。」',ok:r=>NORM.some(x=>!r.relics.includes(x)),
+  opts:[{label:'讓他抽血（失去 7 生命，換一個隨機遺物）',can:r=>r.hp>8,go:r=>{const left=NORM.filter(x=>!r.relics.includes(x));const x=sample(left,1)[0];gainRelic(r,x);hurt(r,7);return`你失去 7 生命，拿到遺物「${RELICS[x].name}」：${RELICS[x].txt}`}},
+   {label:'花 30 兩買傷藥（回 15 生命）',can:r=>r.silver>=30,go:r=>{r.silver-=30;const h=Math.min(15,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}},
+   {label:'走開',can:r=>true,go:r=>'你繞過他。'}]},
+ guard:{title:'官差盤查',text:'城門口官差搜身，你袖子裡的牌藏不住了。',ok:r=>true,
+  opts:[{label:'塞 20 兩了事',can:r=>r.silver>=20,go:r=>{r.silver-=20;return'官差收了錢，揮手讓你過去。'}},
+   {label:'把一張牌丟進水溝（刪一張牌，風聲 +1）',can:r=>canRemove(r),go:r=>({t:'選一張牌丟掉。'+windUp(r,1)+'。',pick:'rm'})},
+   {label:'硬闖（失去 8 生命）',can:r=>true,go:r=>`你挨了幾棍才衝出城門，失去 ${hurt(r,8)} 生命。`}]},
+ friend:{title:'舊識托牌',text:'以前同門的師兄塞給你一張牌：「替我保管，別問是什麼。」',ok:r=>true,
+  opts:[{label:'收下（得一張隨機新牌和 25 兩）',can:r=>true,go:r=>{const k=sample(POOL.concat(BAIT),1)[0];addCard(r,k);r.silver+=25;return`你收下「${DEFS[k].name}」和 25 兩。你用：${DEFS[k].you}；敵用：${DEFS[k].foe}。`}},
+   {label:'婉拒',can:r=>true,go:r=>'你搖搖頭，師兄嘆口氣走了。'}]},
+ code:{title:'千門暗號',text:'牆上刻著千門的暗號，意思是「此處可銷贓」。',ok:r=>canRemove(r),
+  opts:[{label:'對上暗號（免費刪一張牌，風聲 +1）',can:r=>canRemove(r),go:r=>({t:'選一張牌交出去。'+windUp(r,1)+'。',pick:'rm'})},
+   {label:'假裝沒看到',can:r=>true,go:r=>'你低頭走過。'}]},
+ job:{title:'賭坊打雜',text:'賭坊後門缺人洗牌，一晚 35 兩。只是在賭坊露臉，難免有人記住你。',ok:r=>true,
+  opts:[{label:'接下這份工（拿 35 兩，風聲 +1）',can:r=>true,go:r=>{r.silver+=35;return'你洗了一晚的牌，拿到 35 兩。'+windUp(r,1)+'。'}},
+   {label:'不幹',can:r=>true,go:r=>'你沒興趣。'}]},
+ mark:{title:'肥羊上門',text:'一個外地富商在酒樓炫耀錢袋。你可以設個小局，也可以順手牽羊。',ok:r=>true,
+  opts:[{label:'設局騙他（拿 45 兩，牌組多一張「虎頭鍘」：他的保鑣記住你了）',can:r=>true,go:r=>{r.silver+=45;addCard(r,'hu');return'你贏走 45 兩。保鑣的「虎頭鍘」混進了你的牌堆，對手抽到打出來，會對你造成 12 傷害。'}},
+   {label:'順手摸走錢袋（拿 25 兩，風聲 +1）',can:r=>true,go:r=>{r.silver+=25;return'錢袋裡有 25 兩。'+windUp(r,1)+'。'}},
+   {label:'算了',can:r=>true,go:r=>'你看著他走遠。'}]},
+ bank:{title:'地下錢莊',text:'錢莊掌櫃笑咪咪地說：「借錢不急著還，只要帶著這錠元寶就好。」',ok:r=>true,
+  opts:[{label:'借 60 兩（牌組多一張「金元寶」：對手抽到打出來會回 12 生命）',can:r=>true,go:r=>{r.silver+=60;addCard(r,'jin');return'你拿到 60 兩。「金元寶」進了你的牌堆，記得找機會去當鋪處理掉。'}},
+   {label:'不借',can:r=>true,go:r=>'你沒碰他的錢。'}]},
+ tea2:{title:'路邊茶攤',text:'走累了，路邊有個茶攤。',ok:r=>true,opts:[{label:'坐下喝茶（回 6 生命）',can:r=>true,go:r=>{const h=Math.min(6,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}}]}
+};
+function doEvent(run,j){const E=EVENTS[run.event];if(!E||run.eventDone)return null;const o=E.opts[j];if(!o||!o.can(run))return null;run.eventDone=true;const res=o.go(run);return typeof res==='string'?{t:res}:res}
+function pickCard(run,k){if(k&&run.offer&&run.offer.cards.includes(k))addCard(run,k);if(run.offer){if(run.offer.start)run.offer=null;else run.offer.cards=null}}
+function pickRule(run,r){if(r&&run.offer&&run.offer.rule&&run.offer.rule.includes(r))run.relics.push(r);if(run.offer)run.offer.rule=null}
+function pickRelic(run,r){if(r&&run.offer&&run.offer.relics.includes(r))gainRelic(run,r);run.offer=null}
+return{UNL,setUnlocks,gainRelic,ALT,afuRoll,practice,ACT,unseed,seedAll,dailySeed,dailyHero,RANKS,teaUpCost,HEROES,canWeaken,FOE,TIER,NODE,EVENTS,genMap,choices,enter,addCard,canRemove,removeAt,upgrade,upText,teaRest,genShop,rmCost,buyCard,buyRelic,pawnRemove,doEvent,windUp,SETS,setOf,TAG,QMX,DEFS,RELICS,POOL,STARTER,BAIT,CFG,R,newRun,create,finish,pickCard,pickRelic,pickRule,RULE,offerCards};
+})();
+if(typeof module!=='undefined')module.exports=QM;
+
+{
+const $=id=>document.getElementById(id),D=QM.DEFS,C=QM.CFG;
+let S=null,run=null,timer=[],dsel=null,dseen=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// v31 角色立繪：四位主角、千門八將、影子。第一幕的對手沒有立繪。
+const PORT=new Set(['shen','liu','tie','qi','feng','yaoj','fan','ti','tuo','chu','huo','zheng','ying','pa','da','yao','lao','boss']),PTALL=new Set(['pa','da','yao','lao','boss']);
+const por=k=>PORT.has(k)?(PTALL.has(k)?`<img class="por tall${k==='pa'?' low':''}" src="img/p/${k}.webp" alt="" width="600" height="800" decoding="async">`:`<img class="por" src="img/p/${k}.webp" alt="" width="600" height="664" decoding="async">`):'';
+const later=(f,ms)=>timer.push(setTimeout(f,ms));
+const owner=k=>D[k].o==='p';
+const RN={b:'爆發',t:'暗算',c:'控場',m:'陷阱',g:'吹牛',k:'加碼'};
+const CC={a:'攻',d:'守',t:'陷',s:'術'};
+const ACTN={1:'茶樓街',2:'運河碼頭',3:'千門總壇'},ACTBOSS={1:'賭坊老闆',2:'提將',3:'影子'};
+const readLine=F=>F.read?`<b>他讀你</b>：${esc(F.read)}`:'';
+const habPool=(F,tut)=>run&&run.practice?(run.practice.show&&S?`練習桌：他現在用的習慣是「${esc(QD.HAB[S.hab].n)}」${run.practice.hab?'，整場不換':'，半血時會換'}。`:`練習桌：不顯示他用哪一種。可能的習慣：${F.pool.map(h=>esc(QD.HAB[h].n)).join('／')}`):run&&run.rank>=8&&!tut?'長老輩分：不列出他可能有哪幾種習慣，從牌路自己看。':tut?`教學局他只有一種習慣：${esc(QD.HAB[F.pool[0]].n)}，不會換。`:`他可能的習慣（每場用一種，剩一半生命時暗中換）：${F.pool.map(h=>esc(QD.HAB[h].n)).join('／')}`;
+const rt=k=>QM.TAG[k]?`<span class="rt rr${QM.TAG[k]}">${RN[QM.TAG[k]]}</span>`:'';
+const upB=u=>u?`<span class="upb ${u==='+'?'up':'dn'}">${u==='+'?'強':'削'}</span>`:'';
+const catB=k=>`<span class="dcat c-${D[k].c}">${CC[D[k].c]}</span>`;
+const SEALI=c=>`img/seal-${c}.webp`;
+// v32 剋制：守剋攻、攻剋陷、陷剋守
+const KBEAT={d:'a',a:'t',t:'d'},KBY={a:'d',t:'a',d:'t'};
+const kzLine=c=>c==='s'?'千術：蓋牌前用':`剋${CC[KBEAT[c]]}・被${CC[KBY[c]]}剋`;
+function bigNum(k,side,u){const f=QD.face(k,side,u||null);if(f.trick)return['—',''];if(f.dmg)return[f.dmg,'傷'];if(f.trap)return[f.trap,'陷'];if(f.blk)return[f.blk,'擋'];if(f.heal)return[f.heal,'回'];if(f.po)return[f.po,'毒'];return['—','']}
+function rws(k,side){const R={};QD.riders(k,side).forEach(([r,t])=>R[r]=t);return`<span class="rws">${['w','t','l'].map(r=>`<span class="${r}${R[r]?'':' no'}"><i>${QD.RES[r]}</i><b class="v">${R[r]?esc(R[r]):'—'}</b></span>`).join('')}</span>`}
+function faceH(k,side,u,cls){const d=QD.K[k],[n,un]=bigNum(k,side,u),mine=d.o==='p';
+ return`<span class="face ${cls}"><span class="top"><img class="sl" src="${SEALI(d.c)}" alt="${CC[d.c]}">${mine?'<img class="mk" src="img/leaf2.webp" alt="你帶來的牌">':'<img class="mk" src="img/di.webp" alt="他帶來的牌">'}<span class="bn">${n}${un?`<small>${un}</small>`:''}</span></span><span class="nm">${d.name}</span><em>${side==='p'?'你用':'敵用'}</em><span class="bt">${esc(QD.text(k,side,u||null,'base'))}</span>${rws(k,side)}</span>`}
+function bigCard(k,u){const d=QD.K[k];
+ return `<div class="opt-card"><div class="big fc" aria-label="${d.name}（${QD.CATN[d.c]}）"><span class="fi">${faceH(k,'p',u,'fr')}${faceH(k,'e',u,'bk')}</span>${upB(u)}${rt(k)}</div><button type="button" class="btn sm fbtn" data-flip="1" aria-pressed="false">看敵用面</button></div>`;
+}
+function runbar(){
+ document.body.dataset.act=run.practice?'1':String(run.act||1);
+ const w=S&&!S.over?S.wind:run.wind,dots=Array.from({length:C.windMax},(_,i)=>`<i class="${i<w?'on':''}"></i>`).join(''),wl=`風聲 ${w}／${C.windMax}`;
+ const rel=run.relics.map(r=>`<button class="relic${QM.RELICS[r].rule?" rule":""}" data-r="${r}">${QM.RELICS[r].name}</button>`).join('')||'<span class="mute">還沒有遺物</span>';
+ const st=QM.setOf(run.deck);
+ return `${run.hero?`<span class="hero">${QM.HEROES[run.hero].name}・${run.daily?'今日牌局':(run.rank||1)+'・'+QM.RANKS[run.rank||1].name}</span>`:''}${run.practice?'<span class="stage">練習桌</span>':`<span class="stage">第 ${run.act||1} 幕・第 ${Math.max(1,run.row+1)}／${run.map.length} 站${S&&!S.over&&run.row===0&&(run.act||1)===1&&!$('battle').hidden?'・教學局':''}</span>`}<span class="silver">銀兩 ${run.silver}</span>${st?`<button class="relic set" data-set="${st}">${QM.SETS[st].name}</button>`:''}<span class="wind" role="img" aria-label="${wl}" title="${wl}">${dots}</span><span class="mute">風聲 ${w}／${C.windMax}</span><span class="rels">${rel}</span><button class="btn sm" id="deckbtn">看牌組</button>`;
+}
+function deckHtml(){
+ const cnt={};run.deck.forEach((k,i)=>{const key=k+'|'+(run.ups[i]||'');cnt[key]=(cnt[key]||0)+1});
+ const cards=Object.entries(cnt).map(([key,n])=>{const[k,u]=key.split('|');return`<li><b>${D[k].name}</b>（${CC[D[k].c]}）${u?(u==='+'?'（已強化）':'（已削弱）'):''}${QM.TAG[k]?'（'+RN[QM.TAG[k]]+'）':''}${n>1?' ×'+n:''}：你用 ${esc(QD.text(k,'p',u||null))}；敵用 ${esc(QD.text(k,'e',u||null))}</li>`}).join('');
+ const rel=run.relics.map(r=>`<li><b>${QM.RELICS[r].name}</b>：${esc(QM.RELICS[r].txt)}</li>`).join('')||'<li>還沒有</li>';
+ return `<p><b>你的牌（${run.deck.length} 張）</b>：每場都會和對手的 4 張牌洗成一疊，你和他都從這疊抽。他抽到你的牌，就用敵用那面打你。<br>${esc(setLine())}</p><ul>${cards}</ul><p><b>遺物</b></p><ul>${rel}</ul>`;
+}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function openR(title,sub,step){$('rtitle').textContent=title;$('rsub').textContent=sub||'';$('rstep').textContent=step||'';$('ropts').innerHTML='';$('ropts').className='opts';$('rskip').hidden=false;$('mapv').hidden=true;$('reward').hidden=false;if(run)$('runbar').innerHTML=runbar();$('reward').scrollTop=0;const sh=$('reward').querySelector('.sheet');if(sh)sh.scrollTop=0}
+function skipAs(text,kind){$('rskip').textContent=text;$('rskip').dataset.kind=kind;$('rskip').hidden=false}
+function focusR(){const b=$('ropts').querySelector('button:not([disabled])')||$('rskip');b.focus()}
+function showReward(){
+ const h=run.hist[run.hist.length-1];
+ openR(run.newAct?`第 ${run.newAct-1} 幕過關：贏了${h.foe}`:`贏了${h.foe}`,'');
+ $('rsub').innerHTML=`打了 ${h.rounds} 回合，拿到 ${run.gained} 兩銀子，現在有 ${run.silver} 兩。<span class="rest">${run.healed?`${run.newAct?'過幕先休整':'打完喘口氣'}，回了 ${run.healed} 生命，現在 ${run.hp}／${run.max}。${run.newAct?'':'想多回一點要去茶館。'}`:`生命是滿的（${run.hp}／${run.max}），不用回。`}</span>${run.newAct?`<span class="rest">下一站是第 ${run.newAct} 幕「${ACTN[run.newAct]}」，坐鎮的是千門八將，每一位都在讀你某件事。</span>`:''}`;
+ const first=h.row===0&&(h.act||1)===1;
+ if(first)$('rsub').innerHTML+='<span class="rest">教學局結束。之後的對手血比較多，習慣也各不相同：開打前先看他可能有哪幾種習慣，打的時候猜他用哪一種。</span>';
+ if(first)$('rstep').innerHTML='<b>選一張新牌。</b>牌角下方的小印是它屬於哪一路，共六路，每次只出其中三路。同一路收滿 3 張就「成套」，之後每場都有額外效果：<span class="setl"><b>爆發</b>每張攻 +3 傷害</span><span class="setl"><b>暗算</b>每場第一次千術不升風聲，他開局中毒 3 層</span><span class="setl"><b>控場</b>開局風聲 −1，守回血多 3</span><span class="setl"><b>陷阱</b>你的埋伏每個多 4 傷害；每收 1 張，開局多埋 1 個伏（最多 2）</span><span class="setl"><b>吹牛</b>每收 1 張，開局多 1 點底氣（最多 2）</span><span class="setl"><b>加碼</b>每收 1 張，開局多 1 個籌碼（最多 2）</span>'+esc(setLine());
+ else $('rstep').textContent='選一張新牌加進你的牌組（他抽到時會用敵用面打你）。'+setLine();
+ $('ropts').innerHTML=run.offer.cards.map(k=>`<div class="opt">${bigCard(k)}<button class="btn pri" data-pick="${k}">拿${D[k].name}</button></div>`).join('');
+ skipAs('都不要','card');focusR();
+}
+function showRule(){
+ openR('過幕獎勵：改規則的遺物','每過一幕，可以從三件裡挑一件。這種遺物不是加數字，而是改掉一條規則，整趟都有效，要配合你的打法挑。','選一件帶走。');
+ $('ropts').innerHTML=run.offer.rule.map(r=>`<div class="opt rel"><h4>${QM.RELICS[r].name}</h4><p>${esc(QM.RELICS[r].txt)}</p><button class="btn pri" data-rule="${r}">拿${QM.RELICS[r].name}</button></div>`).join('');
+ skipAs('都不要','rule');focusR();
+}
+function setLine(){
+ const n={b:0,t:0,c:0,m:0,g:0,k:0};run.deck.forEach(k=>{if(QM.TAG[k])n[QM.TAG[k]]++});
+ const s=QM.setOf(run.deck);
+ return s?`你已經${QM.SETS[s].name}：${QM.SETS[s].txt}。`:`目前收了：爆發 ${n.b}、暗算 ${n.t}、控場 ${n.c}、陷阱 ${n.m}、吹牛 ${n.g}、加碼 ${n.k} 張，同一路滿 3 張成套。`;
+}
+function showStart(){
+ openR('出發前','先挑一張牌帶上路。每場你的牌和對手的牌洗成一疊，雙方都從這疊抽：你打出用「你用」那面，他抽到就用朱紅的「敵用」那面打你。','選一張加進牌組。按牌下的「看敵用面」翻過來，看清楚他抽到時會怎樣。');
+ $('ropts').innerHTML=run.offer.cards.map(k=>`<div class="opt">${bigCard(k)}<button class="btn pri" data-pick="${k}">拿${D[k].name}</button></div>`).join('');
+ skipAs('都不要','start');focusR();
+}
+// ---------- map ----------
+const ICON={fight:'牌',tea:'茶',pawn:'當',rumor:'聞',boss:'王',elite:'將'};
+let msel=null;
+const xOf=(r,c)=>run.map[r].length===1?50:[17,50,83][c];
+const ROWH=86,TOP=44;
+function nodeDesc(r,c){const n=run.map[r][c];
+ const A=run.act||1;
+ if(n.t==='fight')return A===1&&r===0?'第一場牌局：對扒手，他血比較少，先熟悉喊牌、蓋牌和加碼。':A===2?`打一場牌局，對手是風將、謠將或反將之一，各讀你一件事。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。`:A===3?`打一場牌局，對手是脫將、除將或火將之一，各讀你兩件事，各有怪招。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。`:`打一場牌局，對手是${r>=4?'藥師或老千（比較硬）':'扒手或打手'}。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。會掉血。`;
+ if(n.t==='elite')return`正將坐鎮，生命 ${Math.round(QM.FOE.zheng.hp*((QM.CFG.hpMulA[3]||[])[r]||1)*(QD.CFG.eHp||1))}。他先說真話養信用，等你照他喊的剋他兩次就收網。三條路都得過他這關。`;
+ if(n.t==='tea')return`付 ${C.teaCost} 兩茶錢歇腳回 ${C.teaHeal} 生命，或免費挑一張牌升級（二選一）。不用打。`;
+ if(n.t==='pawn')return`花銀兩買牌、買遺物，或丟掉一張不想要的牌。你現在有 ${run.silver} 兩。`;
+ if(n.t==='rumor')return'會遇到一件江湖上的事，有好處也有代價，你自己選怎麼應對。不用打。';
+ const bk=A===1?'boss':A===2?'ti':'ying',bm=(A>1?QM.CFG.hpMulA[A]:QM.CFG.hpMul)[r]||1;
+ return`${QM.FOE[bk].name}（王），生命 ${Math.round(QM.FOE[bk].hp*bm*(QD.CFG.eHp||1))}。${A<3?`打贏就進第 ${A+1} 幕「${ACTN[A+1]}」，過幕會先休整。`:'他拿你牌組的複本跟你打。打贏就通關。'}`;}
+function mapStat(){const w=run.wind,dots=Array.from({length:C.windMax},(_,i)=>`<i class="${i<w?'on':''}"></i>`).join('')+` 風聲 <b>${w}／${C.windMax}</b>`;
+ const rel=run.relics.map(r=>`<button class="relic${QM.RELICS[r].rule?" rule":""}" data-r="${r}">${QM.RELICS[r].name}</button>`).join('');
+ return`<span class="ms hp2">生命 <b>${run.hp}／${run.max}</b></span><span class="ms">銀兩 <b>${run.silver}</b></span><span class="wind" title="風聲">${dots}</span><span class="ms">牌組 <b>${run.deck.length}</b> 張</span>${rel?`<span class="rels">${rel}</span>`:''}`}
+function renderMap(){
+ const M=run.map,cs=QM.choices(run),H=TOP*2+ROWH*(M.length-1);
+ const onPath=(r,c)=>run.path.some(([a,b])=>a===r&&b===c);
+ let lines='',nodes='';
+ M.forEach((row,r)=>row.forEach((n,c)=>{
+  const y=TOP+r*ROWH;
+  if(r<M.length-1)n.next.forEach(x=>{const walked=onPath(r,c)&&onPath(r+1,x);const open=r===run.row&&c===run.col&&cs.includes(x)||run.row<0&&r===0;
+   lines+=`<line x1="${xOf(r,c)}%" y1="${y}" x2="${xOf(r+1,x)}%" y2="${y+ROWH}" class="${walked?'wk':open?'op':''}"/>`});
+  const can=r===run.row+1&&cs.includes(c),cur=r===run.row&&c===run.col,done=onPath(r,c)&&!cur;
+  const cls=['node','t-'+n.t,can?'can':'',cur?'cur':'',done?'done':'',msel===c&&can?'sel':''].join(' ');
+  nodes+=`<button class="${cls}" style="left:${xOf(r,c)}%;top:${y}px" ${can?`data-node="${c}"`:'disabled'} aria-label="第 ${r+1} 站：${n.t==='boss'?'這一幕的王':QM.NODE[n.t]}${can?'，可以走':''}${cur?'，你在這裡':''}"><span class="ic" aria-hidden="true">${ICON[n.t]}</span>${cur?'<span class="here">你在這</span>':''}</button>`;
+ }));
+ $('mstat').innerHTML=mapStat();$('mtitle').textContent=`第${'一二三'[(run.act||1)-1]}幕・${ACTN[run.act||1]}・往${ACTBOSS[run.act||1]}去`;
+ $('mtip').textContent=run.row<0?`第 ${run.act||1} 幕「${ACTN[run.act||1]}」：從最上面出發，一路往下走到${ACTBOSS[run.act||1]}。每次只能走到跟你相連、有金框的那幾站。`:`第 ${run.row+1} 站走完了。選下一站：有金框的方印可以點，點了會先告訴你那是什麼。`;
+ $('mapbox').style.height=H+'px';{const lg=$('mapv').querySelector('.lg.t-elite');if(lg)lg.style.display=(run.act||1)<3?'none':''}
+ $('mapbox').innerHTML=`<svg class="mlines" width="100%" height="${H}" aria-hidden="true">${lines}</svg>${nodes}`;
+ const nr=run.row+1;
+ if(msel!=null&&cs.includes(msel)){$('mpanel').innerHTML=`<p><b>${M[nr][msel].t==='boss'?'這一幕的王':QM.NODE[M[nr][msel].t]}</b>：${esc(nodeDesc(nr,msel))}</p><div class="acts" style="margin-top:0"><button class="btn pri" id="mgo">去這裡</button><button class="btn" id="mback">再想想</button></div>`}
+ else $('mpanel').innerHTML=`<p class="mute">${cs.length>1?'點一個有金框的方印，看那站是什麼。':'只有一條路，點有金框的方印。'}</p>`;
+}
+function showMap(){
+ $('reward').hidden=true;$('mapv').hidden=false;msel=null;$('runbar').innerHTML=runbar();$('mdeck').hidden=true;$('mdecktg').textContent='看牌組';renderMap();
+ const cur=$('mapbox').querySelector('.can');if(cur)setTimeout(()=>{try{cur.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},60);
+}
+$('mapv').onclick=e=>{
+ const n=e.target.closest('[data-node]');
+ if(n){msel=+n.dataset.node;renderMap();const g=$('mgo');if(g)try{g.focus({preventScroll:true})}catch(e){g.focus()}const sn=$('mapbox').querySelector('.sel'),pn=$('mpanel');try{if(sn&&pn){const d=sn.getBoundingClientRect().bottom-pn.getBoundingClientRect().top+16;if(d>0)$('mapv').scrollBy({top:d,behavior:'smooth'})}}catch(e){}return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='mgo'&&msel!=null){const c=msel;msel=null;goNode(c)}
+ else if(b.id==='mback'){msel=null;renderMap()}
+ else if(b.id==='mdecktg'){const d=$('mdeck');d.hidden=!d.hidden;if(!d.hidden)d.innerHTML=deckHtml();b.textContent=d.hidden?'看牌組':'收起牌組'}
+};
+function goNode(c){
+ const t=QM.enter(run,c);if(!t)return;
+ if(t==='fight'||t==='boss'||t==='elite')showFoe();
+ else if(t==='tea')showTea();
+ else if(t==='pawn')showPawn();
+ else showRumor();
+}
+// ---------- stations ----------
+function showFoe(){
+ const F=QD.FOE[run.foe],hp=Math.round((run.foeHp||F.hp)*(run.row===0&&(run.act||1)===1?1:(QD.CFG.eHp||1)));
+ openR(`第 ${run.act||1} 幕第 ${run.row+1} 站：${run.map[run.row][run.col].t==='elite'?'正將':run.map[run.row][run.col].t==='boss'?'這一幕的王':'牌局'}`,`你的生命 ${run.hp}／${run.max}。`,'');
+ const pf=PORT.has(run.foe);
+ $('ropts').innerHTML=`<div class="opt rel wide${pf?' hasp':''}">${pf?`<div class="porf">${por(run.foe)}</div><div class="ft">`:''}<h4>${F.name}${F.boss?'（王）':''}</h4><p>生命 ${hp}。${esc(F.habit)}${esc(F.shoutHabit)}</p>${F.read?`<p>${readLine(F)}他讀到的東西，牌局細節的紀錄裡你也看得到。</p>`:''}<p>${habPool(F)}</p><p>${F.shadow?'他沒有自己的牌：拿你整副牌組的複本洗進牌堆，用你用那面打你。':`他會把這 ${F.cards.length} 張牌洗進牌堆：${F.cards.map(k=>`${D[k].name}（${CC[D[k].c]}）`).join('、')}。`}</p>${run.row===0&&(run.act||1)===1?'<p>第一場是教學局：他血比較少。每回合照著畫面上的提示做就好。按住一張牌左右拖，可以翻面看敵用。</p>':''}<button class="btn pri" data-go="1">開打</button>${pf?'</div>':''}</div>`;
+ $('rskip').hidden=true;focusR();
+}
+function showTea(){
+ const uc=QM.teaUpCost(run),can=run.ups.some(u=>!u)&&run.silver>=uc,h=Math.min(run.rank>=6?8:C.teaHeal,run.max-run.hp);
+ openR('茶館',`生命 ${run.hp}／${run.max}。歇一會兒，下面二選一。`,'');
+ $('ropts').innerHTML=`<div class="opt rel"><h4>歇腳（茶錢 ${C.teaCost} 兩）</h4><p>${run.silver<C.teaCost?`你只有 ${run.silver} 兩，付不起茶錢。牌局贏了才有銀兩。`:h>0?`回 ${h} 生命`:'你的生命是滿的，歇了也沒用'}</p><button class="btn${h>0?' pri':''}" data-a="rest" ${run.silver<C.teaCost||h<=0?'disabled':''}>付 ${C.teaCost} 兩歇腳</button></div>
+ <div class="opt rel"><h4>練手${uc?`（${uc} 兩）`:''}</h4><p>挑一張牌升級：強化你用那面，或削弱他抽到時那面。${uc&&run.silver<uc?`你只有 ${run.silver} 兩，付不起。`:''}</p><button class="btn pri" data-a="teaup" ${can?'':'disabled'}>挑一張升級</button></div>`;
+ skipAs('都不要，直接上路','map');focusR();
+}
+let pickBack=null;
+function showPick(mode,title,sub,back){
+ pickBack=back;
+ openR(title,sub,mode==='up'?'每張牌只能升級一次。強化：你打出時更強。削弱：他打出時只剩一半威力。':'丟掉的牌從此不在牌組裡，你打不到，他也抽不到。');
+ $('ropts').className='plist';
+ $('ropts').innerHTML=run.deck.map((k,i)=>{const d=D[k],u=run.ups[i];if(mode==='up'&&u)return'';
+  const btns=mode==='up'?`<button class="btn sm pri" data-a="up" data-i="${i}" data-m="+">強化你用面<small>${esc(QM.upText(k,'+').replace('你用面強化：',''))}</small></button>${QM.canWeaken(k)?`<button class="btn sm" data-a="up" data-i="${i}" data-m="-">削弱敵用面<small>${esc(QM.upText(k,'-').replace(/^敵用[^：]*：/,''))}</small></button>`:'<span class="mute nw">敵用面不傷你，不能削弱</span>'}`:`<button class="btn sm" data-a="${mode}" data-i="${i}">丟掉這張</button>`;
+  return`<div class="prow"><div class="pn"><b>${d.name}</b>${u?(u==='+'?'<span class="upb up in">強</span>':'<span class="upb dn in">削</span>'):''}${QM.TAG[k]?`<small>${RN[QM.TAG[k]]}</small>`:''}</div><p class="py">你用：${esc(d.you)}</p><p class="pf">敵用：${esc(d.foe)}</p><div class="pb">${btns}</div></div>`}).join('');
+ skipAs(mode==='up'?'不升級了':'不丟了','pickback');focusR();
+}
+function showDone(title,text){openR(title,text,'');skipAs('繼續上路','map');$('rskip').focus()}
+function showPawn(msg){
+ const sh=run.shop,c=QM.rmCost(run);
+ openR('當鋪',`你有 ${run.silver} 兩銀子。${msg||''}`,'');
+ const cards=sh.cards.map((it,i)=>`<div class="opt">${bigCard(it.k)}<button class="btn pri" data-a="buy" data-i="${i}" ${it.sold||run.silver<it.p?'disabled':''}>${it.sold?'已買':`買 ${it.p} 兩`}</button></div>`).join('');
+ const rl=sh.relic?`<div class="opt rel"><h4>${QM.RELICS[sh.relic.r].name}</h4><p>遺物：${esc(QM.RELICS[sh.relic.r].txt)}</p><button class="btn pri" data-a="relic" ${sh.relic.sold||run.silver<sh.relic.p?'disabled':''}>${sh.relic.sold?'已買':`買 ${sh.relic.p} 兩`}</button></div>`:'';
+ const rmWhy=sh.rmUsed>=C.rmPer?'這家已經刪過了':!QM.canRemove(run)?`牌組至少要留 ${C.minDeck+1} 張`:run.silver<c?'銀兩不夠':'';
+ const rm=`<div class="opt rel"><h4>刪牌</h4><p>丟掉一張牌：你打不到它，他也抽不到它。每家當鋪限一次，越刪越貴。</p><button class="btn pri" data-a="pawnrm" ${rmWhy?'disabled':''}>花 ${c} 兩挑一張</button>${rmWhy?`<small class="mute">${rmWhy}</small>`:''}</div>`;
+ $('ropts').innerHTML=`<p class="sect">買牌（兩面都看清楚）</p>${cards}<p class="sect">遺物和刪牌</p>${rl}${rm}`;
+ skipAs('離開當鋪','map');focusR();
+}
+function showRumor(){
+ const E=QM.EVENTS[run.event];
+ openR(`江湖傳聞：${E.title}`,E.text,`生命 ${run.hp}／${run.max}・銀兩 ${run.silver}・風聲 ${run.wind}／${C.windMax}`);
+ $('ropts').className='elist';
+ const full=(o)=>/買傷藥/.test(o.label)&&run.hp>=run.max;
+ $('ropts').innerHTML=E.opts.map((o,j)=>{const ok=o.can(run)&&!full(o);return`<button class="btn eopt" data-a="ev" data-j="${j}" ${ok?'':'disabled'}>${esc(o.label)}${ok?'':`<small>${full(o)?'生命是滿的，不用買':'現在做不到'}</small>`}</button>`}).join('');
+ $('rskip').hidden=true;focusR();
+}
+function showHero(){
+ openR('選一位主角',`四個人來千門的理由不同，手法也不同。這一趟用誰？（輩分：${hubRank}・${QM.RANKS[hubRank].name}）`,'每位主角都打同一條路、同樣的對手，差在下面這一條本事。');
+ $('runbar').innerHTML='';
+ $('ropts').innerHTML=Object.entries(QM.HEROES).map(([k,h])=>`<div class="opt rel"><div class="porf">${por(k)}</div><h4>${h.name}<small>（${esc(h.tag)}）</small></h4><p>${esc(h.txt)}</p><button class="btn pri" data-hero="${k}">用${h.name}</button>${svLoad().alt[k]?`<p class="mute">第二套起手「${QM.ALT[k].name}」：${esc(QM.ALT[k].txt)}</p><button class="btn" data-hero="${k}" data-alt="1">用${h.name}・${QM.ALT[k].name}</button>`:''}</div>`).join('');
+ $('rskip').hidden=true;focusR();
+}
+let pend=null;
+$('reward').onclick=e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const a=b.dataset.a,i=+b.dataset.i;
+ if(b.dataset.rank){hubRank=+b.dataset.rank;showHub();return}
+ if(b.dataset.hub==='go'){showHero();return}
+ if(b.dataset.unl){const S=svLoad(),k=b.dataset.unl,u=QM.UNL[k];if(u&&!S.unl.includes(k)&&S.coins>=u.p){S.coins-=u.p;S.unl.push(k);svSave();QM.setUnlocks(S.unl);$('keeper').innerHTML=`<p><b>解開「${unlName(k)}」。</b>以後的${u.t==='card'?'獎勵、當鋪和事件':u.t==='rule'?'過幕獎勵':'當鋪和事件'}裡會出現它。</p>`+shopHtml(S)}return}
+ if(b.dataset.pfoe){prFoe=b.dataset.pfoe;if(prHab&&!QD.FOE[prFoe].pool.includes(prHab))prHab='';$('prac').innerHTML=pracInner();return}
+ if(b.dataset.phab!==undefined){prHab=b.dataset.phab;$('prac').innerHTML=pracInner();return}
+ if(b.dataset.phero){prHero=b.dataset.phero;$('prac').innerHTML=pracInner();return}
+ if(b.dataset.pshow){prShow=!prShow;$('prac').innerHTML=pracInner();return}
+ if(b.dataset.hub==='prac'||b.dataset.hub==='pagain'){$('reward').hidden=true;$('rskip').hidden=false;startPrac();return}
+ if(b.dataset.hub==='hub'){showHub();return}
+ if(b.dataset.hub==='daily'){const d=QM.dailySeed();QM.setUnlocks([]);QM.seedAll(d);run=QM.newRun(QM.dailyHero(d),{rank:1,daily:d});if(run.offer&&run.offer.start)showStart();else showMap();return}
+ if(b.dataset.hero){const S=svLoad();run=QM.newRun(b.dataset.hero,{rank:hubRank,alt:b.dataset.alt==='1',afu:S.afu});S.afu=QM.afuRoll();S.afuN++;svSave();if(run.offer&&run.offer.start)showStart();else showMap();return}
+ if(b.dataset.pick){const st=run.offer&&run.offer.start;QM.pickCard(run,b.dataset.pick);if(!st&&run.offer&&run.offer.rule){showRule();return}run.offer=null;showMap();return}
+ if(b.dataset.rule!==undefined){QM.pickRule(run,b.dataset.rule||null);const r=b.dataset.rule;run.offer=null;r?showDone('改規則的遺物',`你拿到「${QM.RELICS[r].name}」：${QM.RELICS[r].txt} 從現在起整趟都有效。`):showMap();return}
+ if(b.dataset.go){$('reward').hidden=true;$('rskip').hidden=false;battle();return}
+ if(b.id==='rskip'){const k=b.dataset.kind;if(k==='start'||k==='card'){QM.pickCard(run,null);if(k==='card'&&run.offer&&run.offer.rule){showRule();return}run.offer=null;showMap()}else if(k==='rule'){QM.pickRule(run,null);run.offer=null;showMap()}else if(k==='pickback'){teaPay=0;const f=pickBack;pickBack=null;f?f(null):showMap()}else showMap();return}
+ if(a==='rest'){const h=QM.teaRest(run);if(h<0){showTea();return}showDone('茶館',`你付了 ${C.teaCost} 兩茶錢，歇了一會兒，回了 ${h} 生命，現在 ${run.hp}／${run.max}。`);return}
+ if(a==='teaup'){teaPay=QM.teaUpCost(run);showPick('up','茶館：練手','挑一張牌升級。',k=>k?showDone('茶館',k):showTea());return}
+ if(a==='up'){const k=run.deck[i],m=b.dataset.m;if(QM.upgrade(run,i,m)){if(teaPay){run.silver-=teaPay;teaPay=0}run.teaDone=true;const f=pickBack;pickBack=null;f(`「${D[k].name}」${m==='+'?'強化了':'削弱了'}。${QM.upText(k,m)}。`)}return}
+ if(a==='pawnrm'){showPick('prm','當鋪：刪牌',`花 ${QM.rmCost(run)} 兩，挑一張丟掉。`,t=>showPawn(t||''));return}
+ if(a==='prm'){const c=QM.rmCost(run),k=QM.pawnRemove(run,i);if(k){const f=pickBack;pickBack=null;f(`你花 ${c} 兩丟掉了「${D[k].name}」。`)}return}
+ if(a==='rm'){const k=QM.removeAt(run,i);if(k){const f=pickBack;pickBack=null;f(`你丟掉了「${D[k].name}」。`)}return}
+ if(a==='buy'){const k=run.shop.cards[i].k;if(QM.buyCard(run,i))showPawn(`買下「${D[k].name}」，已加進牌組。`);return}
+ if(a==='relic'){const r=run.shop.relic.r;if(QM.buyRelic(run))showPawn(`買下遺物「${QM.RELICS[r].name}」。`);return}
+ if(a==='ev'){const E=QM.EVENTS[run.event],res=QM.doEvent(run,+b.dataset.j);if(!res)return;
+  const tt=`江湖傳聞：${E.title}`;
+  if(res.pick==='up'&&run.ups.some(u=>!u))showPick('up',tt,res.t,k=>showDone(tt,res.t+(k?' '+k:' 你最後沒升級。')));
+  else if(res.pick==='rm'&&QM.canRemove(run))showPick('rm',tt,res.t,k=>showDone(tt,res.t+(k?' '+k:' 你最後沒丟牌。')));
+  else showDone(tt,res.t);
+  if(run.hp<=0){run.done='lost'}
+  return}
+};
+function showEnd(won){
+ $('mapv').hidden=true;$('reward').hidden=true;
+ $('etitle').textContent=(run.hero?QM.HEROES[run.hero].name+'：':'')+(won?'你通關了':'這趟旅程結束了');
+ const lines=run.hist.map(h=>`第 ${h.act||1} 幕第 ${h.row+1} 站 ${h.foe}：${h.win?'贏':h.end==='esc'?'他跑了':h.end==='truce'?'講和':'輸'}，${h.rounds} 回合`).join('；');
+ const cnt={};run.path.forEach(([r,c])=>{const t=run.map[r][c].t;cnt[t]=(cnt[t]||0)+1});
+ const route=['tea','pawn','rumor'].filter(t=>cnt[t]).map(t=>`${QM.NODE[t]} ${cnt[t]} 次`).join('、');
+ $('esub').textContent=`${route?'路上去了'+route+'。':''}${won?`剩 ${run.hp} 生命、${run.silver} 兩銀子。`:`你倒在第 ${run.act||1} 幕第 ${Math.max(1,run.row+1)}／${run.map.length} 站${(run.act||1)<3?`，後面還有 ${3-(run.act||1)} 幕`:''}。再走一趟會從新的牌組和地圖重來。`}`;
+ $('estory').innerHTML=endTable()+endStory(won);
+ $('runbar').innerHTML=runbar();$('end').hidden=false;$('again').focus();
+}
+function endTable(){return[1,2,3].filter(a=>run.hist.some(h=>(h.act||1)===a)).map(a=>`<table class="etab"><caption>第${'一二三'[a-1]}幕・${ACTN[a]}</caption><thead><tr><th>站</th><th>對手</th><th>結果</th><th>回合</th></tr></thead><tbody>${run.hist.filter(h=>(h.act||1)===a).map(h=>{const res=h.win?'贏':h.end==='esc'?'他跑了':h.end==='truce'?'講和':'輸';return`<tr${res==='輸'?' class="lost"':''}><td class="n">${h.row+1}</td><td>${esc(h.foe)}</td><td>${res}</td><td class="n">${h.rounds}</td></tr>`}).join('')}</tbody></table>`).join('')}
+function endStory(won){
+ const S=svLoad();S.runs++;const neu=[];const add=k=>{if(FRAG[k]&&!S.frags.includes(k)){S.frags.push(k);neu.push(k)}};
+ run.hist.forEach(h=>{if(h.win&&h.fk==='boss')add('boss')});
+ const last=run.hist[run.hist.length-1];if(!won&&last&&!last.win)add(last.fk);
+ if(won){add('ying');add('master')}
+ let out='';
+ {const wins=run.hist.filter(h=>h.win).length,bw=run.hist.filter(h=>h.win&&QD.FOE[h.fk]&&QD.FOE[h.fk].boss).length,c=wins*2+bw*5+(won?10:0);S.coins+=c;if(c)out+=`<p>這趟帶回 ${c} 枚銅錢（贏 ${wins} 場、打倒 ${bw} 個王${won?'、通關':''}），現在有 ${S.coins} 枚，可以到破茶寮找老掌櫃。</p>`}
+ if(run.hero&&!S.alt[run.hero]&&run.hist.some(h=>h.win&&h.fk==='ti')){S.alt[run.hero]=1;out+=`<p><b>師父捎來一封信：</b>${esc(MASTER[run.hero])} 解開${QM.HEROES[run.hero].name}的第二套起手牌「${QM.ALT[run.hero].name}」，下次出發可以選。</p>`}
+ if(run.daily){const sc=(won?1000:0)+(run.act||1)*10+Math.max(0,run.row),cur=S.daily[run.daily];const txt=won?`通關，剩 ${run.hp} 生命`:`倒在第 ${run.act||1} 幕第 ${Math.max(1,run.row+1)} 站`;if(!cur||sc>(S.dailySc||{})[run.daily]){S.daily[run.daily]=txt;(S.dailySc=S.dailySc||{})[run.daily]=sc}out+=`<p>今日牌局：${txt}。</p>`}
+ else if(won&&run.hero){(S.wins[run.hero]=S.wins[run.hero]||{})[run.rank]=1;const nx=Math.min(10,run.rank+1);if(nx>S.maxRank){S.maxRank=nx;out+=`<p>解開新輩分：${nx}・${QM.RANKS[nx].name}（${esc(QM.RANKS[nx].txt)}）</p>`}}
+ svSave();
+ if(neu.length)out+=`<p><b>琴師多講了一段：</b></p>`+neu.map(k=>`<details open><summary>${FRAG[k].t}</summary><p>${esc(FRAG[k].x)}</p></details>`).join('');
+ if(won&&run.hero&&HEND[run.hero])out+=`<div class="endc" id="hendc"><p><b>${QM.HEROES[run.hero].name}的結局，你選哪一個？</b></p>${HEND[run.hero].map(e=>`<button class="btn" data-hend="${e.k}">${e.t}</button>`).join('')}</div>`;
+ if(won)out+=`<div class="endc" id="mendc"><p><b>千門要怎麼收場？</b></p>${Object.entries(MEND).filter(([k])=>k!=='leave'||allHeroesWon()).map(([k,m])=>`<button class="btn" data-mend="${k}">${m.t}</button>`).join('')}</div>`;
+ return out}
+$('end').onclick=e=>{const b=e.target.closest('button');if(!b)return;const S=svLoad();
+ if(b.dataset.hend){const x=Object.values(HEND).flat().find(y=>y.k===b.dataset.hend);if(!S.endings.includes(x.k))S.endings.push(x.k);svSave();$('hendc').innerHTML=`<p><b>${x.t}</b>：${esc(x.x)}</p>`}
+ if(b.dataset.mend){const k=b.dataset.mend,x=MEND[k];if(!S.endings.includes(k))S.endings.push(k);svSave();$('mendc').innerHTML=`<p><b>${x.t}</b>：${esc(x.x)}</p>`}};// ---------- 破茶寮：存檔、難度、每日牌局、故事 ----------
+const SKEY='qianmen-save-1';let SV=null,SVmem=false;
+function svLoad(){if(SV)return SV;try{SV=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){SVmem=true}SV=SV||{maxRank:1,wins:{},frags:[],endings:[],daily:{},runs:0};for(const[k,v]of Object.entries({coins:0,unl:[],alt:{},afu:null,afuN:0}))if(SV[k]==null)SV[k]=v;return SV}
+function svSave(){try{localStorage.setItem(SKEY,JSON.stringify(SV))}catch(e){SVmem=true}}
+const FRAG={
+ start:{t:'琴師開口',x:'「你們四個，當年都坐過天仙局那張桌子。局砸了，死了人，千門要有人背鍋，就是你們。想知道是誰動的手腳？一路打上去，輸給誰，我就跟你講誰的事。」'},
+ boss:{t:'賭坊老闆',x:'「茶樓街那個老闆不是八將，他只是替千門收帳的。你打得過他，八將才會正眼看你。」'},
+ feng:{t:'風將',x:'「天仙局開局前，是風將先把風聲放出去，說那晚的莊家有錢又好騙。客人是他找來的。」'},
+ yaoj:{t:'謠將',x:'「局一砸，滿城都在傳是你們黑吃黑。這話是謠將說的，他一句話就把你們四個送出了千門。」'},
+ fan:{t:'反將',x:'「現在的反將，是柳如煙當年帶的徒弟。師父被趕走那天，她就接了位子，一句話都沒替師父說。」'},
+ ti:{t:'提將',x:'「天仙局那副牌，上桌前經過提將的手。沈三手發的牌被動過，他到今天還以為是自己手不乾淨。」'},
+ tuo:{t:'脫將',x:'「贓款不是鐵算盤吞的。那晚帶著銀子從後門走的是脫將，鐵算盤看見了，卻一直沒說。」'},
+ chu:{t:'除將',x:'「出事之後，是除將去收拾的。帳本、骰子、證人，該消失的都消失了。」'},
+ huo:{t:'火將',x:'「死人那一刀，火將本來要他徒弟去補。阿七沒下手，所以舌頭沒了，人也被趕出來。他是唯一看到現場的人。」'},
+ zheng:{t:'正將',x:'「正將什麼都知道。他沒動手，也沒開口。他說千門的規矩，就是不問。」'},
+ ying:{t:'影子',x:'「最後坐在你對面的，是你自己。是當年沒被趕出去、一路往上爬的那個你。他出牌的路數，就是你這一趟的路數。」'},
+ master:{t:'主使',x:'「你打穿了總壇，也該知道了：天仙局是現任掌門設的。八將有的動手，有的閉嘴，都是替他。」'}
+};
+const HEND={
+ shen:[{k:'shen1',t:'揭穿改牌的人',x:'沈三手把那副牌攤在總壇桌上，指出提將動過的那幾張。從此千門的牌，上桌前要兩個人驗。'},{k:'shen2',t:'替他保密',x:'沈三手把那副牌收進袖子，一句話都沒說。提將欠他一個人情，這種人情在千門比銀子值錢。'}],
+ liu:[{k:'liu1',t:'救回受害者家人',x:'柳如煙用贏來的銀子，把當年那位莊家的家人接出了城。她帶進局的人，她自己帶出來。'},{k:'liu2',t:'與徒弟和解',x:'柳如煙在碼頭等到了現任反將。兩人沒提當年的事，只是又一起坐下來打了一局。'}],
+ tie:[{k:'tie1',t:'贓款還給受害者',x:'鐵算盤把脫將藏的銀子一筆一筆對帳，全數還給當年被騙的人。帳終於平了。'},{k:'tie2',t:'重建千門',x:'鐵算盤把銀子留下來，重開千門的帳房。這次每一筆進出，都寫在大家看得到的地方。'}],
+ qi:[{k:'qi1',t:'用牌局說出真相',x:'阿七說不出話，就在總壇擺了一局，一手一手把那晚的事打出來。看懂的人都沉默了。'},{k:'qi2',t:'放下這件事',x:'阿七把最後一張牌放下，轉身離開總壇。真相他知道就夠了。'}]
+};
+const MEND={
+ boss:{t:'接任掌門',x:'你坐上掌門的位子。下一位來挑戰的人，會從更高的輩分打起。'},
+ burn:{t:'燒掉總壇',x:'你一把火燒了總壇，千門散了。灰燼裡，有人看見啞巴阿七站了很久。'},
+ leave:{t:'離開江湖',x:'四個人都走到了這裡。你們把牌留在桌上，一起走出總壇，不再回來。這是真結局。'}
+};
+const MASTER={
+ shen:'「提將的手你也看過了。他發牌時小指會先碰一下牌角，天仙局那晚也是。手快不如眼快，換個起手，多看少打。」',
+ liu:'「你那徒弟在碼頭當反將，你一句都沒問。不問也好，網撒開了，人自然會走進來。」',
+ tie:'「帳算得再清，也得敢押。提將讀的就是你什麼時候加碼，那就讓他讀，押給他看。」',
+ qi:'「說不出口的，就用刀說。風聲越大，刀越快，但別讓火將先找上你。」'
+};
+const KEEPER=['「銅錢是千門的老規矩：一枚換一句話，十枚換一手。」','「這張牌是從總壇流出來的，你拿去，別說是我給的。」','「遺物沒有好壞，只有合不合手。」'];
+const AFU=['「大哥，我在碼頭偷聽到的，不收錢，請我吃個包子就好。」','「這消息是我從賭坊後門的狗洞聽來的，八成準。」','「你上次沒死，我就知道你會再來問我。」'];
+const PRF=['pa','da','yao','lao','boss','feng','yaoj','fan','ti','tuo','chu','huo','zheng','ying'];
+let prFoe='pa',prHab='',prHero='shen',prShow=true;
+function unlName(k){const u=QM.UNL[k];return u.t==='card'?D[k].name:QM.RELICS[k].name}
+function unlTxt(k){const u=QM.UNL[k];return u.t==='card'?`${RN[QM.TAG[k]]}路的${CC[D[k].c]}牌。你用：${D[k].you}；敵用：${D[k].foe}`:(u.t==='rule'?'改規則的遺物，過幕時可能出現：':'遺物，當鋪和事件可能出現：')+QM.RELICS[k].txt}
+function shopHtml(S){const ks=Object.keys(QM.UNL);const left=ks.filter(k=>!S.unl.includes(k));
+ return`<p>${esc(KEEPER[S.unl.length%KEEPER.length])}老掌櫃收銅錢，把新的牌和遺物放進江湖：買了不會直接給你，而是以後的獎勵、當鋪和事件裡會出現。你有 <b>${S.coins}</b> 枚銅錢，已經解開 ${S.unl.length}／${ks.length} 樣。</p>${left.length?`<ul class="unl">${left.map(k=>`<li><b>${unlName(k)}</b>：${esc(unlTxt(k))}<button class="btn sm" data-unl="${k}"${S.coins<QM.UNL[k].p?' disabled':''}>${QM.UNL[k].p} 枚解開</button></li>`).join('')}</ul>`:'<p>老掌櫃的東西都給你了。</p>'}${S.unl.length?`<p class="mute">已經放進江湖：${S.unl.map(unlName).join('、')}。</p>`:''}`}
+function masterHtml(S){return`<p>師父從不露面，只托人捎信。用某位主角打倒提將（第二幕的王），師父就教那個人第二套起手牌，出發時可以選。</p><ul class="unl">${Object.keys(QM.HEROES).map(h=>`<li><b>${QM.HEROES[h].name}・${QM.ALT[h].name}</b>：${S.alt[h]?esc(QM.ALT[h].txt):`還沒解開。用${QM.HEROES[h].name}打倒提將。`}</li>`).join('')}</ul>`}
+function afuHtml(S){const a=S.afu;return`<p>${esc(AFU[S.afuN%AFU.length])}阿福打聽到你下一趟（不算今日牌局）的事：第二幕第一場八將是<b>${QD.FOE[a.f2].name}</b>，第三幕第一場八將是<b>${QD.FOE[a.f3].name}</b>，第一次碰到江湖傳聞會是「${QM.EVENTS[a.ev].title}」。</p>`}
+function pracInner(){const F=QD.FOE[prFoe];const hb=F.pool.map(h=>`<button class="btn sm${prHab===h?' pri':''}" data-phab="${h}" aria-pressed="${prHab===h}">${esc(QD.HAB[h].n)}</button>`).join('');
+ return`<p>不算輩分、不存檔、不拿銅錢。挑一位對手和一種習慣，用主角原本的起手牌專心練讀牌。打完會告訴你剋到幾手、被剋幾手。</p>
+<p class="sect">對手</p><div class="rks">${PRF.map(k=>`<button class="btn sm${prFoe===k?' pri':''}" data-pfoe="${k}" aria-pressed="${prFoe===k}">${QD.FOE[k].name}</button>`).join('')}</div>
+<p class="sect">他這場用哪一種習慣</p><div class="rks"><button class="btn sm${!prHab?' pri':''}" data-phab="" aria-pressed="${!prHab}">隨機（半血時會換，跟正式一樣）</button>${hb}</div>
+<p class="sect">你用誰</p><div class="rks">${Object.keys(QM.HEROES).map(h=>`<button class="btn sm${prHero===h?' pri':''}" data-phero="${h}" aria-pressed="${prHero===h}">${QM.HEROES[h].name}</button>`).join('')}</div>
+<p><button class="btn sm" data-pshow="1" aria-pressed="${prShow}">打的時候${prShow?'顯示':'不顯示'}他正在用的習慣（點一下切換）</button></p>
+<button class="btn pri" data-hub="prac">開練：${QD.FOE[prFoe].name}</button>`}
+function pracStats(S){let w=0,l=0,t=0;S.hist.forEach(h=>{if(!h.pc||!h.ec)return;if(QD.beats(h.pc,h.ec))w++;else if(QD.beats(h.ec,h.pc))l++;else t++});return{w,l,t,r:S.round,win:S.over&&S.over.winner==='p',hab0:run.practice.h0,hab:S.hab,hp:S.hp.p,ehp:Math.max(0,S.hp.e),foe:S.F.name}}
+function showPrac(st){const pr=run.practice;
+ openR(`練習桌：${st.win?'你贏了':'你輸了'}${st.foe}`,`打了 ${st.r} 回合。你剋到他 ${st.w} 手、被他剋 ${st.l} 手、打平 ${st.t} 手${st.w+st.l?`，讀對的比例 ${Math.round(st.w/(st.w+st.l)*100)}%`:''}。${st.win?`你剩 ${st.hp} 生命。`:`他還剩 ${st.ehp} 生命。`}`,'');
+ $('ropts').innerHTML=`<div class="opt rel wide"><p>他開局用的習慣：${esc(QD.HAB[st.hab0].n)}${st.hab!==st.hab0?`；半血後換成：${esc(QD.HAB[st.hab].n)}`:'；整場沒換'}。</p><p class="mute">練習桌不算輩分、不存檔，也不拿銅錢。</p><button class="btn pri" data-hub="pagain">同樣設定再練一次</button><button class="btn" data-hub="hub">回破茶寮</button></div>`;
+ $('rskip').hidden=true;focusR()}
+function startPrac(){run=QM.practice(prHero,prFoe,prHab||null,false);battle();run.practice.h0=S.hab;run.practice.show=prShow;render()}
+function heroWon(h){const S=svLoad();return Object.keys(S.wins[h]||{}).length>0}
+function allHeroesWon(){return Object.keys(QM.HEROES).every(heroWon)}
+function showHub(){
+ document.body.dataset.act='0';const S=svLoad();run=null;QM.unseed();QM.setUnlocks(S.unl);if(!S.afu){S.afu=QM.afuRoll();svSave()}
+ openR('破茶寮','城外的破茶寮，是你們這些被趕出千門的人落腳的地方。櫃台前那張桌子是出發的地方；老掌櫃在櫃台後，琴師在角落撥弦，阿福蹲在門口。點一個角落走過去。','');
+ $('runbar').innerHTML='';
+ const today=QM.dailySeed(),dh=QM.dailyHero(today),db=S.daily[today];
+ const fr=Object.keys(FRAG).filter(k=>k==='start'||S.frags.includes(k));
+ const ranks=[];for(let i=1;i<=10;i++)ranks.push(`<button class="btn${i===hubRank?' pri':''}" data-rank="${i}"${i>S.maxRank?' disabled':''} aria-pressed="${i===hubRank}">${i}・${QM.RANKS[i].name}</button>`);
+ $('ropts').className='hub';
+ const nd=Object.keys(QM.UNL).filter(k=>!S.unl.includes(k)).length;
+ $('ropts').innerHTML=`<section class="hubs big"><h4>出發</h4><div class="hubp">${Object.keys(QM.HEROES).map(h=>`<figure>${por(h)}<figcaption>${QM.HEROES[h].name}<small>${heroWon(h)?'通關過':'還沒通關'}</small></figcaption></figure>`).join('')}</div><p>選輩分，再選主角。每一級都包含前面幾級的規則；用任一位主角通關，就解開下一級。</p><div class="rks">${ranks.join('')}</div><p class="mute">${hubRank}・${QM.RANKS[hubRank].name}：${esc(QM.RANKS[hubRank].txt)}${hubRank>1?'（另含前面各級）':''}</p><button class="btn pri" data-hub="go">用這個輩分出發</button></section>
+<details class="hubs"><summary>今日牌局<small>${QM.HEROES[dh].name}・${db?'今天打過了':'今天還沒打'}</small></summary><p>每天一局，所有人同一位主角（今天是${QM.HEROES[dh].name}）、同一張三幕地圖、同一副開局牌，用外門難度。${db?`你今天最好的成績：${esc(db)}。`:'今天還沒打過。'}</p><button class="btn" data-hub="daily">打今日牌局</button></details>
+<details class="hubs"><summary>練習桌<small>角落那張空桌</small></summary><div id="prac">${pracInner()}</div></details>
+<details class="hubs"><summary>老掌櫃<small>你有 ${S.coins} 枚銅錢${nd?`・還有 ${nd} 樣可以解開`:''}</small></summary><div id="keeper">${shopHtml(S)}</div></details>
+<details class="hubs"><summary>師父的信<small>${Object.keys(S.alt).length}／${Object.keys(QM.HEROES).length} 封</small></summary>${masterHtml(S)}</details>
+<details class="hubs"><summary>小乞丐阿福<small>蹲在門口</small></summary>${afuHtml(S)}</details>
+<details class="hubs"><summary>瞎眼琴師<small>聽過 ${fr.length}／${Object.keys(FRAG).length} 段</small></summary><p>輸給哪一位八將，琴師就跟你講那個人的事。</p>${fr.map(k=>`<details><summary>${FRAG[k].t}</summary><p>${esc(FRAG[k].x)}</p></details>`).join('')}</details>
+<details class="hubs"><summary>結局<small>走過 ${S.endings.length} 個</small></summary><p>${S.endings.length?S.endings.map(k=>{const m=MEND[k]||Object.values(HEND).flat().find(x=>x.k===k);return m?m.t:''}).filter(Boolean).join('、'):'還沒走到任何結局。'}${allHeroesWon()?'':'「離開江湖」要四位主角都通關才會出現。'}</p><p class="mute">通關主角：${Object.keys(QM.HEROES).filter(heroWon).map(h=>QM.HEROES[h].name).join('、')||'還沒有'}。${SVmem?'這個頁面不能存檔，關掉之後進度會歸零。':''}</p></details>
+<section class="hubs appv"><h4>版本</h4><p>目前 <b>v${(window.QMPWA||{}).ver||'?'}</b>・<span class="mute">${(window.QMPWA||{}).build||''}</span></p><button class="btn" id="qmUpd">${(window.QMPWA&&QMPWA.label)||'檢查更新'}</button></section>`;
+ $('rskip').hidden=true;focusR();
+}
+let hubRank=1,teaPay=0;
+// ---------- 牌局：暗牌＋喊牌 ----------
+function dcard(c,i){const d=QD.K[c.k],cat=d.c;
+ const ok=S.phase==='cover'&&(cat==='s'?QD.canTrick(S,i):true);
+ return`<button class="card fc dkc${dsel===i?' dsel':''}${ok?'':' dim'}" data-dk="${i}" aria-pressed="${dsel===i}" aria-label="${d.name}（${QD.CATN[cat]}）：${esc(QD.text(c.k,'p',c.u||null))}。點一下選它，再點一下就蓋下去；按住左右拖翻面看敵用"><span class="fi">${faceH(c.k,'p',c.u,'fr')}${faceH(c.k,'e',c.u,'bk')}</span>${upB(c.u)}${rt(c.k)}${dsel===i?`<span class="kz" aria-hidden="true">${kzLine(cat)}</span>`:''}</button>`}
+function rds(k,side){const R=QD.riders(k,side);if(!R.length)return'';return`<span class="rds">${R.map(([r,t])=>`<span><i class="rx${r}">${QD.RES[r]}</i>${esc(t)}</span>`).join('')}</span>`}
+function carryChip(s){const c=S.carry&&S.carry[s];if(!c)return'';const t=[];if(c.nAtk)t.push(`下一手出攻多打 ${c.nAtk}`);if(c.nBlk)t.push(`下一手出守多擋 ${c.nBlk}`);if(c.nMul)t.push('下一手效果 ×1.5');if(c.nPeek)t.push(s==='p'?'下一手先看他蓋的類別':'下一手他先看你蓋的類別');return t.map(x=>`<span class="chip cry${s==='e'?' bad':''}">${x}</span>`).join('')}
+function shown(c,side,glow){if(!c)return'<div class="slot empty">還沒出</div>';if(!c.k)return`<div class="slot empty ${glow||''}">空手</div>`;const d=QD.K[c.k];const mine=d.o==='p';const stolen=side==='e'&&mine;const own=side==='p'&&!mine?'<em class="own">他的牌，被你抽來用</em>':stolen?'<em class="own stl">你的牌，被他抽去用</em>':'';return`<div class="slot rev ${side==='e'?'red':''} ${stolen?'stolen':''} ${glow||''}"><img class="sl" src="${SEALI(d.c)}" alt="${CC[d.c]}"><b>${d.name}</b><small>${esc(QD.text(c.k,side,c.u||null))}</small>${own}</div>`}
+function propBtn(cls,tip,inner){return`<button type="button" class="prop ${cls}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${inner}</button>`}
+function props(s){const X=S._anim?S._pre:S,am=(X.amb||S.amb)[s],ga=(X.gall||S.gall)[s],ch=(X.chip||S.chip)[s],o=[],bad=s==='e'?' bad':'';
+ if(am){const per=QD.CFG.amb+(s==='p'&&S.set==='m'?QD.CFG.setM:0);o.push(propBtn('amb'+bad,s==='p'?`你的埋伏 ${am} 個：他出「守」就全踩中，受 ${am*per}；他出「攻」會拆掉 1 個`:`他的埋伏 ${am} 個：你出「守」就全踩中，受 ${am*per}；你出「攻」能拆掉 1 個`,`${'<i></i>'.repeat(am)}<span class="cnt">${am}</span><small>埋伏</small>`))}
+ if(ga&&(s==='p'||inFight(['xu','kong']))){const M=QD.CFG.gallMax;o.push(propBtn('cup'+bad,s==='p'?`你的底氣 ${ga}／${M}：空城計可打 ${ga*QD.CFG.kongMul}；虛張吹牛成功多打 ${ga*2}`:`他的底氣 ${ga}／${M}：他抽到空城計就能打你 ${ga*QD.CFG.kongMul}`,`<img src="img/cup.webp" alt=""><span class="cnt">${ga}</span><small>底氣</small>`))}
+ if(ch&&(s==='p'||inFight(['suo']))){const M=QD.CFG.chipMax;o.push(propBtn('chips'+bad,s==='p'?`你的籌碼 ${ch}／${M}：梭哈押中可多打 ${ch*3}；1 個可抵一次千術的風聲 +1`:`他的籌碼 ${ch}／${M}：他拿梭哈加碼又剋到你，就多打你 ${ch*3}`,`<img src="img/coins.webp" alt=""><span class="cnt">${ch}</span><small>籌碼</small>`))}
+ return o.join('')}
+const inFight=ks=>[...S.draw,...S.hand.p,...S.hand.e,...S.disc,S.cover.p,S.cover.e].some(c=>c&&ks.includes(c.k));
+function hpbar(s){const X=S._anim?S._pre:S,h=X.hp[s],m=S.max[s],po=X.po[s];
+ return`<div class="hp" role="img" aria-label="${s==='p'?'你的':esc(S.name)+'的'}生命 ${h}／${m}"><i style="width:${h/m*100}%"></i><b>生命 ${h}／${m}</b></div><div class="chips2">${po?`<span class="chip bad">中毒 ${po}：每回合開始扣 ${po}</span>`:''}${carryChip(s)}</div>`}
+function lanterns(){const w=S._anim?S._pre.wind:S.wind,M=QD.CFG.windMax;return Array.from({length:M},(_,i)=>`<i class="${i<w?'on':''}"></i>`).join('')+`<span>風聲 ${w}／${M}</span>`}
+let snap=null,dl={p:[],e:[],ph:'',fresh:false};
+function diffs(){
+ const cur={S,hp:{...S.hp},po:{...S.po},gall:{...S.gall},chip:{...S.chip},wind:S.wind,n:S.log.length};
+ if(snap&&snap.S===S){const it={p:[],e:[]};
+  for(const s of['p','e']){const d=cur.hp[s]-snap.hp[s];if(d<0)it[s].push(['bad',`−${-d} 生命`]);if(d>0)it[s].push(['good',`+${d} 生命`]);
+   const pd=cur.po[s]-snap.po[s];if(pd>0)it[s].push(['bad',`中毒 +${pd}`]);const gd=cur.gall[s]-snap.gall[s];if(gd>0)it[s].push([s==='p'?'good':'bad',`底氣 +${gd}`]);if(gd<0)it[s].push(['neu',`底氣歸零`]);const cd=cur.chip[s]-snap.chip[s];if(cd)it[s].push([cd>0?(s==='p'?'good':'bad'):'neu',`籌碼 ${cd>0?'+':'−'}${Math.abs(cd)}`]);
+   if(S.phase==='done'||S.phase==='over'){const L=S.last;if(L&&L.out[s].blk)it[s].push(['neu',`擋下 ${L.out[s].blk}`])}}
+  const fire=S.log.slice(snap.n).some(l=>/火將/.test(l.t));const wd=cur.wind-snap.wind;
+  if(fire)it.p.push(['bad',`風聲滿了，火將出手 −${QD.CFG.windDmg}`]);else if(wd>0)it.p.push(['bad',`風聲 +${wd}`]);else if(wd<0)it.p.push(['good',`風聲 −${-wd}`]);
+  if(it.p.length||it.e.length)dl={...it,ph:S.phase+S.round,fresh:true};else if(dl.ph!==S.phase+S.round)dl={p:[],e:[],ph:'',fresh:false}}
+ else dl={p:[],e:[],ph:'',fresh:false};
+ snap=cur;
+}
+const dlHtml=s=>dl[s].map(([c,t])=>`<span class="dlt ${c}${dl.fresh?' pop':''}">${t}</span>`).join('');
+function fxLines(L){
+ const o=L.out,d=x=>{const r=[];if(x.dmg)r.push(`受 ${x.dmg} 傷害`);if(x.trap)r.push(`踩陷阱受 ${x.trap}`);if(x.amb)r.push(`踩埋伏受 ${x.amb}`);if(x.refl)r.push(`被反彈 ${x.refl}`);if(x.po)r.push(`中毒 ${x.po} 層`);if(x.glove)r.push(`被倒刺手套扎 ${x.glove}`);if(x.gall)r.push(`被虛張多打 ${x.gall}`);if(x.allin)r.push(`被梭哈多打 ${x.allin}`);if(x.lostBet)r.push(`加碼賠 ${x.lostBet}`);return r};
+ const he=d(o.e),me=d(o.p);
+ const g=[he.length?esc(S.name)+he.join('、'):'',o.p.heal?`你回 ${o.p.heal} 生命`:''].filter(Boolean).join('；');
+ const r=[me.length?'你'+me.join('、'):'',o.e.heal?`${esc(S.name)}回 ${o.e.heal} 生命`:''].filter(Boolean).join('；');
+ return`<p class="fx fxg"><b>你的牌</b>${g||'這回合沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r||'這回合沒打到你'}</p>`+(L.amb&&L.amb.length?`<p class="fx fxa"><b>埋伏</b>${esc(L.amb.join('；'))}</p>`:'')+(L.sh&&L.sh.length?`<p class="fx fxs"><b>喊牌</b>${esc(L.sh.join('；'))}</p>`:'')+(L.ch&&L.ch.length?`<p class="fx fxk"><b>籌碼</b>${esc(L.ch.join('；'))}</p>`:'');
+}
+function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他想溜：再撐 ${S.esc} 回合沒打倒他，他就帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`你升了風聲，他記著：之後 ${S.huoQ} 手一定出「攻」並加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他用的是你牌組的複本，打的都是你的牌（用你用那面）');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
+function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
+function recLine(){const r=QD.eRecord(S);if(!r.last.length)return'他還沒亮過牌。';return`他出過：攻 ${r.n.a}、守 ${r.n.d}、陷 ${r.n.t}；最近三手：${r.last.map(c=>CC[c]).join('、')}（最新在後）`}
+function render(){
+ if(!S){$('battle').hidden=true;return}
+ $('battle').hidden=false;
+ const P=S.phase;
+ $('runbar').innerHTML=runbar();
+ {const bp=$('bport');if(bp.dataset.k!==S.fk){bp.dataset.k=S.fk;bp.innerHTML=por(S.fk)}$('bfz').classList.toggle('hasp',PORT.has(S.fk))}
+ $('bname').innerHTML=esc(S.name)+(S.F.boss?'<small>這一幕的王</small>':'');$('bhabit').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+warnLine();$('bhfull').innerHTML=esc(S.F.habit)+(S.F.read?'<br>'+readLine(S.F):'')+'<br>'+habPool(S.F,S.tut);
+ if(!S._anim)diffs();
+ $('bebar').innerHTML=hpbar('e');$('bpbar').innerHTML=hpbar('p');$('bedl').innerHTML=dlHtml('e');$('bpdl').innerHTML=dlHtml('p');
+ {const fire=dl.fresh&&dl.p.some(x=>/火將/.test(x[1])),w=S._anim?S._pre.wind:S.wind;$('blant').innerHTML=lanterns();$('btz').className='tablez'+(w>=QD.CFG.windMax-1?' hot':'')+(fire?' fire':'');$('bpe').innerHTML=props('e');$('bpp').innerHTML=props('p')}
+ dl.fresh=false;
+ if((P==='shout'||P==='cover')&&S._snapR!==S.round&&!S.cover.e){S._snapR=S.round;S._snap=S.hand.e.map(c=>QD.K[c.k].c);S._snapN=S.peekI>=0&&S.hand.e[S.peekI]?{i:S.peekI,n:QD.K[S.hand.e[S.peekI].k].name}:null}
+ const live=(P==='done'||P==='over')&&!S._anim;
+ const eh=live?S.hand.e.map(c=>QD.K[c.k].c):(S._snap||[]);
+ $('beh').innerHTML=eh.map((x,i)=>`<div class="ebw"><div class="eback"><img src="${SEALI(x)}" alt=""><b>${CC[x]}</b>${!live&&S._snapN&&S._snapN.i===i?`<small>看到<br><span class="qnw">${esc(S._snapN.n)}</span></small>`:''}</div><em>${x==='s'?'千術':'剋'+CC[KBEAT[x]]}</em></div>`).join('')||'<span class="mute">他手上沒牌</span>';
+ $('behl').textContent=live?'他現在的手牌，只看得到類別':'他這回合蓋牌前的手牌，只看得到類別';
+ // boss tell
+ const tellOn=S.ai==='boss'&&S.tell!=null&&(P==='shout'||P==='cover'||P==='bet');
+ $('btell').hidden=!tellOn;if(tellOn)$('btell').innerHTML=`<b>你看他一眼</b>：${esc(S.tell?QD.TELL.y:QD.TELL.n)}`;
+ // table
+ const L=S.last,anim=S._anim&&L;
+ const won=s=>L&&L.win[s]?' win':'';
+ let eslot,pslot;
+ if(anim){const fl=(c,side,cls,gl)=>`<div class="flip ${cls}"><div class="fin"><div class="fb slot cov"><b>蓋著</b></div><div class="ff">${shown(c,side,gl)}</div></div></div>`;
+  eslot=fl(L.e,'e','fe','gr'+won('e'));pslot=fl(L.p,'p','fp','gg'+won('p'))}
+ else if((P==='done'||P==='over')&&L){eslot=shown(L.e,'e','gr'+won('e'));pslot=shown(L.p,'p','gg'+won('p'))}
+ else{
+  if(S.cover.e&&S.eCommitted&&S.cover.e.k)eslot=`<div class="slot cov"><span class="dcat c-${QD.K[S.cover.e.k].c}">${CC[QD.K[S.cover.e.k].c]}</span><b>蓋著</b><small>看破：他蓋的是「${CC[QD.K[S.cover.e.k].c]}」</small></div>`;
+  else if(S.cover.e)eslot='<div class="slot cov"><b>蓋著</b><small>亮牌才知道</small></div>';
+  else eslot='<div class="slot empty">還沒蓋牌</div>';
+  pslot=S.cover.p?`<div class="slot cov">${S.cover.p.k?`<span class="dcat c-${QD.K[S.cover.p.k].c}">${CC[QD.K[S.cover.p.k].c]}</span><b>${QD.K[S.cover.p.k].name}</b>`:'<b>空手</b>'}<small>你蓋的</small></div>`:'<div class="slot empty">還沒蓋牌</div>'}
+ const eb=P==='bet'||P==='done'||P==='over'?(S.bet.e?'<span class="betflag">他加碼</span>':''):'';const pb=(P==='done'||P==='over')&&S.bet.p?'<span class="betflag">你加碼</span>':'';
+ const shl=s=>P!=='shout'?`<span class="shl">${S.shout[s]?`喊「${CC[S.shout[s]]}」`:'沒喊'}</span>`:'';
+ const vd=L&&(P==='done'||P==='over'||anim)?(L.win.p?['p','你剋到他']:L.win.e?['e','他剋到你']:L.a&&L.a===L.b?['','打平']:['','互不相剋']):null;
+ $('btable').innerHTML=`<div class="sl"><small>${esc(S.name)}</small>${shl('e')}${eslot}${eb}</div><div class="vs">對</div><div class="sl"><small>你</small>${shl('p')}${pslot}${pb}</div>${vd?`<div class="verd ${vd[0]}">${vd[1]}</div>`:''}`;
+ $('btable').className='dktable'+(vd&&!anim?' v':'');
+ $('bfx').hidden=!(L&&(P==='done'||P==='over')&&!S._anim);if(!$('bfx').hidden){$('bfx').innerHTML=fxLines(L);$('bfx').className='bfx'+(S._fxSeen===S.round?' now':'');S._fxSeen=S.round}
+ const re=S.rec.e,rp=S.rec.p;$('brec').innerHTML=`${esc(S.name)}喊過 ${re.n} 次，說真話 ${re.t} 次。你喊過 ${rp.n} 次，說真話 ${rp.t} 次。<br>${recLine()}${S.F.tier?myRec():''}`;
+ const rem=QD.remaining(S),dn={};S.disc.forEach(c=>{const x=QD.K[c.k];(dn[x.c]=dn[x.c]||[]).push(x.name)});
+ const mineN=S.draw.filter(c=>QD.K[c.k].o==='p').length,hisN=S.draw.length-mineN,eUsed=S.hist.length?S.log.filter(l=>l.c==='rev'&&/，你的牌）/.test(l.t)).length:0;
+ $('bcount').innerHTML=`<p class="shared"><b>共用牌堆</b>：你的牌和他的 ${S.F.cards.length} 張洗成一疊，雙方都從這裡抽。他抽到你的牌，會用朱紅那面打你。牌堆裡現在 <span class="own-g">你的 ${mineN} 張</span>、<span class="own-r">他的 ${hisN} 張</span>${eUsed?`；這場他已經用你的牌打了 ${eUsed} 次`:''}。</p><b>牌堆還有 ${S.draw.length} 張</b>：${['a','d','t','s'].map(x=>`<span class="cc c-${x}">${CC[x]} ${rem[x]}</span>`).join('')}<details><summary>出過的牌（${S.disc.length}）</summary><p>${['a','d','t','s'].map(x=>dn[x]?`${CC[x]}：${dn[x].join('、')}`:'').filter(Boolean).join('<br>')||'還沒有'}</p></details>`;
+ let pr='',acts='';const tut=run.row===0&&(run.act||1)===1;
+ if(S._anim){pr='亮牌！（點一下可跳過）'}
+ else if(P==='truce'){
+  pr=`${S.name}開口求和：給你 ${QD.CFG.truceSilver} 兩，風聲 −${QD.CFG.truceWind}，這場到此為止。接受就不算贏，沒有新牌；拒絕就照打，他也不會再開口。`;
+  acts=`<button class="btn pri" data-da="truce1">接受求和</button><button class="btn" data-da="truce0">拒絕，繼續打</button>`;
+ }else if(P==='shout'){
+  pr=`第 ${S.round} 回合：先喊牌。`+(tut&&S.round===1?'喊一個類別給他聽，可以說真話，也可以吹牛；也可以不喊。雙方同時喊。':'')+(tut&&S.round===1?'（教學：先看他手上三張暗牌的類別，再想你要喊什麼。喊牌只是嘴上說，不用跟你等一下蓋的牌一樣。還有，牌堆是你們共用的，他也可能抽到你的牌來打你，最下面「牌局細節」裡的「共用牌堆」寫著還剩幾張是你的。）':'');
+  if(run.hero==='qi'){pr=`第 ${S.round} 回合：阿七不能喊牌，他也讀不到你喊什麼。`;acts=`<button class="btn pri" data-da="sh-n">繼續</button><p class="mute">${S.wind?`現在風聲 ${S.wind}：這一手剋到他，效果 ×${+(1+S.wind*QD.CFG.qiW).toFixed(2)}`:'現在風聲 0：剋到他沒有加成，風聲越高剋到他效果越大'}。風聲滿 ${C.windMax} 會被火將追打。</p>`}else
+  acts=['a','d','t'].map(x=>`<button class="btn" data-da="sh-${x}">喊「${CC[x]}」</button>`).join('')+`<button class="btn" data-da="sh-n">不喊</button><p class="mute">${tut?`說真話又沒被剋：多打 ${QD.CFG.truthBonus}。吹牛又沒剋到他：風聲 +1。${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'吹牛又剋到他：底氣 +1。':''}他越信你，越會照你喊的去剋你；不信你，就出跟你喊的同一類。`:`說真話沒被剋多打 ${QD.CFG.truthBonus}；吹牛沒剋到他風聲 +1${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'；吹牛剋到他底氣 +1':''}。`}</p>`;
+ }else if(P==='cover'){
+  const sel=dsel!=null?S.hand.p[dsel]:null,sc=sel?QD.K[sel.k].c:null,hasReal=S.hand.p.some(c=>QD.K[c.k].c!=='s');
+  const shp=`${S.shout.p?'你喊了「'+CC[S.shout.p]+'」':'你沒喊'}，${esc(S.name)}${S.shout.e?'喊了「'+CC[S.shout.e]+'」':'沒喊'}。`;
+  pr=shp+(S.peek.e?`${S.name}用了千里眼：你蓋什麼他都看得到，他會出剋你的牌。這回合別加碼。`:S.eCommitted?(S.cover.e&&S.cover.e.k?`你看破了：他蓋的是「${CC[QD.K[S.cover.e.k].c]}」，挑一張剋它的蓋下去（${({a:'守',d:'陷',t:'攻'})[QD.K[S.cover.e.k].c]}剋${CC[QD.K[S.cover.e.k].c]}）。`:'你看破了：他手上只有千術，只能空手。隨便蓋一張都不會被剋。'):'猜他會出哪一類，選一張剋他的蓋下去。'+(tut&&S.round<=2?'（守剋攻、陷剋守、攻剋陷。點一張牌選它，再按「蓋」。）':''));
+  if(!hasReal)acts=`<button class="btn pri" data-da="empty">你手上只剩千術，蓋空手</button>`;
+  else if(!sel)acts=tut?'<p class="mute">千術牌不能蓋，要在蓋牌前用掉，每回合一次。按住一張牌左右拖，可以翻面看他抽到時用的敵用面。</p>':'<p class="mute">點一張牌選它。</p>';
+  else if(sc==='s'){const cost=QD.trickCost(S,sel);acts=QD.canTrick(S,dsel)?`<button class="btn pri" data-da="trick">用千術「${QD.K[sel.k].name}」（${cost?'風聲 +1':'不升風聲'}${sel.k==='kong'?(S.gall.p?`，打他 ${S.gall.p*QD.CFG.kongMul}`:'，你現在沒有底氣，打不出傷害'):''}）</button>${cost&&S.chip.p?`<button class="btn" data-da="trickc">付 1 個籌碼用（不升風聲，剩 ${S.chip.p-1} 個）</button>`:''}<button class="btn" data-da="unsel">取消</button>`:'<p class="mute">這回合已經用過千術了。</p><button class="btn" data-da="unsel">取消</button>'}
+  else acts=`<button class="btn pri" data-da="cover">蓋「${QD.K[sel.k].name}」（${CC[sc]}）</button><button class="btn" data-da="unsel">取消</button>`;
+ }else if(P==='bet'){
+  pr=(S.bet.e?`${S.name}加碼了。`:`${S.name}沒加碼。`)+'你要不要加碼？'+(tut&&S.round<=2?'（教學：加碼就是押注。你覺得自己這張剋得到他，就加碼；沒把握就不加。）':'');
+  {const cv=S.cover.p&&S.cover.p.k?QD.face(S.cover.p.k,'p',S.cover.p.u):{},ls=cv.hedge||QD.CFG.bet,kd=S.chip.p||run.deck.some(k=>QM.TAG[k]==='k');const nb=S.rel.includes('beishui')&&S.hp.p<=S.max.p/2,sj=S.rel.includes('shenjia')&&run.silver+S.silverGain>=QD.CFG.sjLose;
+  acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>你這張牌的效果加倍${sj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cv.allin?`，梭哈再花光籌碼多打 ${Math.min(QD.CFG.chipMax,S.chip.p+1)*cv.allin}`:''}${kd?'，籌碼 +1':''}</span><span><i class="cc c-bad">他剋你</i>${sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${kd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（押 ${sj?QD.CFG.sjLose+' 兩':ls+' 生命'}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
+ }else if(P==='done'){
+  {const ca=L.a?'「'+CC[L.a]+'」':'空手',cb=L.b?'「'+CC[L.b]+'」':'空手';pr=L.win.p?`你剋到他了：你的${ca}剋他的${cb}。`:L.win.e?`被他剋了：他的${cb}剋你的${ca}。`:L.a&&L.a===L.b?`兩邊都出${ca}，互不相剋，兩張牌都照牌面生效。`:`你出${ca}、他出${cb}，互不相剋，各自照牌面生效。`}
+  acts=`<button class="btn pri" data-da="next">下一回合</button>`;
+ }else if(P==='over'){
+  const ow=S.over.winner,w=ow==='p';pr=ow==='esc'?`${S.name}溜了，順手摸走你的銀兩。這場不算輸，但也沒有新牌。`:ow==='truce'?`你接受了${S.name}的求和。`:w?`你贏了${S.name}！打了 ${S.round} 回合，剩 ${S.hp.p} 生命。`:`你輸給${S.name}了，撐了 ${S.round} 回合。`;
+  acts=`<button class="btn pri" data-da="fin">繼續</button>`;
+ }
+ const KEYS={shout:run.hero==='qi'?'鍵盤：<kbd>Enter</kbd>繼續':'鍵盤：<kbd>1</kbd>攻 <kbd>2</kbd>守 <kbd>3</kbd>陷 <kbd>0</kbd>不喊',cover:'鍵盤：<kbd>1</kbd>到<kbd>9</kbd>選牌，再按一次或<kbd>Enter</kbd>蓋下',bet:'鍵盤：<kbd>Y</kbd>加碼 <kbd>N</kbd>不加碼'};
+ $('bprompt').textContent=pr;$('bacts').innerHTML=acts+(KEYS[P]&&!S._anim?`<p class="keys">${KEYS[P]}</p>`:'');
+ const ph=P+':'+S.round+':'+!!S._anim;if(ph!==lastPh){const first=!lastPh;lastPh=ph;if(!first&&!S._anim&&$('bacts').scrollIntoView)$('bacts').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}
+ $('bph').innerHTML=S.hand.p.map((c,i)=>dcard(c,i)).join('');
+ const LG=S._anim?S.log.slice(0,S._preLog):S.log;
+ $('blog').innerHTML=LG.slice(-60).reverse().map(l=>`<li class="${l.c?'lg-'+l.c:''}">${esc(l.t)}</li>`).join('');
+ for(const l of S.log)if(l.r===undefined)l.r=S.round;
+ {const el=$('blogv'),rows=[],cur=S.round;let r=null;for(const l of LG.slice(-80).reverse()){if(l.r!==r){r=l.r;rows.push(`<li class="rh">${r?`第 ${r} 手`:'開局'}</li>`)}const g=LGT[l.c]||['',''],o=r<cur?' old':'';rows.push(`<li class="${g[1]}${o}">${g[0]?`<span class="lt">${g[0]}</span>`:''}<span>${esc(l.t)}</span></li>`)}
+  const n=LG.length;el.innerHTML=rows.join('');if(n!==blogN){el.scrollTop=0;blogN=n}}
+ if(!S._anim){const nw=S.log.slice(dseen).filter(l=>l.c==='wind'&&/火將/.test(l.t)||l.c==='etrick');if(nw.length)toast(nw[nw.length-1].t);dseen=S.log.length}
+ $('deck').innerHTML=deckHtml();
+}
+const LGT={etrick:['他・千術','le k'],bad:['他','le k'],tell:['他','le'],good:['你','lp k'],ptrick:['你・千術','lp k'],wind:['風聲','lw'],po:['毒',''],peek:['看',''],shout:['喊',''],rev:['亮牌','lr']};let blogN=-1;
+function battle(){
+ timer.forEach(clearTimeout);timer=[];
+ $('mapv').hidden=true;$('reward').hidden=true;
+ S=QM.create(run);S._snapR=-1;dsel=null;dseen=0;blogN=-1;render();window.scrollTo&&window.scrollTo(0,0);
+ const f=$('bacts').querySelector('button');if(f)f.focus();
+}
+function afterBattle(){
+ if(run.practice){const st=pracStats(S);S=null;render();showPrac(st);return}
+ const r=QM.finish(S);S=null;render();
+ if(r==='reward'){showReward();return}
+ if(r==='esc'){const h=run.hist[run.hist.length-1];showDone(`${h.foe}溜了`,`撐到他跑掉，你沒倒下，但他摸走了你 ${run.lost||0} 兩銀子（現在有 ${run.silver} 兩）。沒有新牌，也不回血，生命 ${run.hp}／${run.max}。`);return}
+ if(r==='truce'){const h=run.hist[run.hist.length-1];showDone(`和${h.foe}講和`,`你拿了 ${run.gained} 兩（現在有 ${run.silver} 兩），風聲降到 ${run.wind}。${run.healed?`喘口氣回了 ${run.healed} 生命，`:''}生命 ${run.hp}／${run.max}。沒有新牌。`);return}
+ showEnd(r==='won');
+}
+let animEnd=null,lastPh='';
+const calm=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function skipAnim(){if(animEnd)animEnd()}
+document.addEventListener('keydown',e=>{
+ if(!S||$('battle').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!$('rules').hidden||!$('reward').hidden||!$('mapv').hidden||!$('end').hidden)return;
+ const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+ if(S._anim){if(e.key===' '||e.key==='Enter'){e.preventDefault();skipAnim()}return}
+ const k=e.key,P=S.phase,click=b=>{if(b){e.preventDefault();b.click()}};
+ if(P==='shout'){const m=run.hero==='qi'?(k==='Enter'?'sh-n':null):{a:'sh-a',d:'sh-d',t:'sh-t',n:'sh-n','1':'sh-a','2':'sh-d','3':'sh-t','0':'sh-n'}[k.toLowerCase()];if(m)click($('bacts').querySelector(`[data-da="${m}"]`));return}
+ if(P==='cover'){if(/^[1-9]$/.test(k)){const c=$('bph').querySelectorAll('[data-dk]')[+k-1];click(c)}else if(k==='Escape'&&dsel!=null)click($('bacts').querySelector('[data-da="unsel"]'));return}
+ if(P==='bet'){if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2&&/^[y1]$/i.test(k))return;const m={y:'bet1',n:'bet0','1':'bet1','2':'bet0'}[k.toLowerCase()];if(m)click($('bacts').querySelector(`[data-da="${m}"]`));return}
+});
+$('battle').onclick=e=>{
+ if(!S)return;
+ const cd=e.target.closest('[data-dk]');
+ if(e.target.closest('#bfx')){const f=$('bfx');if(f.classList)f.classList.add('now')}
+ if(cd&&cd.closest('#bph')){if(S.phase!=='cover'||S._anim)return;const i=+cd.dataset.dk;if(dsel===i){const b=$('bacts').querySelector('.pri');if(b&&typeof b.click==='function'){b.click();return}}dsel=i;render();const b=$('bacts').querySelector('.pri');if(b)b.focus();return}
+ if(S._anim){skipAnim();return}
+ const b=e.target.closest('[data-da]');if(!b)return;
+ const a=b.dataset.da;
+ if(a==='unsel')dsel=null;
+ else if(a==='trick'||a==='trickc'){QD.useTrick(S,dsel,a==='trickc'?'chip':null);dsel=null}
+ else if(a==='cover'){QD.cover(S,dsel);dsel=null}
+ else if(a==='empty'){QD.cover(S,-1)}
+ else if(a.startsWith('sh-')){QD.shout(S,a==='sh-n'?null:a.slice(3))}
+ else if(a==='bet1'||a==='bet0'){S._pre={hp:{...S.hp},po:{...S.po},wind:S.wind,amb:{...S.amb},gall:{...S.gall},chip:{...S.chip}};S._preLog=S.log.length;QD.bet(S,a==='bet1');S._anim=1;render();
+  const S0=S,op=sel=>{const el=$('btable').querySelector(sel);if(el&&el.classList)el.classList.add('open')},k=calm()?0.25:1;
+  animEnd=()=>{animEnd=null;if(S!==S0||!S._anim)return;S._anim=0;render();const f=$('bacts').querySelector('.pri');if(f)f.focus()};
+  later(()=>op('.fp'),300*k);later(()=>op('.fe'),800*k);later(()=>{const bt=$('btable');if(S===S0&&S._anim&&bt.classList)bt.classList.add('v')},1350*k);later(()=>animEnd&&animEnd(),1900*k);return}
+ else if(a==='truce1'||a==='truce0'){QD.truce(S,a==='truce1')}
+ else if(a==='next'){QD.next(S)}
+ else if(a==='fin'){afterBattle();return}
+ render();
+ const f=$('bacts').querySelector('.pri')||$('bacts').querySelector('button');if(f&&a!=='unsel'&&!a.startsWith('sh-x'))f.focus();
+};
+function start(){
+ timer.forEach(clearTimeout);timer=[];
+ run=null;S=null;render();$('end').hidden=true;$('reward').hidden=true;$('mapv').hidden=true;$('rskip').hidden=false;
+ showHub();
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.relic');if(r){const x=r.dataset.set?QM.SETS[r.dataset.set]:QM.RELICS[r.dataset.r];toast(`${x.name}：${x.txt}`);return}
+ const fb=e.target.closest('[data-flip]');if(fb){const c=fb.parentNode.querySelector('.fc');if(c){const on=c.classList.toggle('show-bk');fb.textContent=on?'看你用面':'看敵用面';fb.setAttribute('aria-pressed',on)}e.stopPropagation();return}
+ const pp=e.target.closest('.prop');if(pp&&pp.dataset.tip){toast(pp.dataset.tip);return}
+ if(e.target.closest('#deckbtn')){const d=$('deckd');d.open=true;d.scrollIntoView&&d.scrollIntoView({behavior:'smooth'})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rules').hidden&&run)$('rules').hidden=true});
+$('rs').onclick=start;$('again').onclick=start;
+$('rb').onclick=()=>{$('rules').hidden=false;$('go').focus()};
+$('go').onclick=()=>{$('rules').hidden=true;if(!run)start()};
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.fc'))e.preventDefault()});
+// 翻面手勢：按住左右拖，牌跟著轉，過一半看到背面，放開彈回；滑鼠懸停時輕微傾斜
+let drag=null;
+const fiOf=c=>c.querySelector(':scope>.fi');
+document.addEventListener('pointerdown',e=>{
+ const c=e.target.closest('.fc');if(!c||(e.pointerType==='mouse'&&e.button!==0))return;
+ drag={c,x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(drag&&e.pointerId===drag.id){
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,c=drag.c;
+  if(!drag.moved){
+   if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag.moved=true;c.classList.add('drag');c.classList.remove('tilt');try{c.setPointerCapture(e.pointerId)}catch(_){}}
+   else if(Math.abs(dy)>12){drag=null;return}
+   else return;
+  }
+  e.preventDefault();
+  const a=Math.max(-180,Math.min(180,dx*1.2));
+  const fi=fiOf(c);if(fi)fi.style.transform=`rotateY(${a}deg) rotateX(${Math.max(-8,Math.min(8,-dy*0.1))}deg)`;
+  c.classList.toggle('flipped',Math.abs(a)>90);
+  return;
+ }
+ if(e.pointerType!=='mouse'||e.buttons)return;
+ const c=e.target.closest('.fc');if(!c)return;
+ const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+ const fi=fiOf(c);if(!fi)return;c.classList.add('tilt');fi.style.transform=`rotateX(${(-py*12).toFixed(1)}deg) rotateY(${(px*16).toFixed(1)}deg)`;
+},{passive:false});
+function release(e){
+ if(!drag||(e&&e.pointerId!==drag.id))return;
+ const c=drag.c;
+ if(drag.moved){c.dataset.nc=Date.now();c.classList.remove('drag','flipped');const fi=fiOf(c);if(fi)fi.style.transform=''}
+ drag=null;
+}
+document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
+document.addEventListener('pointerout',e=>{
+ const c=e.target.closest('.fc');if(!c||drag||(e.relatedTarget&&c.contains(e.relatedTarget)))return;
+ if(c.classList.contains('tilt')){c.classList.remove('tilt');const fi=fiOf(c);if(fi)fi.style.transform=''}
+});
+document.addEventListener('click',e=>{const c=e.target.closest('.fc');if(c&&c.dataset.nc&&Date.now()-c.dataset.nc<500){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.fc'))e.preventDefault()});
+// 名稱不拆行：牌名、遺物、人名與「…」裡的字包成不換行的一段
+const NWRE=(()=>{const set=new Set();const add=o=>{if(o)Object.values(o).forEach(v=>{if(v&&typeof v.name==='string'&&v.name.length>=2&&v.name.length<=6)set.add(v.name)})};
+ [QD.K,QD.FOE,QM.RELICS,QM.HEROES,QM.FOE,QM.RANKS,QM.SETS].forEach(add);
+ const ns=[...set].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ return new RegExp('「[^」\\n]{1,6}」|[\\u4e00-\\u9fff]{1,2}[ \\u00a0]?[+＋−\\-×]?\\d+(?:\\.\\d+)?%?|'+(ns.length?ns.join('|')+'|':'')+'四分之三|四分之一|江湖傳聞|別的類別|破茶寮|老掌櫃|天仙局|下回合|這回合|下一手|下一張|茶館|當鋪|總壇|掌門|銅錢|輩分|成套|撥弦|閉嘴|兩倍|加倍|可能|傷害|中毒|反彈|一半|風聲|加碼|喊牌|千術|生命|銀兩|底氣|埋伏|擋下|打平|剋到|被剋|手牌|牌組|籌碼|遺物','g')})();
+function nwGlue(root){
+ if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+ const list=[];
+ const ok=t=>{const p=t.parentNode;return p&&!p.closest('.qnw,script,style,textarea,option,svg,title')};
+ if(root.nodeType===3){if(ok(root))list.push(root)}
+ else{if(root.closest&&root.closest('.qnw,script,style,textarea,option,svg'))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(ok(t))list.push(t)}
+ list.forEach(t=>{const s=t.nodeValue;if(!s||s.length<2)return;NWRE.lastIndex=0;if(!NWRE.test(s))return;NWRE.lastIndex=0;
+  const f=document.createDocumentFragment();let i=0,m;
+  while((m=NWRE.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));(m[0].startsWith('四分之')?['四分',m[0].slice(2)]:[m[0]]).forEach(x=>{const sp=document.createElement('span');sp.className='qnw';sp.textContent=x;f.appendChild(sp)});i=m.index+m[0].length}
+  if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)});
+}
+if(typeof MutationObserver!=='undefined'&&document.createTreeWalker){nwGlue(document.body);
+new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')nwGlue(m.target);else m.addedNodes.forEach(n=>nwGlue(n))})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+
+$('rules').hidden=false;
+}
+
+</script>
+</body>
+</html>
