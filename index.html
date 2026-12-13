@@ -254,6 +254,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .dkph .card:nth-child(1){transform:rotate(-3deg) translateY(4px)}.dkph .card:nth-child(2){transform:rotate(-1deg)}.dkph .card:nth-child(3){transform:rotate(1.2deg) translateY(2px)}.dkph .card:nth-child(4){transform:rotate(3deg) translateY(6px)}.dkph .card:nth-child(5){transform:rotate(4deg) translateY(10px)}
 .dkph .card:hover{transform:translateY(-6px);z-index:4}
 @media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
+.coach{margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);max-width:620px;font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
 .betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
 .betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
 /* 抽屜 */
@@ -417,7 +418,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十一版</span>・<span class="qnw">習慣池</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十二版</span>・<span class="qnw">新手教學</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -445,6 +446,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 <section class="blogv" aria-label="對局紀錄"><h3>對局紀錄<small>最新在上，往下捲看更早的</small></h3><ol id="blogv"></ol></section>
 <div class="mez">
  <div class="mebar"><b>你</b><div id="bpbar"></div><div class="dl" id="bpdl" aria-live="polite"></div></div>
+ <div class="coach" id="bcoach" hidden aria-live="polite"></div>
  <div class="dkprompt" id="bprompt" aria-live="polite"></div>
  <div class="dkacts" id="bacts"></div>
  <div class="dkph" id="bph"></div>
@@ -460,7 +462,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 <details id="deckd"><summary>你的牌組與遺物</summary><div id="deck"></div></details>
 <details class="rules"><summary>規則速記</summary><ul><li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
 <li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
-<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="cc c-s">術</span>。</li>
+<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
 <li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
 <li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
 <li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
@@ -493,7 +495,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='41', BUILD='2026-12-13 22:35';
+  var VER='42', BUILD='2026-12-13 23:12';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
@@ -593,7 +595,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 <ol class="rl">
 <li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
 <li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
-<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="cc c-s">術</span>。</li>
+<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
 <li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
 <li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
 <li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
@@ -624,7 +626,7 @@ const CATN={a:'攻擊',d:'防禦',t:'陷阱',s:'千術'};
 const BEAT={d:'a',t:'d',a:'t'}; // key beats value
 const beats=(x,y)=>BEAT[x]===y;
 const counter=y=>Object.keys(BEAT).find(x=>BEAT[x]===y);
-const CFG={truceSilver:30,truceWind:2,escSilver:20,escN:3,baitBet:.3,huoBet:1,qiAtk:3,qiMode:1,qiW:.65,qiCalm:1,qiStart:0,tieSilver:5,readMul:27,handP:4,habPow:3,reactDet:1,eHp:1.2,deep:1,dmul:1,peekTie:1,chipMax:5,chipTie:.05,gallMax:5,xuMul:2,kongMul:4,gallDistrust:.15,gallReact:.08,amb:5,ambMax:3,ambClear:1,ambWin:0,startMax:2,setM:4,lean:1,avoid:1,hp:40,bet:8,betMul:2,windMax:3,windDmg:10,hand:3,refl:0.5,truthBonus:4,jiuding:6,hexiP:1.25,hexiE:1,fsDmg:3,jdMul:1.5,sjLose:15,sjWin:10,msDmg:5,up:3,glove:2,setB:3,setC:3,setTpo:3,rage:3,rageEvery:8};
+const CFG={coachHp:40,truceSilver:30,truceWind:2,escSilver:20,escN:3,baitBet:.3,huoBet:1,qiAtk:3,qiMode:1,qiW:.65,qiCalm:1,qiStart:0,tieSilver:5,readMul:27,handP:4,habPow:3,reactDet:1,eHp:1.2,deep:1,dmul:1,peekTie:1,chipMax:5,chipTie:.05,gallMax:5,xuMul:2,kongMul:4,gallDistrust:.15,gallReact:.08,amb:5,ambMax:3,ambClear:1,ambWin:0,startMax:2,setM:4,lean:1,avoid:1,hp:40,bet:8,betMul:2,windMax:3,windDmg:10,hand:3,refl:0.5,truthBonus:4,jiuding:6,hexiP:1.25,hexiE:1,fsDmg:3,jdMul:1.5,sjLose:15,sjWin:10,msDmg:5,up:3,glove:2,setB:3,setC:3,setTpo:3,rage:3,rageEvery:8};
 const TRUTH={pa:.8,da:.95,yao:.85,lao:.6,boss:.45},REACT={pa:.9,da:.7,yao:.6,lao:.8,boss:.15};
 // face fields: dmg, po, blk, heal (on 攻 = heal when it hits), trap, self, calm, stir, trick
 // r: route for run cards (b 爆發 / t 千術 / c 控場), bait: dangerous card
@@ -767,11 +769,11 @@ function habDraw(F,h,tut){const P=F.pool,n=CFG.habDraw||3;if(tut||F.fixed||P.len
  const rest=shuffle(P.filter(x=>x!==h));const o=h?[h].concat(rest.slice(0,n-1)):rest.slice(0,n);return o.sort((a,b)=>P.indexOf(a)-P.indexOf(b))}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // o: {deck:[{k,u}], hp, max, wind, relics:[], set, ehp}
-function create(fk,o){o=o||{};const F=FOE[fk];const ehp=Math.round((o.ehp||F.hp)*(o.tut?1:(CFG.eHp||1)));
+function create(fk,o){o=o||{};const F=FOE[fk];const ehp=o.coach?CFG.coachHp:Math.round((o.ehp||F.hp)*(o.tut?1:(CFG.eHp||1)));
  const deck=(o.deck||DECK.map(k=>({k,u:null}))).map(c=>({k:c.k,u:c.u||null}));
  const rel=o.relics||[];
  const S={F,fk,ai:F.ai,name:F.name,hp:{p:o.hp??CFG.hp,e:ehp},max:{p:o.max??CFG.hp,e:ehp},po:{p:0,e:0},wind:o.wind||0,round:0,
-  draw:shuffle(deck.concat(F.shadow?deck.map(c=>({k:c.k,u:c.u,sh:1})):F.cards.concat(o.extraE?F.cards.slice(0,o.extraE):[]).map(k=>({k,u:null}))).map((c,id)=>({id,k:c.k,u:c.u,sh:c.sh||0}))),disc:[],hand:{p:[],e:[]},log:[],phase:null,over:null,
+  draw:shuffle(deck.concat(F.shadow?deck.map(c=>({k:c.k,u:c.u,sh:1})):F.cards.concat(o.extraE?F.cards.slice(0,o.extraE):[],o.coach?['dun']:[]).map(k=>({k,u:null}))).map((c,id)=>({id,k:c.k,u:c.u,sh:c.sh||0}))),disc:[],hand:{p:[],e:[]},log:[],phase:null,over:null,
   cover:{p:null,e:null},bet:{p:false,e:false},peek:{p:false,e:false},swap:{p:false,e:false},shield:{p:false,e:false},trickUsed:false,last:null,hist:[],
   shoutOn:true,shout:{p:null,e:null},rec:{p:{n:0,t:0},e:{n:0,t:0}},ePlan:null,tut:!!o.tut,hab:null,habSw:o.noSw?1:0,post:null,_lik:null,rel,set:o.set||null,freeTricks:0,lost:0,rage:0,tell:null,bossPlan:null,amb:{p:0,e:0},gall:{p:0,e:0},nerve:{p:0,e:0},chip:{p:0,e:0},carry:{p:{},e:{}},dstat:null,pmem:o.pmem||null,hero:o.hero||null,silver0:o.silver||0,windFloor:o.windFloor||0,reshuf:!!o.reshuf,hideHab:!!o.hideHab,silverGain:0,eat:{n:0,y:null},fol:0,baitEaten:0,huoQ:0,huoQs:0,huoEat:0,esc:0,lim:{p:0,e:0},aside:{p:[],e:[]}};
  if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.pool=habDraw(F,o.hab,S.tut);S.hab=o.hab||(S.tut||F.fixed?S.pool[0]:S.pool[Math.floor(rnd()*S.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主級的對手：開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出「守」就全踩中。`,'bad')}S.post={};S.pool.forEach(h=>S.post[h]=1/S.pool.length);if(!S.tut&&!F.fixed&&!o.hideHab&&!o.noSw&&F.pool.length>S.pool.length)log(S,`${F.name}這場從他的 ${F.pool.length} 種習慣裡抽到這 ${S.pool.length} 種：${S.pool.map((h,i)=>`（${'一二三四五'[i]}）${HAB[h].n}`).join('')}。他用其中一種，剩一半生命時暗中換。`,'sys');
@@ -780,8 +782,17 @@ function create(fk,o){o=o||{};const F=FOE[fk];const ehp=Math.round((o.ehp||F.hp)
  if(S.set==='t'){S.freeTricks++;S.po.e+=CFG.setTpo;log(S,`暗算成套：${S.name}開局中毒 ${CFG.setTpo} 層。`,'sys')}
  {const st=o.start||{},n=x=>Math.min(CFG.startMax,st[x]||0);S.gall.p=n('g');S.chip.p=n('k');S.amb.p=Math.min(CFG.ambMax,n('m'));const t=[S.gall.p?`${S.gall.p} 點底氣`:'',S.chip.p?`${S.chip.p} 個籌碼`:'',S.amb.p?`${S.amb.p} 個埋伏`:''].filter(Boolean);if(t.length)log(S,`你牌組裡的流派牌讓你開局就有 ${t.join('、')}。`,'sys')}
  if(S.set==='c'&&S.wind>0){S.wind--;log(S,`控場成套：風聲降到 ${S.wind}。`,'sys')}
+ if(o.coach&&!F.shadow)coachStack(S);
  for(let i=0;i<S.handN;i++)draw(S,'p');for(let i=0;i<CFG.hand;i++)draw(S,'e');
  startRound(S);return S;}
+// v42 新手教學：只有畫面上的教學局會開（o.coach），模擬不會走到這裡
+const COACH={1:{sh:'a',c:'a',b:true},2:{sh:'d',c:'d',b:false},3:{sh:'a',c:'t',b:false}};
+const coR=S=>S.coach?COACH[S.round]:null;
+function coachStack(S){const take=(f)=>{const j=S.draw.findIndex(f);return j<0?null:S.draw.splice(j,1)[0]};
+ const P=[take(c=>c.k==='jing')||take(c=>K[c.k].c==='d'&&K[c.k].o==='p'),take(c=>K[c.k].c==='t'&&K[c.k].o==='p'),take(c=>c.k==='quan')||take(c=>K[c.k].c==='a'&&K[c.k].o==='p'),take(c=>c.k==='kan')];
+ const E=[take(c=>c.k==='dao'),take(c=>c.k==='dun'),take(c=>c.k==='zhen')];
+ if(P.some(x=>!x)||E.some(x=>!x)){S.draw=shuffle(S.draw.concat(P.concat(E).filter(Boolean)));return}
+ S.draw=S.draw.concat(E.slice().reverse(),P.slice(0,S.handN).reverse());S.coach=1}
 function log(S,t,c){S.log.push({t,c:c||''})}
 function draw(S,s){if(!S.draw.length){if(!S.disc.length)return null;S.draw=shuffle(S.disc);S.disc=[];log(S,'牌堆抽完了，棄牌洗回去。','sys')}let c=S.draw.pop();if(s==="e"&&QD.drawHook)c=QD.drawHook(S,c);S.hand[s].push(c);return c}
 const NM=(S,s)=>s==='p'?'你':S.name;
@@ -810,7 +821,7 @@ function truce(S,yes){if(S.phase!=='truce')return false;if(yes){S.over={winner:'
 function contRound(S){
  // enemy trick
  const allS=S.hand.e.every(c=>K[c.k].c==='s');const ti=S.hand.e.findIndex(c=>K[c.k].c==='s'&&!(face(c.k,'e',c.u).trick==='kong'&&S.gall.e<2&&!allS));
- if(ti>=0&&eWantsTrick(S)){const c=S.hand.e.splice(ti,1)[0];S.disc.push(c);const f=face(c.k,c.sh?'p':'e',c.u);
+ if(ti>=0&&!coR(S)&&eWantsTrick(S)){const c=S.hand.e.splice(ti,1)[0];S.disc.push(c);const f=face(c.k,c.sh?'p':'e',c.u);
   if(f.dud)log(S,`${S.name}用了千術「${K[c.k].name}」，可是這張被你削弱過，沒有效果。`,'etrick');
   else{log(S,`${S.name}用了千術「${K[c.k].name}」：${ETRICK[f.trick]}。`,'etrick');doTrick(S,'e',f.trick)}
   if(c.sh)S.disc.pop();
@@ -1054,8 +1065,9 @@ function predict(S,sx,Y,eb,post){post=post||S.post;const cs=[...new Set(handCats
  return normO(o)}
 function eCover(S,pc){if(S.cover.e)return;const h=S.hand.e;const has=c=>h.findIndex(x=>K[x.k].c===c);
  if(!h.some(x=>K[x.k].c!=='s')){S.cover.e={k:null,id:-1};return}
- let c;
- if(pc&&has(counter(pc))>=0)c=counter(pc);
+ let c;const co=coR(S);
+ if(co&&has(co.c)>=0)c=co.c;
+ else if(pc&&has(counter(pc))>=0)c=counter(pc);
  else{const plan=S.ePlan&&has(S.ePlan)>=0?S.ePlan:pickC(planD(S,S.hab,true));c=pickC(finalD(S,S.hab,plan,S.shout.p));if(has(c)<0)c=plan;
   if(!pc){S._lik={};for(const x of S.pool)S._lik[x]=joint(S,x,S.shout.p,S.shout.e==null?undefined:S.shout.e,c)}}
  if(HAB[S.hab].g)S._gst=gState(S,HAB[S.hab]);
@@ -1065,6 +1077,7 @@ function eCover(S,pc){if(S.cover.e)return;const h=S.hand.e;const has=c=>h.findIn
 function dpw(k,side){if(!CFG.deep)return 0;const D=(QD.DEEPX||DEEP)[k];const d=D&&D[side];if(!d)return 0;let v=0;for(const r in d){const x=d[r];v+=(x.dmg||0)+(x.po||0)+(x.trap||0)+(x.heal||0)+(x.poO||0)+(x.hurtO||0)+(x.nAtk||0)*.5+(x.nBlk||0)*.3+(x.nMul?3:0)+(x.nPeek?3:0)+(x.rfull?3:0)+(x.steal?2:0)+(x.gall?2:0)+(x.healHalf?1.5:0)-(x.self||0)}return v/3}
 function pw(k,side){const f=K[k][side];return dpw(k,side)+(f.dmg||0)+(f.po||0)+(f.blk||0)/2+(f.heal||0)+(f.trap||0)+(f.allin||f.hedge||f.rake?2:0)+(f.bluff||f.nerve?2:0)}
 function eBet(S){const c=S.cover.e.k?K[S.cover.e.k].c:null;if(!c)return false;
+ if(coR(S))return coR(S).b;
  if(S.peek.e)return true;if(S.cover.e.k==='suo'&&S.chip.e>0&&rnd()<.6)return true;const b=rnd()<HAB[S.hab].bet(S,c);
  if(S._lik)for(const x of S.pool){const q=HAB[x].bet(S,c);S._lik[x]*=b?q:1-q}
  return b}
@@ -1079,6 +1092,7 @@ function shout(S,x){if(S.phase!=='shout')return false;S.shout.p=SH.includes(x)&&
  if(HAB[S.hab].g&&S.ePlan)S.ePlan=pickC(planD(S,S.hab,true));
  const pl=S.ePlan;let e=pl?pickC(shoutD(S,S.hab,pl)):null;
  if(pl==='a'&&S.hand.e.some(c=>c.k==='xu')&&rnd()<.6)e=rnd()<.5?'d':'t';
+ if(coR(S))e=coR(S).sh;
  S.shout.e=e;
  log(S,`你${S.shout.p?`喊「${CAT[S.shout.p]}」`:'不喊'}；${S.name}${e?`喊「${CAT[e]}」`:'不喊'}。`,'shout');
  S.phase='cover';
@@ -1285,7 +1299,7 @@ function dailySeed(d){d=d||new Date();const s=d.getFullYear()*10000+(d.getMonth(
 function dailyHero(seed){const h=Object.keys(HEROES);return h[mulberry(seed^0x5bd1e995)()*h.length|0]}
 // ---------- 牌局：交給暗牌＋喊牌 ----------
 function create(run){
- const D=QD.create(run.foe,{deck:run.deck.map((k,i)=>({k,u:run.ups[i]||null})),hp:run.hp,max:run.max,wind:run.wind,relics:run.relics.slice(),set:setOf(run.deck),start:{g:run.deck.filter(k=>TAG[k]==='g').length,k:run.deck.filter(k=>TAG[k]==='k').length,m:run.deck.filter(k=>TAG[k]==='m').length},ehp:run.foeHp,tut:run.row===0&&run.act===1,pmem:run.pmem||null,hero:run.hero||null,silver:run.silver,extraE:rk(run,3)?2:0,windFloor:rk(run,4)?1:0,eliteAmb:rk(run,5)&&(run.node&&(run.node.t==='elite'||run.node.t==='boss'))?2:0,hideHab:rk(run,8),reshuf:rk(run,9),hab:run.practice&&run.practice.hab||undefined,noSw:!!(run.practice&&run.practice.hab)});
+ const D=QD.create(run.foe,{deck:run.deck.map((k,i)=>({k,u:run.ups[i]||null})),hp:run.hp,max:run.max,wind:run.wind,relics:run.relics.slice(),set:setOf(run.deck),start:{g:run.deck.filter(k=>TAG[k]==='g').length,k:run.deck.filter(k=>TAG[k]==='k').length,m:run.deck.filter(k=>TAG[k]==='m').length},ehp:run.foeHp,tut:run.row===0&&run.act===1,coach:!!run.coach&&run.row===0&&run.act===1&&!run.practice&&!run.daily,pmem:run.pmem||null,hero:run.hero||null,silver:run.silver,extraE:rk(run,3)?2:0,windFloor:rk(run,4)?1:0,eliteAmb:rk(run,5)&&(run.node&&(run.node.t==='elite'||run.node.t==='boss'))?2:0,hideHab:rk(run,8),reshuf:rk(run,9),hab:run.practice&&run.practice.hab||undefined,noSw:!!(run.practice&&run.practice.hab)});
  D.run=run;if(setOf(run.deck))D.setName=SETS[setOf(run.deck)].name;return D;
 }
 function finish(S){ // after battle; returns 'lost' | 'won' (whole run) | 'reward'
@@ -1627,8 +1641,9 @@ $('reward').onclick=e=>{
  if(b.dataset.pshow){prShow=!prShow;$('prac').innerHTML=pracInner();return}
  if(b.dataset.hub==='prac'||b.dataset.hub==='pagain'){$('reward').hidden=true;$('rskip').hidden=false;startPrac();return}
  if(b.dataset.hub==='hub'){showHub();return}
+ if(b.dataset.hub==='retut'){const S=svLoad();S.tutDone=0;svSave();showHub();return}
  if(b.dataset.hub==='daily'){const d=QM.dailySeed();QM.setUnlocks([]);QM.seedAll(d);run=QM.newRun(QM.dailyHero(d),{rank:1,daily:d});if(run.offer&&run.offer.start)showStart();else showMap();return}
- if(b.dataset.hero){const S=svLoad();run=QM.newRun(b.dataset.hero,{rank:hubRank,alt:b.dataset.alt==='1',afu:S.afu});S.afu=QM.afuRoll();S.afuN++;svSave();if(run.offer&&run.offer.start)showStart();else showMap();return}
+ if(b.dataset.hero){const S=svLoad();run=QM.newRun(b.dataset.hero,{rank:hubRank,alt:b.dataset.alt==='1',afu:S.afu});run.coach=!S.tutDone;S.afu=QM.afuRoll();S.afuN++;svSave();if(run.offer&&run.offer.start)showStart();else showMap();return}
  if(b.dataset.pick){const st=run.offer&&run.offer.start;QM.pickCard(run,b.dataset.pick);if(!st&&run.offer&&run.offer.rule){showRule();return}run.offer=null;showMap();return}
  if(b.dataset.rule!==undefined){QM.pickRule(run,b.dataset.rule||null);const r=b.dataset.rule;run.offer=null;r?showDone('改規則的遺物',`你拿到「${QM.RELICS[r].name}」：${QM.RELICS[r].txt} 從現在起整趟都有效。`):showMap();return}
  if(b.dataset.go){$('reward').hidden=true;$('rskip').hidden=false;battle();return}
@@ -1746,7 +1761,7 @@ function showHub(){
  const ranks=[];for(let i=1;i<=10;i++)ranks.push(`<button class="btn${i===hubRank?' pri':''}" data-rank="${i}"${i>S.maxRank?' disabled':''} aria-pressed="${i===hubRank}">${i}・${QM.RANKS[i].name}</button>`);
  $('ropts').className='hub';
  const nd=Object.keys(QM.UNL).filter(k=>!S.unl.includes(k)).length;
- $('ropts').innerHTML=`<section class="hubs big"><h4>出發</h4><div class="hubp">${Object.keys(QM.HEROES).map(h=>`<figure>${por(h)}<figcaption>${QM.HEROES[h].name}<small>${heroWon(h)?'通關過':'還沒通關'}</small></figcaption></figure>`).join('')}</div><p>選輩分，再選主角。每一級都包含前面幾級的規則；用任一位主角通關，就解開下一級。</p><div class="rks">${ranks.join('')}</div><p class="mute">${hubRank}・${QM.RANKS[hubRank].name}：${esc(QM.RANKS[hubRank].txt)}${hubRank>1?'（另含前面各級）':''}</p><button class="btn pri" data-hub="go">用這個輩分出發</button></section>
+ $('ropts').innerHTML=`<section class="hubs big"><h4>出發</h4><div class="hubp">${Object.keys(QM.HEROES).map(h=>`<figure>${por(h)}<figcaption>${QM.HEROES[h].name}<small>${heroWon(h)?'通關過':'還沒通關'}</small></figcaption></figure>`).join('')}</div><p>選輩分，再選主角。每一級都包含前面幾級的規則；用任一位主角通關，就解開下一級。</p><div class="rks">${ranks.join('')}</div><p class="mute">${hubRank}・${QM.RANKS[hubRank].name}：${esc(QM.RANKS[hubRank].txt)}${hubRank>1?'（另含前面各級）':''}</p><button class="btn pri" data-hub="go">用這個輩分出發</button><p class="mute">${S.tutDone?'新手教學已經打過。':'第一場會一步一步教你打三手，會玩的人可以跳過。'}</p>${S.tutDone?'<button class="btn" data-hub="retut">下一趟重看新手教學</button>':''}</section>
 <details class="hubs"><summary>今日牌局<small>${QM.HEROES[dh].name}・${db?'今天打過了':'今天還沒打'}</small></summary><p>每天一局，所有人同一位主角（今天是${QM.HEROES[dh].name}）、同一張三幕地圖、同一副開局牌，用外門難度。${db?`你今天最好的成績：${esc(db)}。`:'今天還沒打過。'}</p><button class="btn" data-hub="daily">打今日牌局</button></details>
 <details class="hubs"><summary>練習桌<small>角落那張空桌</small></summary><div id="prac">${pracInner()}</div></details>
 <details class="hubs"><summary>老掌櫃<small>你有 ${S.coins} 枚銅錢${nd?`・還有 ${nd} 樣可以解開`:''}</small></summary><div id="keeper">${shopHtml(S)}</div></details>
@@ -1799,6 +1814,43 @@ function fxLines(L){
 function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他想溜：再撐 ${S.esc} 回合沒打倒他，他就帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`你升了風聲，他記著：之後 ${S.huoQ} 手一定出「攻」並加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他用的是你牌組的複本，打的都是你的牌（用你用那面）');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
 function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
 function recLine(){const r=QD.eRecord(S);if(!r.last.length)return'他還沒亮過牌。';return`他出過：攻 ${r.n.a}、守 ${r.n.d}、陷 ${r.n.t}；最近三手：${r.last.map(c=>CC[c]).join('、')}（最新在後）`}
+// ---------- v42 新手教學：第一場帶著打三手，每一步只開一個按鈕 ----------
+let CO=null;
+const coCards=()=>S.hand.p;
+const coNm=c=>{const x=coCards().find(y=>QD.K[y.k].c===c||y.k===c);return x?QD.K[x.k].name:CC[c]||''};
+function coStep(){if(!CO||!S||!S.coach||S._anim)return null;const P=S.phase,r=S.round,qi=run.hero==='qi',TB=QD.CFG.truthBonus;
+ if(P==='over')return null;
+ if(r===1){
+  if(P==='shout')return{h:'新手教學・第一手：剋制',t:`這一局我帶你打三手。上面是${S.name}手上的暗牌，你只看得到類別。每一手雙方各蓋一張，亮牌時比類別：守剋攻、陷剋守、攻剋陷。剋到他，你的牌照打，他的牌多半落空。這一手先不喊牌：按「${qi?'繼續':'不喊'}」。`,da:['sh-n']};
+  if(P==='cover')return{h:'新手教學・第一手：剋制',t:`${S.name}喊了「攻」。他這場只有一個習慣：出「攻」時很愛加碼，所以這手他多半出攻。守剋攻：點你的「${coNm('d')}」（守），再按「蓋」。`,cat:'d',da:['cover']};
+  if(P==='bet')return{h:'新手教學・第一手：剋制',t:`他加碼了，他以為這手會贏。加碼就是押注：剋到對方效果加倍，被剋要多賠。你還沒看到他的牌，這手先按「不加碼」；第三手再教你什麼時候該加碼。`,da:['bet0']};
+  if(P==='done')return{h:'新手教學・第一手：剋制',t:`你的守剋了他的攻：他的攻沒打到你，他又加了碼，所以多賠。上面「你的牌」「他的牌」兩行寫著這手誰受了多少。按「下一回合」。`,da:['next']};
+ }
+ if(r===2){
+  if(P==='shout')return qi?{h:'新手教學・第二手：喊牌',t:'別的主角蓋牌前可以喊一個類別，說真話或吹牛。阿七不能喊，對手也讀不到他。按「繼續」。',da:['sh-n']}:{h:'新手教學・第二手：喊牌',t:`蓋牌前雙方同時喊一個類別，可以說真話，也可以吹牛。說真話又沒被剋，多打 ${TB}；吹牛又沒剋到他，風聲 +1。這手你要出「陷」，就照實喊：按「喊「陷」」。`,da:['sh-t']};
+  if(P==='cover')return{h:'新手教學・第二手：喊牌',t:`${S.name}喊了「守」，他這場多半說真話。陷剋守：點你的「${coNm('t')}」（陷），再按「蓋」。`,cat:'t',da:['cover']};
+  if(P==='bet')return{h:'新手教學・第二手：喊牌',t:'他沒加碼。這手也先按「不加碼」。',da:['bet0']};
+  if(P==='done')return{h:'新手教學・第二手：喊牌',t:qi?'陷剋守，又剋到他了。按「下一回合」。':`你說了真話又剋到他，多打了 ${TB}。對手會記你說真話幾次：越信你，越會照你喊的去剋你，所以真話和吹牛要混著用。按「下一回合」。`,da:['next']};
+ }
+ if(r===3){
+  if(P==='shout')return{h:'新手教學・第三手：千術',t:`這手先不喊：按「${qi?'繼續':'不喊'}」。`,da:['sh-n']};
+  if(P==='cover'&&!S.eCommitted)return{h:'新手教學・第三手：千術',t:`${S.name}喊了「攻」，可是喊牌可能是吹牛。你手上的「${coNm('kan')}」是千術：千術不能蓋，要在蓋牌前用，每手只能用一次，用一次風聲 +1。點「${coNm('kan')}」，再按「用千術」，他會先把牌蓋下，讓你看到類別。`,cat:'kan',da:['trick']};
+  if(P==='cover'&&!CO.ack)return{h:'新手教學・最後一課：風聲',t:`你剛用了千術，上面的燈籠亮了：風聲 ${S.wind}／${QD.CFG.windMax}。用千術、吹牛沒剋到他，風聲都會 +1；滿 ${QD.CFG.windMax}，火將出手打你 ${QD.CFG.windDmg} 生命，風聲再歸零。所以千術和吹牛別用太兇。`,ack:1,wind:1};
+  if(P==='cover'){const ec=S.cover.e&&S.cover.e.k?QD.K[S.cover.e.k].c:null;if(!ec)return null;const need=QD.counter(ec);return{h:'新手教學・第三手：千術',t:`看破了：他蓋的是「${CC[ec]}」${ec!=='a'?'，剛才喊「攻」是吹牛':''}。${CC[need]}剋${CC[ec]}：點你的「${coNm(need)}」（${CC[need]}），再按「蓋」。`,cat:need,da:['cover']}}
+  if(P==='bet')return{h:'新手教學・第三手：千術',t:'你已經看到他的牌，這手穩贏：按「加碼」，你的牌效果加倍。沒把握時加碼，被剋就要多賠。',da:['bet1']};
+  if(P==='done')return{h:'新手教學・打完了',t:'剋制、喊牌、千術、風聲都教完了。之後的對手各有好幾種習慣，喊牌真真假假，要從牌路讀他。按「下一回合」，自己把這場打完。',da:['next'],last:1};
+ }
+ return null}
+function coOk(i){const cs=coStep();if(!cs)return true;if(!cs.cat)return false;const c=S.hand.p[i];return!!c&&(cs.cat==='kan'?QD.K[c.k].c==='s'&&c.k==='kan':QD.K[c.k].c===cs.cat)}
+function coachEnd(){if(!CO)return;CO=null;if(S)S.coach=0;const V=svLoad();if(!V.tutDone){V.tutDone=1;svSave()}}
+function coApply(){const cs=coStep(),box=$('bcoach');$('blant').classList.toggle('coh',!!(cs&&cs.wind));
+ if(!cs){box.hidden=true;box.innerHTML='';return}
+ box.hidden=false;box.innerHTML=`<b>${cs.h}</b><p>${esc(cs.t)}</p><div class="cob">${cs.ack?'<button class="btn pri" data-co="ack">知道了</button>':''}${cs.last?'':'<button class="btn lnk" data-co="skip">我會玩，跳過教學</button>'}</div>`;
+ if(cs.ack)$('bacts').innerHTML='';
+ $('bacts').querySelectorAll('[data-da]').forEach(b=>{if(!cs.da||!cs.da.includes(b.dataset.da))b.disabled=true});
+ $('bacts').querySelectorAll('.keys').forEach(k=>k.remove());
+ $('bph').querySelectorAll('[data-dk]').forEach(b=>{const ok=coOk(+b.dataset.dk);b.classList.toggle('dim',!ok);b.classList.toggle('coh',ok&&dsel!==+b.dataset.dk);if(!ok)b.setAttribute('aria-disabled','true')});
+}
 function render(){
  if(!S){$('battle').hidden=true;return}
  $('battle').hidden=false;
@@ -1840,7 +1892,7 @@ function render(){
  const rem=QD.remaining(S),dn={};S.disc.forEach(c=>{const x=QD.K[c.k];(dn[x.c]=dn[x.c]||[]).push(x.name)});
  const mineN=S.draw.filter(c=>QD.K[c.k].o==='p').length,hisN=S.draw.length-mineN,eUsed=S.hist.length?S.log.filter(l=>l.c==='rev'&&/，你的牌）/.test(l.t)).length:0;
  $('bcount').innerHTML=`<p class="shared"><b>共用牌堆</b>：你的牌和他的 ${S.F.cards.length} 張洗成一疊，雙方都從這裡抽。他抽到你的牌，會用朱紅那面打你。牌堆裡現在 <span class="own-g">你的 ${mineN} 張</span>、<span class="own-r">他的 ${hisN} 張</span>${eUsed?`；這場他已經用你的牌打了 ${eUsed} 次`:''}。</p><b>牌堆還有 ${S.draw.length} 張</b>：${['a','d','t','s'].map(x=>`<span class="cc c-${x}">${CC[x]} ${rem[x]}</span>`).join('')}<details><summary>出過的牌（${S.disc.length}）</summary><p>${['a','d','t','s'].map(x=>dn[x]?`${CC[x]}：${dn[x].join('、')}`:'').filter(Boolean).join('<br>')||'還沒有'}</p></details>`;
- let pr='',acts='';const tut=run.row===0&&(run.act||1)===1;
+ let pr='',acts='';const tut=run.row===0&&(run.act||1)===1&&!coStep();
  if(S._anim){pr='亮牌！（點一下可跳過）'}
  else if(P==='truce'){
   pr=`${S.name}開口求和：給你 ${QD.CFG.truceSilver} 兩，風聲 −${QD.CFG.truceWind}，這場到此為止。接受就不算贏，沒有新牌；拒絕就照打，他也不會再開口。`;
@@ -1872,6 +1924,7 @@ function render(){
  $('bprompt').textContent=pr;$('bacts').innerHTML=acts+(KEYS[P]&&!S._anim?`<p class="keys">${KEYS[P]}</p>`:'');
  const ph=P+':'+S.round+':'+!!S._anim;if(ph!==lastPh){const first=!lastPh;lastPh=ph;if(!first&&!S._anim&&$('bacts').scrollIntoView)$('bacts').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}
  $('bph').innerHTML=S.hand.p.map((c,i)=>dcard(c,i)).join('');
+ coApply();
  const LG=S._anim?S.log.slice(0,S._preLog):S.log;
  $('blog').innerHTML=LG.slice(-60).reverse().map(l=>`<li class="${l.c?'lg-'+l.c:''}">${esc(l.t)}</li>`).join('');
  for(const l of S.log)if(l.r===undefined)l.r=S.round;
@@ -1884,10 +1937,11 @@ const LGT={etrick:['他・千術','le k'],bad:['他','le k'],tell:['他','le'],g
 function battle(){
  timer.forEach(clearTimeout);timer=[];
  $('mapv').hidden=true;$('reward').hidden=true;
- S=QM.create(run);S._snapR=-1;dsel=null;dseen=0;blogN=-1;render();window.scrollTo&&window.scrollTo(0,0);
+ S=QM.create(run);CO=S.coach?{ack:0}:null;S._snapR=-1;dsel=null;dseen=0;blogN=-1;render();window.scrollTo&&window.scrollTo(0,0);
  const f=$('bacts').querySelector('button');if(f)f.focus();
 }
 function afterBattle(){
+ if(CO)coachEnd();
  if(run.practice){const st=pracStats(S);S=null;render();showPrac(st);return}
  const r=QM.finish(S);S=null;render();
  if(r==='reward'){showReward();return}
@@ -1912,10 +1966,11 @@ $('battle').onclick=e=>{
  if(!S)return;
  const cd=e.target.closest('[data-dk]');
  if(e.target.closest('#bfx')){const f=$('bfx');if(f.classList)f.classList.add('now')}
- if(cd&&cd.closest('#bph')){if(S.phase!=='cover'||S._anim)return;const i=+cd.dataset.dk;if(dsel===i){const b=$('bacts').querySelector('.pri');if(b&&typeof b.click==='function'){b.click();return}}dsel=i;render();const b=$('bacts').querySelector('.pri');if(b)b.focus();return}
+ const co=e.target.closest('[data-co]');if(co&&!S._anim){if(co.dataset.co==='ack'&&CO)CO.ack=1;else if(co.dataset.co==='skip')coachEnd();render();const f=$('bacts').querySelector('.pri')||$('bacts').querySelector('button:not([disabled])');if(f)f.focus();return}
+ if(cd&&cd.closest('#bph')){if(S.phase!=='cover'||S._anim)return;const i=+cd.dataset.dk;if(!coOk(i))return;if(dsel===i){const b=$('bacts').querySelector('.pri');if(b&&typeof b.click==='function'){b.click();return}}dsel=i;render();const b=$('bacts').querySelector('.pri');if(b)b.focus();return}
  if(S._anim){skipAnim();return}
  const b=e.target.closest('[data-da]');if(!b)return;
- const a=b.dataset.da;
+ const a=b.dataset.da;{const cs=coStep();if(cs&&(!cs.da||!cs.da.includes(a)))return;if(cs&&cs.last&&a==='next'){QD.next(S);coachEnd();render();const f=$('bacts').querySelector('.pri');if(f)f.focus();return}}
  if(a==='unsel')dsel=null;
  else if(a==='trick'||a==='trickc'){QD.useTrick(S,dsel,a==='trickc'?'chip':null);dsel=null}
  else if(a==='cover'){QD.cover(S,dsel);dsel=null}
