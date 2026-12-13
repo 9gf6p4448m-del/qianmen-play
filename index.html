@@ -254,7 +254,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .dkph .card:nth-child(1){transform:rotate(-3deg) translateY(4px)}.dkph .card:nth-child(2){transform:rotate(-1deg)}.dkph .card:nth-child(3){transform:rotate(1.2deg) translateY(2px)}.dkph .card:nth-child(4){transform:rotate(3deg) translateY(6px)}.dkph .card:nth-child(5){transform:rotate(4deg) translateY(10px)}
 .dkph .card:hover{transform:translateY(-6px);z-index:4}
 @media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
-.coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
+.coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.coach.coin{position:static}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
 .betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
 .betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
 /* 抽屜 */
@@ -412,13 +412,46 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .updbar[hidden]{display:none}
 .updbar span{flex:1 1 200px;font-weight:700}
 .updbar .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+/* v45 亮牌畫面：剋印等兩張都翻開才出現；被剋變灰蓋印、打平兩邊蓋印；牌下大數字；生效那一行放大；上一手留一行 */
+.dktable:not(.v) .slot::after{display:none}
+.slot.lose::after,.slot.tie::after{position:absolute;right:-8px;top:-10px;padding:1px 5px;font-size:15px;font-weight:900;line-height:24px;letter-spacing:.05em;border:2px solid #F3EAD6;transform:rotate(-8deg)}
+.slot.lose::after{content:"被剋";color:#F3EAD6;background:#5B554C}
+.slot.tie::after{content:"打平";color:#F3EAD6;background:var(--ink)}
+.dktable.v .slot.lose::before{filter:grayscale(1) brightness(.78) drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.dktable.v .slot.lose>.sl,.dktable.v .slot.lose>b,.dktable.v .slot.lose>.bt,.dktable.v .slot.lose .rdx>span:not(.on){opacity:.5;filter:grayscale(1)}
+.dktable.v .slot.lose.red b,.dktable.v .slot.lose b{color:var(--ink2)}
+.slot .bt{color:var(--ink2)}
+.slot.rev .bt,.slot.rev .rdx{align-self:stretch;text-align:left}
+.rdx{display:flex;flex-direction:column;gap:1px;margin-top:2px;font-size:10.5px;line-height:1.35;color:var(--ink2)}
+.rdx i{font-style:normal;font-weight:700;margin-right:3px}
+.dktable.v .rdx>span:not(.on){opacity:.55}
+.dktable.v .rdx .on{font-size:13px;font-weight:700;color:var(--ink);padding-left:5px;border-left:3px solid var(--gold);opacity:1}
+.dktable.v .slot.red .rdx .on{border-left-color:var(--ver)}
+.tdm{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 4px;min-height:32px;padding:1px 8px;background:var(--paper);color:var(--ink);transform:rotate(-1deg)}
+.dktable:not(.v) .tdm{visibility:hidden}
+.tdm strong{font-size:22px;font-weight:900;line-height:30px;font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.tdm strong.bad{color:var(--ver)}
+.tdm strong.good{color:#4F6B2E}
+.tdm strong.zero{font-size:16px}
+.tdm>span{font-size:12px;color:var(--ink2)}
+.tdm small{flex-basis:100%;text-align:center;font-size:12px;line-height:1.3;color:var(--ink2);padding-bottom:2px}
+.fx strong{font-weight:900;color:#F3EAD6}
+.fx.fx2{font-size:12.5px;border-left-color:rgba(237,227,204,.3);color:rgba(237,227,204,.82)}
+.fx.fx2>span{display:block}
+.fx.fx2 b{font-size:11px}
+.bprev[hidden]{display:none}
+.bprev{max-width:560px;margin:8px auto 0;padding:4px 10px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13px;line-height:1.5;background:rgba(237,227,204,.1);border-left:3px solid var(--mute);color:var(--paper)}
+.bprev .pl{font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.bprev .pn{display:flex;gap:10px}
+.bprev .bad{color:#F0A28F}
+.bprev .good{color:#C9D8A8}
 .updbar .btn.pri{background:var(--ink);color:var(--paper)}
 .appv p{margin:4px 0 10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十三版</span>・<span class="qnw">新手教學</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十五版</span>・<span class="qnw">亮牌畫面</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -442,6 +475,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
  <div class="dktable" id="btable"></div>
  <div class="props p" id="bpp"></div>
  <div class="bfx" id="bfx" hidden aria-live="polite"></div>
+ <div class="bprev" id="bprev" hidden></div>
 </div>
 <section class="blogv" aria-label="對局紀錄"><h3>對局紀錄<small>最新在上，往下捲看更早的</small></h3><ol id="blogv"></ol></section>
 <div class="coach" id="bcoach" hidden aria-live="polite"></div>
@@ -495,7 +529,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='43', BUILD='2026-12-13 23:28';
+  var VER='45', BUILD='2026-12-14 02:35';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
@@ -1779,7 +1813,24 @@ function dcard(c,i){const d=QD.K[c.k],cat=d.c;
  return`<button class="card fc dkc${dsel===i?' dsel':''}${ok?'':' dim'}" data-dk="${i}" aria-pressed="${dsel===i}" aria-label="${d.name}（${QD.CATN[cat]}）：${esc(QD.text(c.k,'p',c.u||null))}。點一下選它，再點一下就蓋下去；按住左右拖翻面看敵用"><span class="fi">${faceH(c.k,'p',c.u,'fr')}${faceH(c.k,'e',c.u,'bk')}</span>${upB(c.u)}${rt(c.k)}${dsel===i?`<span class="kz" aria-hidden="true">${kzLine(cat)}</span>`:''}</button>`}
 function rds(k,side){const R=QD.riders(k,side);if(!R.length)return'';return`<span class="rds">${R.map(([r,t])=>`<span><i class="rx${r}">${QD.RES[r]}</i>${esc(t)}</span>`).join('')}</span>`}
 function carryChip(s){const c=S.carry&&S.carry[s];if(!c)return'';const t=[];if(c.nAtk)t.push(`下一手出攻多打 ${c.nAtk}`);if(c.nBlk)t.push(`下一手出守多擋 ${c.nBlk}`);if(c.nMul)t.push('下一手效果 ×1.5');if(c.nPeek)t.push(s==='p'?'下一手先看他蓋的類別':'下一手他先看你蓋的類別');return t.map(x=>`<span class="chip cry${s==='e'?' bad':''}">${x}</span>`).join('')}
-function shown(c,side,glow){if(!c)return'<div class="slot empty">還沒出</div>';if(!c.k)return`<div class="slot empty ${glow||''}">空手</div>`;const d=QD.K[c.k];const mine=d.o==='p';const stolen=side==='e'&&mine;const own=side==='p'&&!mine?'<em class="own">他的牌，被你抽來用</em>':stolen?'<em class="own stl">你的牌，被他抽去用</em>':'';return`<div class="slot rev ${side==='e'?'red':''} ${stolen?'stolen':''} ${glow||''}"><img class="sl" src="${SEALI(d.c)}" alt="${CC[d.c]}"><b>${d.name}</b><small>${esc(QD.text(c.k,side,c.u||null))}</small>${own}</div>`}
+function shown(c,side,glow,fired){if(!c)return'<div class="slot empty">還沒出</div>';if(!c.k)return`<div class="slot empty ${glow||''}">空手</div>`;const d=QD.K[c.k];const mine=d.o==='p';const stolen=side==='e'&&mine;const own=side==='p'&&!mine?'<em class="own">他的牌，被你抽來用</em>':stolen?'<em class="own stl">你的牌，被他抽去用</em>':'';
+ // v45：牌面效果和「剋到／打平／被剋」三行分開，這一手真的生效的那一行放大
+ const R=QD.riders(c.k,side),bt=R.length?QD.text(c.k,side,c.u||null,'base'):QD.text(c.k,side,c.u||null);
+ const rx=R.length?`<span class="rdx">${R.map(([r,t])=>`<span class="${r===fired?'on':''}"><i>${QD.RES[r]}</i>${esc(t)}</span>`).join('')}</span>`:'';
+ return`<div class="slot rev ${side==='e'?'red':''} ${stolen?'stolen':''} ${glow||''}"><img class="sl" src="${SEALI(d.c)}" alt="${CC[d.c]}"><b>${d.name}</b><small class="bt">${esc(bt)}</small>${rx}${own}</div>`}
+// v45：每張牌下方的大數字：這一方這一手生命少了多少（或多了多少），下面一行寫擋下、埋伏這些
+function hpD(s){if(!S.last||!S._pre||S._pre.r!==S.round)return null;return S.hp[s]-S._pre.hp[s]}
+function tdm(s){const d=hpD(s);if(d==null)return'';const x=S.last.out[s]||{},who=s==='p'?'你':'他',t=[];
+ if(x.blk)t.push(`擋下 ${x.blk}`);if(x.amb)t.push(`踩埋伏 ${x.amb}`);if(x.trap)t.push(`踩陷阱 ${x.trap}`);if(x.refl)t.push(`被反彈 ${x.refl}`);if(x.lostBet)t.push(`加碼賠 ${x.lostBet}`);if(x.po)t.push(`中毒 ${x.po} 層`);if(x.heal)t.push(`回 ${x.heal}`);
+ const n=d<0?`<strong class="bad">${who} −${-d}</strong><span>生命</span>`:d>0?`<strong class="good">${who} +${d}</strong><span>生命</span>`:`<strong class="zero">${who}沒掉血</strong>`;
+ return`<div class="tdm" aria-label="${who}這一手生命${d<0?'少 '+(-d):d>0?'多 '+d:'沒變'}">${n}${t.length?`<small>${t.slice(0,3).join('・')}</small>`:''}</div>`}
+const RSC={w:' win',l:' lose',t:' tie'};
+// v45：上一手的結果，下一回合還留在桌上一行
+function prevSum(){const L=S.last,ca=L.a?CC[L.a]:'',cb=L.b?CC[L.b]:'',na=L.p&&L.p.k?`「${QD.K[L.p.k].name}」`:'',nb=L.e&&L.e.k?`「${QD.K[L.e.k].name}」`:'';
+ const mine=L.a?`你的${ca}${na}`:'你空手',his=L.b?`他的${cb}${nb}`:'他空手';
+ const v=L.win.p?`${mine}剋${his}`:L.win.e?`${his}剋${mine}`:L.a&&L.a===L.b?`兩邊都出${ca}，打平`:`${mine}、${his}，互不相剋`;
+ const h=s=>{const d=hpD(s),w=s==='p'?'你':'他';return d==null?'':d<0?`<b class="bad">${w} −${-d}</b>`:d>0?`<b class="good">${w} +${d}</b>`:`<b>${w}沒掉血</b>`};
+ return{r:S.round,html:`<b class="pl">上一手</b><span>${esc(v)}</span><span class="pn">${h('e')}${h('p')}</span>`}}
 function propBtn(cls,tip,inner){return`<button type="button" class="prop ${cls}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${inner}</button>`}
 function props(s){const X=S._anim?S._pre:S,am=(X.amb||S.amb)[s],ga=(X.gall||S.gall)[s],ch=(X.chip||S.chip)[s],o=[],bad=s==='e'?' bad':'';
  if(am){const per=QD.CFG.amb+(s==='p'&&S.set==='m'?QD.CFG.setM:0);o.push(propBtn('amb'+bad,s==='p'?`你的埋伏 ${am} 個：他出「守」就全踩中，受 ${am*per}；他出「攻」會拆掉 1 個`:`他的埋伏 ${am} 個：你出「守」就全踩中，受 ${am*per}；你出「攻」能拆掉 1 個`,`${'<i></i>'.repeat(am)}<span class="cnt">${am}</span><small>埋伏</small>`))}
@@ -1809,7 +1860,10 @@ function fxLines(L){
  const he=d(o.e),me=d(o.p);
  const g=[he.length?esc(S.name)+he.join('、'):'',o.p.heal?`你回 ${o.p.heal} 生命`:''].filter(Boolean).join('；');
  const r=[me.length?'你'+me.join('、'):'',o.e.heal?`${esc(S.name)}回 ${o.e.heal} 生命`:''].filter(Boolean).join('；');
- return`<p class="fx fxg"><b>你的牌</b>${g||'這回合沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r||'這回合沒打到你'}</p>`+(L.amb&&L.amb.length?`<p class="fx fxa"><b>埋伏</b>${esc(L.amb.join('；'))}</p>`:'')+(L.sh&&L.sh.length?`<p class="fx fxs"><b>喊牌</b>${esc(L.sh.join('；'))}</p>`:'')+(L.ch&&L.ch.length?`<p class="fx fxk"><b>籌碼</b>${esc(L.ch.join('；'))}</p>`:'');
+ const nb=t=>t.replace(/\d+/g,'<strong>$&</strong>');
+ // v45：主要兩行先寫，數字加粗；埋伏、喊牌、籌碼縮成小字放在後面
+ const sec=[['埋伏',L.amb],['喊牌',L.sh],['籌碼',L.ch]].filter(([,x])=>x&&x.length).map(([k,x])=>`<span><b>${k}</b>${nb(esc(x.join('；')))}</span>`).join('');
+ return`<p class="fx fxg"><b>你的牌</b>${g?nb(g):'沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r?nb(r):'沒打到你'}</p>`+(sec?`<p class="fx fx2">${sec}</p>`:'');
 }
 function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他想溜：再撐 ${S.esc} 回合沒打倒他，他就帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`你升了風聲，他記著：之後 ${S.huoQ} 手一定出「攻」並加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他用的是你牌組的複本，打的都是你的牌（用你用那面）');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
 function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
@@ -1851,6 +1905,12 @@ function coApply(){const cs=coStep(),box=$('bcoach');$('blant').classList.toggle
  $('bacts').querySelectorAll('.keys').forEach(k=>k.remove());
  {const mb=[...$('bacts').querySelectorAll('[data-da]')].filter(b=>!b.disabled&&b.dataset.da!=='unsel');if(mb.length===1){const m=document.createElement('button');m.type='button';m.className='btn pri';m.dataset.co='da';m.dataset.v=mb[0].dataset.da;m.textContent=mb[0].textContent.trim();box.querySelector('.cob').prepend(m)}}
  $('bph').classList.toggle('cocv',S.phase==='cover');$('bph').querySelectorAll('[data-dk]').forEach(b=>{const ok=coOk(+b.dataset.dk);b.classList.toggle('dim',!ok);b.classList.toggle('colk',!ok);b.classList.toggle('coh',ok&&dsel!==+b.dataset.dk);if(!ok){b.setAttribute('aria-disabled','true');b.disabled=true;b.tabIndex=-1}});
+ box.classList.toggle('coin',!!cs.cat);
+ // v44：換步驟時把要點的地方捲進畫面：蓋牌步驟捲到手牌（提示框不再貼底，排在手牌上方），風聲那一課捲到燈籠
+ const key=[S.round,S.phase,cs.cat||'',CO&&CO.ack?1:0].join('|');
+ if(CO&&CO.sk!==key){CO.sk=key;if(cs.cat||cs.wind)setTimeout(()=>{try{
+  if(cs.cat){const d=$('bph').getBoundingClientRect().bottom+44-innerHeight;if(d>0&&typeof scrollBy==='function')scrollBy({top:d,behavior:'auto'})}
+  else if($('blant').scrollIntoView)$('blant').scrollIntoView({block:'center',behavior:'auto'})}catch(e){}},0)}
 }
 function render(){
  if(!S){$('battle').hidden=true;return}
@@ -1873,11 +1933,11 @@ function render(){
  $('btell').hidden=!tellOn;if(tellOn)$('btell').innerHTML=`<b>你看他一眼</b>：${esc(S.tell?QD.TELL.y:QD.TELL.n)}`;
  // table
  const L=S.last,anim=S._anim&&L;
- const won=s=>L&&L.win[s]?' win':'';
+ const won=s=>L&&L.rs&&RSC[L.rs[s]]||(L&&L.win[s]?' win':''),fd=s=>L&&L.rd&&L.rd[s]&&L.rd[s].fired;
  let eslot,pslot;
- if(anim){const fl=(c,side,cls,gl)=>`<div class="flip ${cls}"><div class="fin"><div class="fb slot cov"><b>蓋著</b></div><div class="ff">${shown(c,side,gl)}</div></div></div>`;
+ if(anim){const fl=(c,side,cls,gl)=>`<div class="flip ${cls}"><div class="fin"><div class="fb slot cov"><b>蓋著</b></div><div class="ff">${shown(c,side,gl,fd(side))}</div></div></div>`;
   eslot=fl(L.e,'e','fe','gr'+won('e'));pslot=fl(L.p,'p','fp','gg'+won('p'))}
- else if((P==='done'||P==='over')&&L){eslot=shown(L.e,'e','gr'+won('e'));pslot=shown(L.p,'p','gg'+won('p'))}
+ else if((P==='done'||P==='over')&&L){eslot=shown(L.e,'e','gr'+won('e'),fd('e'));pslot=shown(L.p,'p','gg'+won('p'),fd('p'))}
  else{
   if(S.cover.e&&S.eCommitted&&S.cover.e.k)eslot=`<div class="slot cov"><span class="dcat c-${QD.K[S.cover.e.k].c}">${CC[QD.K[S.cover.e.k].c]}</span><b>蓋著</b><small>看破：他蓋的是「${CC[QD.K[S.cover.e.k].c]}」</small></div>`;
   else if(S.cover.e)eslot='<div class="slot cov"><b>蓋著</b><small>亮牌才知道</small></div>';
@@ -1886,8 +1946,10 @@ function render(){
  const eb=P==='bet'||P==='done'||P==='over'?(S.bet.e?'<span class="betflag">他加碼</span>':''):'';const pb=(P==='done'||P==='over')&&S.bet.p?'<span class="betflag">你加碼</span>':'';
  const shl=s=>P!=='shout'?`<span class="shl">${S.shout[s]?`喊「${CC[S.shout[s]]}」`:'沒喊'}</span>`:'';
  const vd=L&&(P==='done'||P==='over'||anim)?(L.win.p?['p','你剋到他']:L.win.e?['e','他剋到你']:L.a&&L.a===L.b?['','打平']:['','互不相剋']):null;
- $('btable').innerHTML=`<div class="sl"><small>${esc(S.name)}</small>${shl('e')}${eslot}${eb}</div><div class="vs">對</div><div class="sl"><small>你</small>${shl('p')}${pslot}${pb}</div>${vd?`<div class="verd ${vd[0]}">${vd[1]}</div>`:''}`;
+ const sv=L&&(P==='done'||P==='over'||anim);if(sv&&!anim)S._prev=prevSum();
+ $('btable').innerHTML=`<div class="sl"><small>${esc(S.name)}</small>${shl('e')}${eslot}${eb}${sv?tdm('e'):''}</div><div class="vs">對</div><div class="sl"><small>你</small>${shl('p')}${pslot}${pb}${sv?tdm('p'):''}</div>${vd?`<div class="verd ${vd[0]}">${vd[1]}</div>`:''}`;
  $('btable').className='dktable'+(vd&&!anim?' v':'');
+ {const pv=$('bprev'),on=!L&&S._prev&&S._prev.r===S.round-1&&(P==='shout'||P==='cover'||P==='bet');pv.hidden=!on;pv.innerHTML=on?S._prev.html:''}
  $('bfx').hidden=!(L&&(P==='done'||P==='over')&&!S._anim);if(!$('bfx').hidden){$('bfx').innerHTML=fxLines(L);$('bfx').className='bfx'+(S._fxSeen===S.round?' now':'');S._fxSeen=S.round}
  const re=S.rec.e,rp=S.rec.p;$('brec').innerHTML=`${esc(S.name)}喊過 ${re.n} 次，說真話 ${re.t} 次。你喊過 ${rp.n} 次，說真話 ${rp.t} 次。<br>${recLine()}${S.F.tier?myRec():''}`;
  const rem=QD.remaining(S),dn={};S.disc.forEach(c=>{const x=QD.K[c.k];(dn[x.c]=dn[x.c]||[]).push(x.name)});
@@ -1977,7 +2039,7 @@ $('battle').onclick=e=>{
  else if(a==='cover'){QD.cover(S,dsel);dsel=null}
  else if(a==='empty'){QD.cover(S,-1)}
  else if(a.startsWith('sh-')){QD.shout(S,a==='sh-n'?null:a.slice(3))}
- else if(a==='bet1'||a==='bet0'){S._pre={hp:{...S.hp},po:{...S.po},wind:S.wind,amb:{...S.amb},gall:{...S.gall},chip:{...S.chip}};S._preLog=S.log.length;QD.bet(S,a==='bet1');S._anim=1;render();
+ else if(a==='bet1'||a==='bet0'){S._pre={r:S.round,hp:{...S.hp},po:{...S.po},wind:S.wind,amb:{...S.amb},gall:{...S.gall},chip:{...S.chip}};S._preLog=S.log.length;QD.bet(S,a==='bet1');S._anim=1;render();
   const S0=S,op=sel=>{const el=$('btable').querySelector(sel);if(el&&el.classList)el.classList.add('open')},k=calm()?0.25:1;
   animEnd=()=>{animEnd=null;if(S!==S0||!S._anim)return;S._anim=0;render();const f=$('bacts').querySelector('.pri');if(f)f.focus()};
   later(()=>op('.fp'),300*k);later(()=>op('.fe'),800*k);later(()=>{const bt=$('btable');if(S===S0&&S._anim&&bt.classList)bt.classList.add('v')},1350*k);later(()=>animEnd&&animEnd(),1900*k);return}
