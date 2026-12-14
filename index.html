@@ -254,7 +254,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .dkph .card:nth-child(1){transform:rotate(-3deg) translateY(4px)}.dkph .card:nth-child(2){transform:rotate(-1deg)}.dkph .card:nth-child(3){transform:rotate(1.2deg) translateY(2px)}.dkph .card:nth-child(4){transform:rotate(3deg) translateY(6px)}.dkph .card:nth-child(5){transform:rotate(4deg) translateY(10px)}
 .dkph .card:hover{transform:translateY(-6px);z-index:4}
 @media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
-.coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.coach.coin{position:static}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
+.coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px 10px 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .who{font-weight:700;color:var(--ver);margin-right:.5em}.coach .codo{margin-top:6px;font-size:13px;line-height:1.5;color:var(--ink2)}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.coach.coin{position:static}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
 .betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
 .betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
 /* 抽屜 */
@@ -297,6 +297,8 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 .opt .fbtn{min-height:36px;font-size:13px;padding:0 10px;font-weight:400}
 .opt-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .opt.rel{width:166px;padding:12px;border-top:2px solid var(--ink);background:var(--paper2)}
+.opt.rel .say{margin:0;font-size:14px;line-height:1.5;color:var(--ink2);border-left:2px solid var(--ver);padding-left:8px}
+#reward p>small{display:block;font-size:12px;font-weight:400;line-height:1.5;color:var(--pm);margin-top:4px}
 .opt.rel h4{margin:0;font-size:19px;line-height:1.3}.opt.rel h4 small{display:block;font-size:12px;font-weight:400}
 .opt.rel p{margin:0;font-size:14px}
 .opt.wide{width:100%;max-width:440px}
@@ -451,7 +453,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十五版</span>・<span class="qnw">亮牌畫面</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十六版</span>・<span class="qnw">文字口吻</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -494,28 +496,28 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </details>
 </section>
 <details id="deckd"><summary>你的牌組與遺物</summary><div id="deck"></div></details>
-<details class="rules"><summary>規則速記</summary><ul><li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
-<li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
-<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
-<li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
-<li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
-<li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
-<li>加碼：你剋他，效果加倍；他剋你，多賠 8 生命；互不相剋不賠不賺。他也會加碼，加碼的時機跟他這場的習慣有關。</li>
-<li>埋伏：你出「陷」，他沒出「攻」也沒出「守」（陷阱沒被拆也沒人踩），這張就留在桌上變成 1 個埋伏，最多 3 個。之後他只要出「守」，你所有埋伏一起被踩中，每個 5 傷害；他出「攻」，只拆掉你 1 個埋伏。他也一樣會埋伏你，規則反過來。你埋伏越多，他越愛出「攻」，這時正好出「守」擋他。</li>
-<li>千術（術牌）不能蓋，要在蓋牌前用，每回合一次，用完補抽一張，風聲 +1。看破：先看他蓋哪一類，這回合打平就補抽一張。偷天換日：被剋時換成剋回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你沒效果，加碼也不用賠。</li>
-<li>中毒：每回合開始失去跟層數一樣多的生命，然後少 1 層。</li><li>風聲滿 3 點，火將出手，你失去 10 生命，風聲歸零。迷香和鐵布衫打出後風聲 −1。</li>
-<li>每個對手有三種習慣，列在牌局畫面最下面的「牌局細節」裡。每場只用其中一種，不告訴你是哪種；打到剩一半生命時，他會暗中換成另一種，也不會提醒你。看他喊牌、加碼，還有「他出過幾次、最近三手」去猜。他很守自己的習慣，大多照習慣出；對你喊的牌，不是幾乎不理就是幾乎照做。賭坊老闆有時會敲桌面，只有一種習慣是敲桌就在詐。</li>
-<li>破茶寮：每趟從這裡出發。可以選輩分（十級難度，每級多一條規則，用任一位主角通關就解開下一級），或打「今日牌局」（每天同一位主角、同一張地圖、同一副開局牌）。輸給哪一位八將，瞎眼琴師就講那個人當年在天仙局做了什麼；通關後可以選主角的結局和千門的結局，四位主角都通關才會出現「離開江湖」。</li>
-<li>破茶寮的人：老掌櫃收銅錢（每趟依勝場、打贏頭目和通關給），用來把三張新牌、三件新遺物和三件改規則的遺物放進以後的隨機池；師父不露面，用某位主角打贏提將，就寄信解開那位主角的第二套起始牌組；小乞丐阿福會說下一趟第二、三幕先碰到哪位八將，和第一個江湖傳聞是什麼。</li>
-<li>練習桌：在破茶寮自選對手和習慣（也可以隨機），打一場不算輩分、不存檔的牌局，打完會告訴你剋到、打平、被剋各幾次，和他用了哪個習慣。</li>
-<li>改規則的遺物：打倒第一、二幕的王之後，從三件裡挑一件，整趟有效。和氣生財（打平時你的牌 ×1.25）；風生水起（風聲滿了火將只打你 3，而且你下一手兩倍）；一言九鼎（說到做到多打 6，但吹牛被拆穿風聲升 2）；押上身家（加碼押錯賠 15 兩不賠生命，押中多拿 10 兩）；借刀殺人（你打出他帶來的牌時改用敵用面打他，效果再 ×1.5）；背水一戰（生命一半以下剋到他效果兩倍，但不能加碼）。遺物列上框線是雙線的就是這種。</li>
-<li>主角：開局四選一。沈三手（控牌，新手推薦）生命多 5，每回合看得到他一張暗牌的牌名；柳如煙（陷阱流）的「陷」沒被攻拆掉就一定留下埋伏，吹牛被拆穿不升風聲，開局多帶絆索；鐵算盤（經濟流）加碼押中多拿 5 兩，開局多 20 兩和一張抽水；啞巴阿七（風聲流）不能喊牌，剋到他時風聲每 1 點效果多 65%，用守剋到他會把風聲壓下 1。</li>
-<li>千門八將：第二幕的風將、謠將、反將和提將各讀你一件事；第三幕的脫將、除將、火將各讀你兩件事，正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他們讀什麼寫在名字底下，他們看到的你也看得到（「牌局細節」的紀錄裡「你出過」那行）。你連續兩次照同一個破綻剋他，他就會反過來釣你：照舊喊，卻出剋你的牌。脫將半血後倒數三回合要逃，除將半血時求和一次，火將在你升風聲後一定出攻加碼，影子拿你牌組的複本跟你打。</li>
-<li>升級：強化你用面（數字 +3，千術改成不升風聲），或削弱敵用面（他用時減半，千術直接沒效果）。每張牌只能升級一次。</li>
-<li>新牌分六路：爆發、暗算、控場、陷阱、吹牛、加碼，每次拿新牌只出其中三路。同一路收滿 3 張就成套：爆發每張攻 +3 傷害；暗算每場第一次千術不升風聲、他開局中毒 3 層；控場開局風聲 −1、守回血多 3；陷阱你的埋伏每個多 4 傷害。吹牛、加碼、陷阱這三路是流派：牌組裡每張這路的牌，讓你每場開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2（不用收滿 3 張）。陷阱這路的三張：絆索（就算被剋也留下埋伏）、連環扣（他踩中埋伏時每個多算一次）、引蛇（喊「守」打它不算吹牛，他出「陷」想剋你就多埋 1 個）。這些牌他也可能抽到，用朱紅那面埋伏你。</li>
-<li>底氣（吹牛流）：你喊的跟你出的不一樣，而且你剋到他，就是吹牛成功，底氣 +1（最多 5，每場歸零）；互不相剋不加。虛張（攻）：吹牛成功時再加底氣 ×2 傷害。面不改色（守）：打出就加 1 底氣，下次吹牛被拆穿不升風聲。注意兩邊不一樣：你吹牛被拆穿是升風聲，他吹牛被你拆穿是扣他 4 生命，所以他用面不改色時是免掉那 4 生命。空城計（千術）：造成底氣 ×4 傷害，底氣歸零。底氣越高，他越不信你喊的牌，越常出跟你喊的同一類。他抽到虛張時也比較常吹牛。</li>
-<li>籌碼（加碼流）：加碼又剋到他，籌碼 +1；加碼被他剋，籌碼 −1；互不相剋不變（最多 5，每場歸零）。梭哈（攻）：加碼又剋到他，就花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後就算互不相剋也拿 1 籌碼。用千術時，可以付 1 個籌碼代替風聲 +1。你籌碼越多，他越常出跟你喊的同一類，想打成平手。他抽到梭哈又有籌碼時，比較敢加碼。</li>
-<li>第一場扒手是教學局，他只有 18 生命。按住任何一張牌左右拖，可以翻面看敵用。</li>
+<details class="rules"><summary>規則速記</summary><ul><li><b>路線</b>：三幕，每幕八站，在地圖上一站站往下選。每幕盡頭是王：賭坊老闆、提將、影子。打倒王：進下一幕，先回 70 生命。牌局贏：拿銀兩和一張新牌，回 38 生命（後段的對手血更厚、打得更久）。茶館：付 10 兩回 14 生命，或免費升級一張牌。當鋪：買牌、買遺物、丟牌。江湖傳聞：有甜頭也有代價。</li>
+<li><b>共用牌堆</b>：你的牌組和他的 4 張洗成一疊，兩邊都從這疊抽。你拿 4 張，他拿 3 張。你抽到他的牌：照樣能用。他抽到你的牌：用朱紅那面打你，那張帶金框，寫著「你的牌，被他抽去用」。「牌局細節」的「共用牌堆」寫著兩邊各剩幾張。</li>
+<li><b>暗牌</b>：他手上每張牌，你只看得到類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
+<li><b>每回合</b>：喊牌、蓋牌、加碼，再一起亮牌。<b>守剋攻</b>：擋下，擋下的一半反彈；超過格擋的傷害照樣打到。<b>陷剋守</b>：踩中陷阱。<b>攻剋陷</b>：陷阱落空，攻擊照打。同類或互不相剋：各照牌面算。</li>
+<li><b>附帶</b>：牌上「剋到」「打平」「被剋」後面那句，只在那種結果生效。打平就是兩邊出同一類。拳腳打平：多打 2。餌被剋：他也受 4。鏡盾剋到：反彈擋下的四分之三。有些附帶留到下一手（血契被剋：下一手出攻多打 6），寫在生命條下面。他用你的牌：照朱紅那面的附帶算。</li>
+<li><b>喊牌</b>：兩邊同時喊一個類別，真話、吹牛、不喊都行。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他失去 4 生命。他記著你說過幾次真話，越信你，越照你喊的剋你。</li>
+<li><b>加碼</b>：你剋到他：效果加倍。他剋到你：多賠 8 生命。互不相剋：不賠不賺。他也會加碼，時機看他這場的習慣。</li>
+<li><b>埋伏</b>：你出陷，他沒出攻也沒出守：這張留在桌上，成為 1 個埋伏，最多 3 個。他出守：所有埋伏一起踩中，每個打 5。他出攻：拆掉 1 個。他埋伏你也一樣。你埋伏越多，他越愛出攻，正好出守擋他。</li>
+<li><b>千術</b>：不能蓋，蓋牌前用，每回合一次。用完補抽一張，風聲 +1。看破：先看他蓋哪類，這回合打平補抽一張。偷天換日：被剋時換成剋得回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你無效，加碼也不賠。</li>
+<li><b>中毒</b>：每回合開始，失去等於層數的生命，再減 1 層。</li><li><b>風聲</b>：滿 3 點，火將出手：你失去 10 生命，風聲歸零。迷香、鐵布衫打出：風聲 −1。</li>
+<li><b>習慣</b>：每個對手這場帶三種習慣，列在「牌局細節」。他只用其中一種，不說是哪種；剩半血時暗中換一種，也不提醒你。看他喊牌、加碼和「他出過幾次、最近三手」去猜。他很守習慣；對你喊的牌，不是幾乎不理，就是幾乎照做。賭坊老闆有時敲桌面：只有一種習慣是敲桌就在詐。</li>
+<li><b>破茶寮</b>：每趟從這裡出發。輩分：十級難度，每級多一條規矩，任一位主角通關就解開下一級。今日牌局：每天同一位主角、同一張地圖、同一副起手牌。輸給哪位八將，瞎眼琴師就講那人當年在天仙局做了什麼。通關後可選主角的結局或千門的結局；四位主角都通關，才有「離開江湖」。</li>
+<li><b>破茶寮的人</b>：老掌櫃收銅錢（每趟照勝場、打倒的王、通關給），把三張新牌、三件新遺物和三件改規矩的遺物放進之後的隨機池。師父：用某位主角打倒提將，就寄信解開那位主角的第二套起手牌。阿福：說出下一趟第二、三幕先碰到哪位八將，和頭一件江湖傳聞。</li>
+<li><b>練習桌</b>：自選對手和習慣，也能隨機。不算輩分、不存檔。打完告訴你剋到、打平、被剋各幾手，和他用了哪種習慣。</li>
+<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下一手兩倍。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯賠 15 兩，不賠生命；押中多拿 10 兩。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
+<li><b>主角</b>：開局四選一。沈三手（控牌，新手推薦）：生命 +5，每回合看得到他一張暗牌的牌名。柳如煙（陷阱流）：陷沒被攻拆掉，一定留下埋伏；吹牛被拆穿不升風聲；開局多帶絆索。鐵算盤（經濟流）：加碼押中多拿 5 兩；開局多 20 兩和一張抽水。啞巴阿七（風聲流）：不能喊牌；剋到他時，風聲每 1 點效果 +65%；用守剋到他：風聲 −1。</li>
+<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。你連兩次照同一個破綻剋他：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，必出攻加碼。影子：拿你牌組的複本跟你打。</li>
+<li><b>升級</b>：強化你用那面（數字 +3，千術改成不升風聲），或削弱朱紅那面（他用時減半，千術直接無效）。每張牌只能升級一次。</li>
+<li><b>六路新牌</b>：爆發、暗算、控場、陷阱、吹牛、加碼，每次只出其中三路。同一路收滿 3 張就成套。爆發：每張攻多打 3。暗算：每場第一次千術不升風聲，他開局中毒 3 層。控場：開局風聲 −1，守多回 3。陷阱：每個埋伏多打 4。吹牛、加碼、陷阱也是流派：牌組裡每張這路的牌，開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2，不必收滿 3 張。陷阱這路三張：絆索（被剋也留下埋伏）、連環扣（他踩中時每個埋伏多算一次）、引蛇（喊守打它不算吹牛；他出陷剋你，多埋 1 個）。這些牌他也會抽到，用朱紅那面埋伏你。</li>
+<li><b>底氣（吹牛流）</b>：你喊的和出的不同，又剋到他：吹牛成功，底氣 +1，最多 5，每場歸零。互不相剋：不加。虛張（攻）：吹牛成功時再多打底氣 ×2。面不改色（守）：打出時底氣 +1，下次吹牛被拆穿不升風聲。兩邊代價不同：你被拆穿升風聲，他被拆穿失去 4 生命，所以他用面不改色是免掉那 4 生命。空城計（千術）：打底氣 ×4，底氣歸零。你底氣越高，他越不信你喊的，越常出和你喊的同一類。他抽到虛張時，也比較常吹牛。</li>
+<li><b>籌碼（加碼流）</b>：加碼又剋到他：籌碼 +1。加碼被剋：籌碼 −1。互不相剋：不變。最多 5，每場歸零。梭哈（攻）：加碼又剋到他，花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後互不相剋，也拿 1 籌碼。用千術時：可付 1 個籌碼，代替風聲 +1。你籌碼越多，他越常出和你喊的同一類，想打平。他抽到梭哈又有籌碼時，比較敢加碼。</li>
+<li><b>教學局</b>：第一場對扒手。老掌櫃帶的教學局，他有 40 生命；打過教學之後，第一場的扒手只有 18 生命。按住任何一張牌左右拖，看它朱紅那面。</li>
 </ul></details>
 </div>
 <div class="modal" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="etitle"><div class="sheet">
@@ -529,7 +531,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='45', BUILD='2026-12-14 02:35';
+  var VER='46', BUILD='2026-12-14 09:34';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
@@ -621,35 +623,34 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </div></div>
 <div class="modal" id="rules" hidden role="dialog" aria-modal="true" aria-labelledby="rt"><div class="sheet">
 <h2 id="rt">千門</h2>
-<div class="wel"><p>你拿四張暗牌，對手拿三張。你看得到他手上每張是哪一類（攻、守、陷、術），看不到是哪一張。</p>
-<p>每回合先喊牌，可以說真話，也可以吹牛；再同時蓋一張、亮牌。<b>守剋攻、陷剋守、攻剋陷</b>。剋到他，你的牌照打，他的牌多半落空；被他剋就反過來。</p>
-<p>牌是共用的：每張牌兩面，<b class="g">金箔</b>是你打出的效果，<b class="r">朱紅</b>是他抽到這張打你的效果。</p>
-<p>這趟有三幕，每幕八站，在地圖上自己選路：牌局、茶館、當鋪、江湖傳聞。第一幕打賭坊老闆，第二、三幕對上會讀你的千門八將，最後一關是拿你牌組跟你打的影子。第一場對扒手，他血比較少，先熟悉一下。</p>
+<div class="wel"><p>你手上四張暗牌，對面三張。他每張是哪一類（攻、守、陷、術），你看得見；是哪一張，看不見。</p>
+<p>每回合先喊牌，真話吹牛都行；再一起蓋一張、亮牌。<b>守剋攻、陷剋守、攻剋陷</b>。剋到他：你的牌照打，他那張多半白出。被他剋：反過來。</p>
+<p>牌是共用的，每張兩面：<b class="g">金箔</b>是你打出的效果，<b class="r">朱紅</b>是他抽到這張打你的效果。</p>
+<p>三幕，每幕八站，路自己選：牌局、茶館、當鋪、江湖傳聞。第一幕的王是賭坊老闆；第二、三幕坐著會讀你的千門八將；最後是拿你牌組跟你打的影子。第一場對扒手，老掌櫃在旁邊帶你。</p>
 <details><summary>完整規則（想先看再點開）</summary>
 <ol class="rl">
-<li>三幕，每幕八站：在地圖上一站一站往下選路，每幕最後打一個王（賭坊老闆、提將、影子）。打倒王就進下一幕，進幕前回 70 生命。牌局贏了拿銀兩和一張新牌，再喘口氣回 38 生命（後段的對手血更厚、打得更久）；茶館付 10 兩回 14 生命，或免費升級一張牌；當鋪買牌、買遺物、丟牌；江湖傳聞有好處也有代價。</li>
-<li>每場把你的牌組和對手的 4 張牌洗成一疊，雙方都從這疊抽，你拿 4 張、他拿 3 張。你抽到他的牌照樣能用；他抽到你的牌，就用朱紅的敵用面打你。牌局畫面最下面的「牌局細節」裡，「共用牌堆」會寫牌堆裡還有幾張是你的、幾張是他的；他打出你的牌時，那張會有金框和「你的牌，被他抽去用」字樣。</li>
-<li>你只看得到他手上每張牌的類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
-<li>每回合：先喊牌，再蓋牌，再決定要不要加碼，最後一起亮牌。<b>守剋攻</b>（擋下，擋下的一半反彈；傷害超過格擋的部分照樣打到）、<b>陷剋守</b>（踩到陷阱）、<b>攻剋陷</b>（陷阱沒用，攻擊照打）。同類或互不相剋，各自照牌面生效。</li>
-<li>附帶：牌上「剋到」「打平」「被剋」後面那句，只在那種結果時才生效。打平就是雙方出同一類。例如拳腳打平多打 2，餌被剋時他也受 4，鏡盾剋到時擋下的四分之三反彈。有些附帶留到下一手（血契被剋：下一手出攻多打 6），生命條下面會寫出來。他用你的牌時，照朱紅那面的附帶算。</li>
-<li>喊牌：雙方同時喊一個類別，可以說真話、吹牛或不喊。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他少 4 生命。他會記你說真話幾次，越信你越照你喊的去剋你。</li>
-<li>加碼：你剋他，效果加倍；他剋你，多賠 8 生命；互不相剋不賠不賺。他也會加碼，加碼的時機跟他這場的習慣有關。</li>
-<li>埋伏：你出「陷」，他沒出「攻」也沒出「守」（陷阱沒被拆也沒人踩），這張就留在桌上變成 1 個埋伏，最多 3 個。之後他只要出「守」，你所有埋伏一起被踩中，每個 5 傷害；他出「攻」，只拆掉你 1 個埋伏。他也一樣會埋伏你，規則反過來。你埋伏越多，他越愛出「攻」，這時正好出「守」擋他。</li>
-<li>千術（術牌）不能蓋，要在蓋牌前用，每回合一次，用完補抽一張，風聲 +1。看破：先看他蓋哪一類，這回合打平就補抽一張。偷天換日：被剋時換成剋回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你沒效果，加碼也不用賠。</li>
-<li>中毒：每回合開始失去跟層數一樣多的生命，然後少 1 層。</li><li>風聲滿 3 點，火將出手，你失去 10 生命，風聲歸零。迷香和鐵布衫打出後風聲 −1。</li>
-<li>每個對手有三種習慣，列在牌局畫面最下面的「牌局細節」裡。每場只用其中一種，不告訴你是哪種；打到剩一半生命時，他會暗中換成另一種，也不會提醒你。看他喊牌、加碼，還有「他出過幾次、最近三手」去猜。他很守自己的習慣，大多照習慣出；對你喊的牌，不是幾乎不理就是幾乎照做。賭坊老闆有時會敲桌面，只有一種習慣是敲桌就在詐。</li>
-<li>破茶寮：每趟從這裡出發。可以選輩分（十級難度，每級多一條規則，用任一位主角通關就解開下一級），或打「今日牌局」（每天同一位主角、同一張地圖、同一副開局牌）。輸給哪一位八將，瞎眼琴師就講那個人當年在天仙局做了什麼；通關後可以選主角的結局和千門的結局，四位主角都通關才會出現「離開江湖」。</li>
-<li>破茶寮的人：老掌櫃收銅錢（每趟依勝場、打贏頭目和通關給），用來把三張新牌、三件新遺物和三件改規則的遺物放進以後的隨機池；師父不露面，用某位主角打贏提將，就寄信解開那位主角的第二套起始牌組；小乞丐阿福會說下一趟第二、三幕先碰到哪位八將，和第一個江湖傳聞是什麼。</li>
-<li>練習桌：在破茶寮自選對手和習慣（也可以隨機），打一場不算輩分、不存檔的牌局，打完會告訴你剋到、打平、被剋各幾次，和他用了哪個習慣。</li>
-<li>改規則的遺物：打倒第一、二幕的王之後，從三件裡挑一件，整趟有效。和氣生財（打平時你的牌 ×1.25）；風生水起（風聲滿了火將只打你 3，而且你下一手兩倍）；一言九鼎（說到做到多打 6，但吹牛被拆穿風聲升 2）；押上身家（加碼押錯賠 15 兩不賠生命，押中多拿 10 兩）；借刀殺人（你打出他帶來的牌時改用敵用面打他，效果再 ×1.5）；背水一戰（生命一半以下剋到他效果兩倍，但不能加碼）。遺物列上框線是雙線的就是這種。</li>
-<li>主角：開局四選一。沈三手（控牌，新手推薦）生命多 5，每回合看得到他一張暗牌的牌名；柳如煙（陷阱流）的「陷」沒被攻拆掉就一定留下埋伏，吹牛被拆穿不升風聲，開局多帶絆索；鐵算盤（經濟流）加碼押中多拿 5 兩，開局多 20 兩和一張抽水；啞巴阿七（風聲流）不能喊牌，剋到他時風聲每 1 點效果多 65%，用守剋到他會把風聲壓下 1。</li>
-<li>千門八將：第二幕的風將、謠將、反將和提將各讀你一件事；第三幕的脫將、除將、火將各讀你兩件事，正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他們讀什麼寫在名字底下，他們看到的你也看得到（「牌局細節」的紀錄裡「你出過」那行）。你連續兩次照同一個破綻剋他，他就會反過來釣你：照舊喊，卻出剋你的牌。脫將半血後倒數三回合要逃，除將半血時求和一次，火將在你升風聲後一定出攻加碼，影子拿你牌組的複本跟你打。</li>
-<li>升級：強化你用面（數字 +3，千術改成不升風聲），或削弱敵用面（他用時減半，千術直接沒效果）。每張牌只能升級一次。</li>
-<li>新牌分六路：爆發、暗算、控場、陷阱、吹牛、加碼，每次拿新牌只出其中三路。同一路收滿 3 張就成套：爆發每張攻 +3 傷害；暗算每場第一次千術不升風聲、他開局中毒 3 層；控場開局風聲 −1、守回血多 3；陷阱你的埋伏每個多 4 傷害。吹牛、加碼、陷阱這三路是流派：牌組裡每張這路的牌，讓你每場開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2（不用收滿 3 張）。陷阱這路的三張：絆索（就算被剋也留下埋伏）、連環扣（他踩中埋伏時每個多算一次）、引蛇（喊「守」打它不算吹牛，他出「陷」想剋你就多埋 1 個）。這些牌他也可能抽到，用朱紅那面埋伏你。</li>
-<li>底氣（吹牛流）：你喊的跟你出的不一樣，而且你剋到他，就是吹牛成功，底氣 +1（最多 5，每場歸零）；互不相剋不加。虛張（攻）：吹牛成功時再加底氣 ×2 傷害。面不改色（守）：打出就加 1 底氣，下次吹牛被拆穿不升風聲。注意兩邊不一樣：你吹牛被拆穿是升風聲，他吹牛被你拆穿是扣他 4 生命，所以他用面不改色時是免掉那 4 生命。空城計（千術）：造成底氣 ×4 傷害，底氣歸零。底氣越高，他越不信你喊的牌，越常出跟你喊的同一類。他抽到虛張時也比較常吹牛。</li>
-<li>籌碼（加碼流）：加碼又剋到他，籌碼 +1；加碼被他剋，籌碼 −1；互不相剋不變（最多 5，每場歸零）。梭哈（攻）：加碼又剋到他，就花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後就算互不相剋也拿 1 籌碼。用千術時，可以付 1 個籌碼代替風聲 +1。你籌碼越多，他越常出跟你喊的同一類，想打成平手。他抽到梭哈又有籌碼時，比較敢加碼。</li>
-<li>第一場扒手是教學局，他只有 18 生命。按住任何一張牌左右拖，可以翻面看敵用。</li>
-
+<li><b>路線</b>：三幕，每幕八站，在地圖上一站站往下選。每幕盡頭是王：賭坊老闆、提將、影子。打倒王：進下一幕，先回 70 生命。牌局贏：拿銀兩和一張新牌，回 38 生命（後段的對手血更厚、打得更久）。茶館：付 10 兩回 14 生命，或免費升級一張牌。當鋪：買牌、買遺物、丟牌。江湖傳聞：有甜頭也有代價。</li>
+<li><b>共用牌堆</b>：你的牌組和他的 4 張洗成一疊，兩邊都從這疊抽。你拿 4 張，他拿 3 張。你抽到他的牌：照樣能用。他抽到你的牌：用朱紅那面打你，那張帶金框，寫著「你的牌，被他抽去用」。「牌局細節」的「共用牌堆」寫著兩邊各剩幾張。</li>
+<li><b>暗牌</b>：他手上每張牌，你只看得到類別：<span class="cc c-a">攻</span> <span class="cc c-d">守</span> <span class="cc c-t">陷</span> <span class="qnw"><span class="cc c-s">術</span>。</span></li>
+<li><b>每回合</b>：喊牌、蓋牌、加碼，再一起亮牌。<b>守剋攻</b>：擋下，擋下的一半反彈；超過格擋的傷害照樣打到。<b>陷剋守</b>：踩中陷阱。<b>攻剋陷</b>：陷阱落空，攻擊照打。同類或互不相剋：各照牌面算。</li>
+<li><b>附帶</b>：牌上「剋到」「打平」「被剋」後面那句，只在那種結果生效。打平就是兩邊出同一類。拳腳打平：多打 2。餌被剋：他也受 4。鏡盾剋到：反彈擋下的四分之三。有些附帶留到下一手（血契被剋：下一手出攻多打 6），寫在生命條下面。他用你的牌：照朱紅那面的附帶算。</li>
+<li><b>喊牌</b>：兩邊同時喊一個類別，真話、吹牛、不喊都行。說真話又沒被剋：多打 4。你吹牛又沒剋到他：風聲 +1。他吹牛被你拆穿：他失去 4 生命。他記著你說過幾次真話，越信你，越照你喊的剋你。</li>
+<li><b>加碼</b>：你剋到他：效果加倍。他剋到你：多賠 8 生命。互不相剋：不賠不賺。他也會加碼，時機看他這場的習慣。</li>
+<li><b>埋伏</b>：你出陷，他沒出攻也沒出守：這張留在桌上，成為 1 個埋伏，最多 3 個。他出守：所有埋伏一起踩中，每個打 5。他出攻：拆掉 1 個。他埋伏你也一樣。你埋伏越多，他越愛出攻，正好出守擋他。</li>
+<li><b>千術</b>：不能蓋，蓋牌前用，每回合一次。用完補抽一張，風聲 +1。看破：先看他蓋哪類，這回合打平補抽一張。偷天換日：被剋時換成剋得回去的牌。順手牽羊：從他手上拿一張。金蟬脫殼：被剋時他的牌對你無效，加碼也不賠。</li>
+<li><b>中毒</b>：每回合開始，失去等於層數的生命，再減 1 層。</li><li><b>風聲</b>：滿 3 點，火將出手：你失去 10 生命，風聲歸零。迷香、鐵布衫打出：風聲 −1。</li>
+<li><b>習慣</b>：每個對手這場帶三種習慣，列在「牌局細節」。他只用其中一種，不說是哪種；剩半血時暗中換一種，也不提醒你。看他喊牌、加碼和「他出過幾次、最近三手」去猜。他很守習慣；對你喊的牌，不是幾乎不理，就是幾乎照做。賭坊老闆有時敲桌面：只有一種習慣是敲桌就在詐。</li>
+<li><b>破茶寮</b>：每趟從這裡出發。輩分：十級難度，每級多一條規矩，任一位主角通關就解開下一級。今日牌局：每天同一位主角、同一張地圖、同一副起手牌。輸給哪位八將，瞎眼琴師就講那人當年在天仙局做了什麼。通關後可選主角的結局或千門的結局；四位主角都通關，才有「離開江湖」。</li>
+<li><b>破茶寮的人</b>：老掌櫃收銅錢（每趟照勝場、打倒的王、通關給），把三張新牌、三件新遺物和三件改規矩的遺物放進之後的隨機池。師父：用某位主角打倒提將，就寄信解開那位主角的第二套起手牌。阿福：說出下一趟第二、三幕先碰到哪位八將，和頭一件江湖傳聞。</li>
+<li><b>練習桌</b>：自選對手和習慣，也能隨機。不算輩分、不存檔。打完告訴你剋到、打平、被剋各幾手，和他用了哪種習慣。</li>
+<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下一手兩倍。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯賠 15 兩，不賠生命；押中多拿 10 兩。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
+<li><b>主角</b>：開局四選一。沈三手（控牌，新手推薦）：生命 +5，每回合看得到他一張暗牌的牌名。柳如煙（陷阱流）：陷沒被攻拆掉，一定留下埋伏；吹牛被拆穿不升風聲；開局多帶絆索。鐵算盤（經濟流）：加碼押中多拿 5 兩；開局多 20 兩和一張抽水。啞巴阿七（風聲流）：不能喊牌；剋到他時，風聲每 1 點效果 +65%；用守剋到他：風聲 −1。</li>
+<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。你連兩次照同一個破綻剋他：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，必出攻加碼。影子：拿你牌組的複本跟你打。</li>
+<li><b>升級</b>：強化你用那面（數字 +3，千術改成不升風聲），或削弱朱紅那面（他用時減半，千術直接無效）。每張牌只能升級一次。</li>
+<li><b>六路新牌</b>：爆發、暗算、控場、陷阱、吹牛、加碼，每次只出其中三路。同一路收滿 3 張就成套。爆發：每張攻多打 3。暗算：每場第一次千術不升風聲，他開局中毒 3 層。控場：開局風聲 −1，守多回 3。陷阱：每個埋伏多打 4。吹牛、加碼、陷阱也是流派：牌組裡每張這路的牌，開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2，不必收滿 3 張。陷阱這路三張：絆索（被剋也留下埋伏）、連環扣（他踩中時每個埋伏多算一次）、引蛇（喊守打它不算吹牛；他出陷剋你，多埋 1 個）。這些牌他也會抽到，用朱紅那面埋伏你。</li>
+<li><b>底氣（吹牛流）</b>：你喊的和出的不同，又剋到他：吹牛成功，底氣 +1，最多 5，每場歸零。互不相剋：不加。虛張（攻）：吹牛成功時再多打底氣 ×2。面不改色（守）：打出時底氣 +1，下次吹牛被拆穿不升風聲。兩邊代價不同：你被拆穿升風聲，他被拆穿失去 4 生命，所以他用面不改色是免掉那 4 生命。空城計（千術）：打底氣 ×4，底氣歸零。你底氣越高，他越不信你喊的，越常出和你喊的同一類。他抽到虛張時，也比較常吹牛。</li>
+<li><b>籌碼（加碼流）</b>：加碼又剋到他：籌碼 +1。加碼被剋：籌碼 −1。互不相剋：不變。最多 5，每場歸零。梭哈（攻）：加碼又剋到他，花光籌碼，每個多打 3。對沖（守）：加碼被剋只賠 4，不是 8。抽水（陷）：加碼後互不相剋，也拿 1 籌碼。用千術時：可付 1 個籌碼，代替風聲 +1。你籌碼越多，他越常出和你喊的同一類，想打平。他抽到梭哈又有籌碼時，比較敢加碼。</li>
+<li><b>教學局</b>：第一場對扒手。老掌櫃帶的教學局，他有 40 生命；打過教學之後，第一場的扒手只有 18 生命。按住任何一張牌左右拖，看它朱紅那面。</li>
 </ol></details></div><button class="btn pri" id="go">開始</button></div></div>
 <script>
 const QD=(()=>{
@@ -739,12 +740,12 @@ const DEEP={
 const RES={w:'剋到',t:'打平',l:'被剋'};
 // 一條附帶的短句。side 'p' = 你用那面（你是出牌的人），'e' = 敵用那面（他是出牌的人）
 function rdesc(x,side){const P=side==='p',me=P?'你':'他',ot=P?'他':'你',o=[];
- if(x.dmg)o.push(`多打 ${x.dmg}`+(x.chainW?`；上一手沒被剋就改多打 ${x.chainW}`:''));
+ if(x.dmg)o.push(`多打 ${x.dmg}`+(x.chainW?`（上一手沒被剋：多打 ${x.chainW}）`:''));
  if(x.trap)o.push(`多打 ${x.trap}`);if(x.po)o.push(`${ot}再中毒 ${x.po} 層`);if(x.heal)o.push(`多回 ${x.heal}`);
- if(x.self)o.push(`${me}多失去 ${x.self}`);if(x.rfull)o.push(`改成擋下的${x.rfull>=1?'全部':'四分之三'}反彈`);
- if(x.healHalf)o.push('還是回一半');if(x.poO)o.push(`${ot}還是中毒 ${x.poO} 層`);if(x.hurtO)o.push(`${ot}也受 ${x.hurtO}`);
- if(x.nAtk)o.push(`${me}下一手出攻多打 ${x.nAtk}`);if(x.nBlk)o.push(`${me}下一手出守多擋 ${x.nBlk}`);if(x.nMul)o.push(`${me}下一手效果 ×1.5`);
- if(x.nPeek)o.push(P?'下一手你先看到他蓋的類別':'下一手他先看到你蓋的類別');if(x.steal)o.push(P?'拿走他一張手牌':'他拿走你一張手牌');if(x.gall)o.push(`${me}底氣再 +${x.gall}`);
+ if(x.self)o.push(`${me}多失去 ${x.self}`);if(x.rfull)o.push(`反彈改成擋下的${x.rfull>=1?'全部':'四分之三'}`);
+ if(x.healHalf)o.push('照回一半');if(x.poO)o.push(`${ot}照樣中毒 ${x.poO} 層`);if(x.hurtO)o.push(`${ot}也受 ${x.hurtO}`);
+ if(x.nAtk)o.push(`${me}下一手出攻，多打 ${x.nAtk}`);if(x.nBlk)o.push(`${me}下一手出守，多擋 ${x.nBlk}`);if(x.nMul)o.push(`${me}下一手 ×1.5`);
+ if(x.nPeek)o.push(P?'下一手先看他蓋哪類':'下一手他先看你蓋哪類');if(x.steal)o.push(P?'拿他一張手牌':'他拿你一張手牌');if(x.gall)o.push(`${me}底氣再 +${x.gall}`);
  return o.join('，')}
 function riders(k,side){if(!CFG.deep)return[];const D=(QD.DEEPX||DEEP)[k];const d=D&&D[side==='p'?'you':'foe'];if(!d)return[];return['w','t','l'].filter(r=>d[r]).map(r=>[r,rdesc(d[r],side)])}
 const DS=(x,o)=>{const D={...DEEP};for(const k in o)D[k]=o[k];return D};
@@ -753,27 +754,27 @@ function face(k,side,u){const f={...K[k][side==='p'?'you':'foe']};
  if(side==='p'&&u==='+'){if(f.trick)f.free=1;else{let n=0;for(const x of['dmg','blk','trap'])if(f[x]){f[x]+=CFG.up;n++}if(!n&&f.heal)f.heal+=CFG.up}}
  if(side==='e'&&u==='-'){for(const x of NUMS)if(f[x])f[x]=Math.floor(f[x]/2);if(f.trick)f.dud=1}
  return f}
-const TRICK={kong:`造成你底氣 ×${CFG.kongMul} 的傷害，底氣歸零`,peek:'看破他這回合先蓋的牌是哪一類；這回合打平就補抽一張',swap:'亮牌後如果被剋，自動換成手上能剋回去的牌',steal:'從他手上隨機拿走 1 張牌',shield:'這回合如果被剋，他的牌對你沒效果，加碼也不賠',sweet:`他下回合只拿 ${2} 張牌`};
-const ETRICK={kong:`造成他底氣 ×${CFG.kongMul} 的傷害，他的底氣歸零`,peek:'他先看你蓋的是哪一類，再出剋你的牌；打平他補抽一張',swap:'他亮牌後如果被你剋，會換成手上能剋你的牌',steal:'他從你手上隨機拿走 1 張牌',shield:'這回合如果被你剋，你的牌對他沒效果',sweet:`你下回合只拿 ${3} 張牌`};
+const TRICK={kong:`拿底氣 ×${CFG.kongMul} 打他，底氣歸零`,peek:'他先蓋，你看他蓋哪類。打平：補抽一張',swap:'亮牌後被剋：換成手上剋得回去的牌',steal:'從他手上隨手摸走 1 張',shield:'這回合被剋：他的牌對你無效，加碼也不賠',sweet:`他下回合只拿 ${2} 張`};
+const ETRICK={kong:`拿他的底氣 ×${CFG.kongMul} 打你，他的底氣歸零`,peek:'他先看你蓋哪類，再出剋你的牌。打平：他補抽一張',swap:'他亮牌後被你剋：換成手上剋你的牌',steal:'他從你手上隨手摸走 1 張',shield:'這回合被你剋：你的牌對他無效',sweet:`你下回合只拿 ${3} 張`};
 function text(k,side,u,mode){const d=K[k],f=face(k,side,u),c=d.c;const R=mode==='base'?[]:riders(k,side).map(([r,t])=>`${RES[r]}：${t}`);
- if(f.trick){if(side==='p')return`千術（${f.free?'不升風聲':'風聲 +1'}）：${TRICK[f.trick]}`;return f.dud?'他用了也沒效果':ETRICK[f.trick]}
+ if(f.trick){if(side==='p')return`千術，${f.free?'不升風聲':'風聲 +1'}。${TRICK[f.trick]}`;return f.dud?'他用了也無效':ETRICK[f.trick]}
  const o=[];
  if(side==='p'){
-  if(f.dmg)o.push(`造成 ${f.dmg} 傷害`);if(f.po)o.push(c==='t'?`踩中再讓他中毒 ${f.po} 層`:`他沒出「守」就中毒 ${f.po} 層`);if(f.blk)o.push(`擋 ${f.blk}，擋下的一半反彈`);
-  if(f.heal)o.push(c==='a'?`打中就回 ${f.heal} 生命`:`他沒出「陷」就回 ${f.heal} 生命`);if(f.trap)o.unshift(`他出「守」就受 ${f.trap} 傷害`);
-  if(f.self)o.push(`你失去 ${f.self} 生命`);if(f.calm)o.push('風聲 −1');if(f.stir)o.push('風聲 +1');
-  if(f.lay)o.push('就算被剋也留下 1 個埋伏');if(f.chain)o.push('這回合他踩中埋伏時，你每個埋伏多算一次');if(f.lure)o.push('喊「守」打這張不算吹牛；他若出「陷」想剋你，多留 1 個埋伏');
-  if(f.bluff)o.push(`喊別的類別又剋到他，再加底氣 ×${f.bluff} 傷害`);if(f.nerve)o.push('打出就加 1 底氣；下次吹牛被拆穿不升風聲');
-  if(f.allin)o.push(`加碼又剋到他，就花光籌碼，每個多打 ${f.allin}`);if(f.hedge)o.push(`加碼被剋只賠 ${f.hedge}`);if(f.rake)o.push('加碼後就算互不相剋也拿 1 籌碼');
+  if(f.dmg)o.push(`打 ${f.dmg}`);if(f.po)o.push(c==='t'?`踩中：他再中毒 ${f.po} 層`:`他沒出守：中毒 ${f.po} 層`);if(f.blk)o.push(`擋 ${f.blk}，反彈擋下的一半`);
+  if(f.heal)o.push(c==='a'?`打中：回 ${f.heal}`:`他沒出陷：回 ${f.heal}`);if(f.trap)o.unshift(`他出守：打 ${f.trap}`);
+  if(f.self)o.push(`你自損 ${f.self}`);if(f.calm)o.push('風聲 −1');if(f.stir)o.push('風聲 +1');
+  if(f.lay)o.push('被剋也留下 1 個埋伏');if(f.chain)o.push('這回合他踩埋伏：你每個埋伏多算一次');if(f.lure)o.push('喊守出這張，不算吹牛。他出陷剋你：多留 1 個埋伏');
+  if(f.bluff)o.push(`喊別類又剋到他：再打底氣 ×${f.bluff}`);if(f.nerve)o.push('打出：底氣 +1。下次吹牛被拆穿，不升風聲');
+  if(f.allin)o.push(`加碼又剋到他：花光籌碼，每個多打 ${f.allin}`);if(f.hedge)o.push(`加碼被剋：只賠 ${f.hedge}`);if(f.rake)o.push('加碼後互不相剋：也拿 1 籌碼');
  }else{
-  if(f.dmg)o.push(`對你造成 ${f.dmg} 傷害`);if(f.po)o.push(c==='t'?`踩中再讓你中毒 ${f.po} 層`:`你沒出「守」就中毒 ${f.po} 層`);if(f.blk)o.push(`他擋 ${f.blk}，擋下的一半反彈`);
-  if(f.heal)o.push(c==='a'?`打中就回 ${f.heal} 生命`:`你沒出「陷」他就回 ${f.heal} 生命`);if(f.trap)o.unshift(`你出「守」就受 ${f.trap} 傷害`);
+  if(f.dmg)o.push(`打你 ${f.dmg}`);if(f.po)o.push(c==='t'?`踩中：你再中毒 ${f.po} 層`:`你沒出守：中毒 ${f.po} 層`);if(f.blk)o.push(`他擋 ${f.blk}，反彈擋下的一半`);
+  if(f.heal)o.push(c==='a'?`打中：他回 ${f.heal}`:`你沒出陷：他回 ${f.heal}`);if(f.trap)o.unshift(`你出守：受 ${f.trap}`);
   if(f.stir)o.push('風聲 +1');
-  if(f.lay)o.push('就算被剋也留下 1 個埋伏');if(f.chain)o.push('這回合你踩中埋伏時，他每個埋伏多算一次');if(f.lure)o.push('他喊「守」打這張不算吹牛；你若出「陷」，他多留 1 個埋伏');
-  if(f.bluff)o.push(`他喊別的類別又剋到你，再加他的底氣 ×${f.bluff} 傷害；他拿著這張時比較常吹牛`);if(f.nerve)o.push('他打出就加 1 底氣；他下次吹牛被拆穿不扣生命');
-  if(f.allin)o.push(`他加碼又剋到你，就花光他的籌碼，每個多打 ${f.allin}；他拿著這張時比較敢加碼`);if(f.hedge)o.push(`他加碼被剋只賠 ${f.hedge}`);if(f.rake)o.push('他加碼後就算互不相剋也拿 1 籌碼');
+  if(f.lay)o.push('被剋也留下 1 個埋伏');if(f.chain)o.push('這回合你踩埋伏：他每個埋伏多算一次');if(f.lure)o.push('他喊守出這張，不算吹牛。你出陷：他多留 1 個埋伏');
+  if(f.bluff)o.push(`他喊別類又剋到你：再打他的底氣 ×${f.bluff}。這張在手，他嘴就不老實`);if(f.nerve)o.push('他打出：底氣 +1。他下次吹牛被拆穿，不扣生命');
+  if(f.allin)o.push(`他加碼又剋到你：花光他的籌碼，每個多打 ${f.allin}。這張在手，他手就癢`);if(f.hedge)o.push(`他加碼被剋：只賠 ${f.hedge}`);if(f.rake)o.push('他加碼後互不相剋：也拿 1 籌碼');
  }
- const b=o.join('，')||'沒有效果';return R.length?b+'。'+R.join('。'):b;}
+ const b=o.join('。')||'沒有效果';return R.length?b+'。'+R.join('。'):b;}
 const DECK=['quan','quan','du','du','duan','jing','jing','tbs','xian','jie','kan','thr'];
 const FOE={
  pa:{name:'扒手',hp:28,cards:['dao','dao','shai','zhen'],ai:'pa',
@@ -810,11 +811,11 @@ function create(fk,o){o=o||{};const F=FOE[fk];const ehp=o.coach?CFG.coachHp:Math
   draw:shuffle(deck.concat(F.shadow?deck.map(c=>({k:c.k,u:c.u,sh:1})):F.cards.concat(o.extraE?F.cards.slice(0,o.extraE):[],o.coach?['dun']:[]).map(k=>({k,u:null}))).map((c,id)=>({id,k:c.k,u:c.u,sh:c.sh||0}))),disc:[],hand:{p:[],e:[]},log:[],phase:null,over:null,
   cover:{p:null,e:null},bet:{p:false,e:false},peek:{p:false,e:false},swap:{p:false,e:false},shield:{p:false,e:false},trickUsed:false,last:null,hist:[],
   shoutOn:true,shout:{p:null,e:null},rec:{p:{n:0,t:0},e:{n:0,t:0}},ePlan:null,tut:!!o.tut,hab:null,habSw:o.noSw?1:0,post:null,_lik:null,rel,set:o.set||null,freeTricks:0,lost:0,rage:0,tell:null,bossPlan:null,amb:{p:0,e:0},gall:{p:0,e:0},nerve:{p:0,e:0},chip:{p:0,e:0},carry:{p:{},e:{}},dstat:null,pmem:o.pmem||null,hero:o.hero||null,silver0:o.silver||0,windFloor:o.windFloor||0,reshuf:!!o.reshuf,hideHab:!!o.hideHab,silverGain:0,eat:{n:0,y:null},fol:0,baitEaten:0,huoQ:0,huoQs:0,huoEat:0,esc:0,lim:{p:0,e:0},aside:{p:[],e:[]}};
- if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.pool=habDraw(F,o.hab,S.tut);S.hab=o.hab||(S.tut||F.fixed?S.pool[0]:S.pool[Math.floor(rnd()*S.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主級的對手：開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出「守」就全踩中。`,'bad')}S.post={};S.pool.forEach(h=>S.post[h]=1/S.pool.length);if(!S.tut&&!F.fixed&&!o.hideHab&&!o.noSw&&F.pool.length>S.pool.length)log(S,`${F.name}這場從他的 ${F.pool.length} 種習慣裡抽到這 ${S.pool.length} 種：${S.pool.map((h,i)=>`（${'一二三四五'[i]}）${HAB[h].n}`).join('')}。他用其中一種，剩一半生命時暗中換。`,'sys');
+ if(S.hero==='qi'&&CFG.qiStart&&S.wind<CFG.qiStart){S.wind=CFG.qiStart;log(S,`啞巴阿七一上桌就有人盯著：風聲至少 ${CFG.qiStart}。`,'wind')}S.pool=habDraw(F,o.hab,S.tut);S.hab=o.hab||(S.tut||F.fixed?S.pool[0]:S.pool[Math.floor(rnd()*S.pool.length)]);if(o.eliteAmb){S.amb.e=Math.min(CFG.ambMax,S.amb.e+o.eliteAmb);log(S,`${F.name}是堂主，開局先埋 ${o.eliteAmb} 個伏。`,'bad')}if(F.amb0){S.amb.e=Math.max(S.amb.e,F.amb0);log(S,`${F.name}開局先埋好 ${F.amb0} 個伏：你出守就全踩中。`,'bad')}S.post={};S.pool.forEach(h=>S.post[h]=1/S.pool.length);if(!S.tut&&!F.fixed&&!o.hideHab&&!o.noSw&&F.pool.length>S.pool.length)log(S,`${F.name}有 ${F.pool.length} 種習慣，這場抽出 ${S.pool.length} 種：${S.pool.map((h,i)=>`（${'一二三四五'[i]}）${HAB[h].n}`).join('')}。他用其中一種，剩半血時暗中換。`,'sys');
  S.handN=(CFG.handP||CFG.hand)+(rel.includes('xiu')?1:0);
  if(rel.includes('qian'))S.freeTricks++;
  if(S.set==='t'){S.freeTricks++;S.po.e+=CFG.setTpo;log(S,`暗算成套：${S.name}開局中毒 ${CFG.setTpo} 層。`,'sys')}
- {const st=o.start||{},n=x=>Math.min(CFG.startMax,st[x]||0);S.gall.p=n('g');S.chip.p=n('k');S.amb.p=Math.min(CFG.ambMax,n('m'));const t=[S.gall.p?`${S.gall.p} 點底氣`:'',S.chip.p?`${S.chip.p} 個籌碼`:'',S.amb.p?`${S.amb.p} 個埋伏`:''].filter(Boolean);if(t.length)log(S,`你牌組裡的流派牌讓你開局就有 ${t.join('、')}。`,'sys')}
+ {const st=o.start||{},n=x=>Math.min(CFG.startMax,st[x]||0);S.gall.p=n('g');S.chip.p=n('k');S.amb.p=Math.min(CFG.ambMax,n('m'));const t=[S.gall.p?`${S.gall.p} 點底氣`:'',S.chip.p?`${S.chip.p} 個籌碼`:'',S.amb.p?`${S.amb.p} 個埋伏`:''].filter(Boolean);if(t.length)log(S,`流派牌：你開局帶 ${t.join('、')}。`,'sys')}
  if(S.set==='c'&&S.wind>0){S.wind--;log(S,`控場成套：風聲降到 ${S.wind}。`,'sys')}
  if(o.coach&&!F.shadow)coachStack(S);
  for(let i=0;i<S.handN;i++)draw(S,'p');for(let i=0;i<CFG.hand;i++)draw(S,'e');
@@ -828,14 +829,14 @@ function coachStack(S){const take=(f)=>{const j=S.draw.findIndex(f);return j<0?n
  if(P.some(x=>!x)||E.some(x=>!x)){S.draw=shuffle(S.draw.concat(P.concat(E).filter(Boolean)));return}
  S.draw=S.draw.concat(E.slice().reverse(),P.slice(0,S.handN).reverse());S.coach=1}
 function log(S,t,c){S.log.push({t,c:c||''})}
-function draw(S,s){if(!S.draw.length){if(!S.disc.length)return null;S.draw=shuffle(S.disc);S.disc=[];log(S,'牌堆抽完了，棄牌洗回去。','sys')}let c=S.draw.pop();if(s==="e"&&QD.drawHook)c=QD.drawHook(S,c);S.hand[s].push(c);return c}
+function draw(S,s){if(!S.draw.length){if(!S.disc.length)return null;S.draw=shuffle(S.disc);S.disc=[];log(S,'牌堆見底，棄牌洗回去。','sys')}let c=S.draw.pop();if(s==="e"&&QD.drawHook)c=QD.drawHook(S,c);S.hand[s].push(c);return c}
 const NM=(S,s)=>s==='p'?'你':S.name;
 function hurt(S,s,n){if(n<=0)return 0;S.hp[s]=Math.max(0,S.hp[s]-n);
  if(s==='p'&&S.rel.includes('xuegu')){S.lost+=n;while(S.lost>=CFG.rageEvery){S.lost-=CFG.rageEvery;S.rage+=CFG.rage}}
  return n}
 function heal(S,s,n){const h=Math.max(0,Math.min(n,S.max[s]-S.hp[s]));S.hp[s]+=h;return h}
 function checkOver(S){if(S.over)return true;if(S.hp.p<=0||S.hp.e<=0){S.over={winner:S.hp.e<=0&&S.hp.p>0?'p':'e'};S.phase='over';log(S,S.over.winner==='p'?`你贏了${S.name}。`:`你被${S.name}打倒了。`,'sys');return true}return false}
-function windUp(S){S.wind++;if(S.F.huo){S.huoQ++;log(S,`火將聽到風聲：他下一手一定出「攻」並加碼。`,'bad')}let t=`風聲 ${S.wind}／${CFG.windMax}`;if(S.wind>=CFG.windMax){S.wind=S.windFloor||0;if(S.rel.includes('fengsheng')){S.windX=1;if(CFG.fsDmg)hurt(S,'p',CFG.fsDmg);t+=`，風聲滿了。風生水起：火將只打你 ${CFG.fsDmg}，你下一手效果兩倍`}else{const dm=S.rel.includes('menshen')&&!S.msUsed?(S.msUsed=1,CFG.msDmg):CFG.windDmg;hurt(S,'p',dm);t+=`，風聲滿了，火將出手，你失去 ${dm} 生命${dm<CFG.windDmg?'（門神擋了一半）':''}`}}log(S,t,'wind');checkOver(S)}
+function windUp(S){S.wind++;if(S.F.huo){S.huoQ++;log(S,`火將聽到風聲：他下一手必出攻，還加碼。`,'bad')}let t=`風聲 ${S.wind}／${CFG.windMax}`;if(S.wind>=CFG.windMax){S.wind=S.windFloor||0;if(S.rel.includes('fengsheng')){S.windX=1;if(CFG.fsDmg)hurt(S,'p',CFG.fsDmg);t+=`，風聲滿了。風生水起：火將只打你 ${CFG.fsDmg}，你下一手效果兩倍`}else{const dm=S.rel.includes('menshen')&&!S.msUsed?(S.msUsed=1,CFG.msDmg):CFG.windDmg;hurt(S,'p',dm);t+=`，風聲滿了，火將出手，你失去 ${dm} 生命${dm<CFG.windDmg?'（門神擋了一半）':''}`}}log(S,t,'wind');checkOver(S)}
 function calm(S){if(S.wind>0){S.wind--;log(S,`風聲降到 ${S.wind}／${CFG.windMax}`,'sys')}}
 const handCats=h=>h.filter(c=>K[c.k].c!=='s').map(c=>K[c.k].c);
 function bossRead(S){ // public: his most common cat (明牌) and the cat that beats your counter to it
@@ -849,28 +850,28 @@ function startRound(S){
  if(checkOver(S))return;
  habCheck(S);S.huoQs=S.huoQ;
  for(const s of['p','e'])if(S.lim[s]){const n=S.lim[s];S.lim[s]=0;while(S.hand[s].length>n){const j=Math.floor(rnd()*S.hand[s].length);S.aside[s].push(S.hand[s].splice(j,1)[0])}if(S.aside[s].length)log(S,s==='p'?`甜言蜜語：這回合你只拿 ${n} 張牌。`:`甜言蜜語：這回合${S.name}只拿 ${n} 張牌。`,s==='p'?'bad':'good')}
- if(S.F.truce&&!S.truceAsk&&S.hp.e>0&&S.hp.e<=S.max.e/2){S.truceAsk=1;S.phase='truce';log(S,`${S.name}開口求和：「到此為止，給你 ${CFG.truceSilver} 兩，風聲我替你壓下 ${CFG.truceWind} 點。」接受就結束這場，但沒有牌和遺物可拿。`,'tell');return}
+ if(S.F.truce&&!S.truceAsk&&S.hp.e>0&&S.hp.e<=S.max.e/2){S.truceAsk=1;S.phase='truce';log(S,`${S.name}開口求和：「到此為止，給你 ${CFG.truceSilver} 兩，風聲我替你壓下 ${CFG.truceWind} 點。」接受：這場收手，不拿牌和遺物。`,'tell');return}
  contRound(S)}
-function truce(S,yes){if(S.phase!=='truce')return false;if(yes){S.over={winner:'truce'};S.phase='over';log(S,`你接受了${S.name}的求和。`,'sys')}else{log(S,`你拒絕求和，${S.name}只好繼續。`,'sys');contRound(S)}return true}
+function truce(S,yes){if(S.phase!=='truce')return false;if(yes){S.over={winner:'truce'};S.phase='over';log(S,`你接受了${S.name}的求和。`,'sys')}else{log(S,`你不收，${S.name}只好接著打。`,'sys');contRound(S)}return true}
 function contRound(S){
  // enemy trick
  const allS=S.hand.e.every(c=>K[c.k].c==='s');const ti=S.hand.e.findIndex(c=>K[c.k].c==='s'&&!(face(c.k,'e',c.u).trick==='kong'&&S.gall.e<2&&!allS));
  if(ti>=0&&!coR(S)&&eWantsTrick(S)){const c=S.hand.e.splice(ti,1)[0];S.disc.push(c);const f=face(c.k,c.sh?'p':'e',c.u);
-  if(f.dud)log(S,`${S.name}用了千術「${K[c.k].name}」，可是這張被你削弱過，沒有效果。`,'etrick');
+  if(f.dud)log(S,`${S.name}用了千術「${K[c.k].name}」，可是這張被你動過手腳，無效。`,'etrick');
   else{log(S,`${S.name}用了千術「${K[c.k].name}」：${ETRICK[f.trick]}。`,'etrick');doTrick(S,'e',f.trick)}
   if(c.sh)S.disc.pop();
   if(K[c.k].o==='p'&&!c.sh&&S.rel.includes('glove')){hurt(S,'e',CFG.glove);log(S,`倒刺手套：${S.name}用了你的牌，失去 ${CFG.glove} 生命。`,'good')}
   draw(S,'e');if(checkOver(S))return}
  if(S.ai==='boss'){if(HAB[S.hab].tell){const{m,tgt}=bossRead(S);const bluff=!!tgt&&rnd()<.5;S.bossPlan=bluff?tgt:m;S.tell=rnd()<(bluff?.8:.2)}else S.tell=rnd()<.4;log(S,'賭坊老闆：'+(S.tell?TELL.y:TELL.n),'tell')}
  S.shout={p:null,e:null};S.ePlan=null;S._lik=null;S.miPeek={p:false,e:false};
- if(CFG.deep&&S.carry.e.nPeek){S.peek.e=true;S.miPeek.e=true;log(S,`${S.name}上一手打平看出了門道，這回合先看你蓋的類別。`,'peek')}
+ if(CFG.deep&&S.carry.e.nPeek){S.peek.e=true;S.miPeek.e=true;log(S,`${S.name}上一手打平看出門道，這回合先看你蓋哪類。`,'peek')}
  S.peekI=(S.hero==='shen'||(S.round===1&&S.rel.includes('laohua')))&&S.hand.e.length?Math.floor(rnd()*S.hand.e.length):-1;
  const w=planD(S,S.hab,true);S.ePlan=pickC(w);S.phase='shout';
 }
 function eWantsTrick(S){if(!S.hand.e.some(c=>K[c.k].c!=='s'))return true;return S.ai==='boss'||S.ai==='lao'?rnd()<.7:rnd()<.5}
 function doTrick(S,s,tr){const o=s==='p'?'e':'p';
- if(tr==='peek'){S.peek[s]=true;if(s==='p'){if(!S.peek.e){eCover(S);S.eCommitted=true;log(S,S.cover.e.k?`${S.name}先蓋了一張「${CAT[K[S.cover.e.k].c]}」。`:`${S.name}手上只有千術，只能空手。`,'peek')}else log(S,`可是${S.name}也在看你，兩邊互相看破，誰也沒佔到便宜。`,'peek')}}
- else if(tr==='kong'){const n=S.gall[s]*CFG.kongMul;S.gall[s]=0;if(n){hurt(S,o,n);log(S,s==='p'?`空城計：你把底氣全押上，${S.name}受 ${n} 傷害，你的底氣歸零。`:`${S.name}用空城計把底氣全押上，你受 ${n} 傷害，他的底氣歸零。`,s==='p'?'good':'bad');checkOver(S)}else log(S,s==='p'?'空城計：你還沒有底氣，這次沒有效果。':`${S.name}用空城計，可是他沒有底氣，沒有效果。`,'sys')}
+ if(tr==='peek'){S.peek[s]=true;if(s==='p'){if(!S.peek.e){eCover(S);S.eCommitted=true;log(S,S.cover.e.k?`${S.name}先蓋了一張「${CAT[K[S.cover.e.k].c]}」。`:`${S.name}手上只有千術，只能空手。`,'peek')}else log(S,`可是${S.name}也在看你，兩邊都看破，誰也沒佔便宜。`,'peek')}}
+ else if(tr==='kong'){const n=S.gall[s]*CFG.kongMul;S.gall[s]=0;if(n){hurt(S,o,n);log(S,s==='p'?`空城計：你把底氣全押上，${S.name}受 ${n} 傷害，你的底氣歸零。`:`${S.name}用空城計把底氣全押上，你受 ${n} 傷害，他的底氣歸零。`,s==='p'?'good':'bad');checkOver(S)}else log(S,s==='p'?'空城計：你還沒有底氣，無效。':`${S.name}用空城計，可是他沒有底氣，無效。`,'sys')}
  else if(tr==='swap')S.swap[s]=true;
  else if(tr==='sweet'){S.lim[o]=s==='p'?2:3;log(S,s==='p'?`甜言蜜語：${S.name}下回合只拿 2 張牌。`:`${S.name}的甜言蜜語：你下回合只拿 3 張牌。`,s==='p'?'ptrick':'etrick')}
  else if(tr==='shield')S.shield[s]=true;
@@ -1046,7 +1047,7 @@ function gAfter(S,x){const F=S.F;if(!F.tier||F.tier<2||!x.ec)return;const pc=x.p
  if(x.tg&&ec===x.tg&&pc===counter(x.tg)){S.eat.n++;S.eat.y=pc}}
 function gHalf(S){S.eat={n:0,y:null};S.fol=0;
  if(S.F.amb0&&S.amb.e<CFG.ambMax){S.amb.e++;log(S,`${S.name}半血，又補埋了 1 個伏（現在 ${S.amb.e} 個）。`,'bad')}
- if(S.F.esc){S.esc=CFG.escN;log(S,`${S.name}想脫身：再 ${S.esc} 回合沒打倒他，他就帶著你的銀兩溜走。這幾手他多半出「守」、不加碼。`,'tell')}}
+ if(S.F.esc){S.esc=CFG.escN;log(S,`${S.name}眼睛往門口瞟：再 ${S.esc} 回合沒打倒他，他就帶著你的銀兩溜走。這幾手他多半縮著出守，不加碼。`,'tell')}}
 
 // ---------- v24 prep: enemies that read YOU (反讀) and bait you (釣) ----------
 // Everything here is computed only from what both sides can see (your revealed cards, both calls), so a reader can be learned, not guessed.
@@ -1130,7 +1131,7 @@ function shout(S,x){if(S.phase!=='shout')return false;S.shout.p=SH.includes(x)&&
  S.shout.e=e;
  log(S,`你${S.shout.p?`喊「${CAT[S.shout.p]}」`:'不喊'}；${S.name}${e?`喊「${CAT[e]}」`:'不喊'}。`,'shout');
  S.phase='cover';
- if(CFG.deep&&S.carry.p.nPeek){S.miPeek.p=true;log(S,'迷香：上一手打平，這回合你先看他蓋的類別。','peek');doTrick(S,'p','peek')}
+ if(CFG.deep&&S.carry.p.nPeek){S.miPeek.p=true;log(S,'迷香：上一手打平，這回合你先看他蓋哪類。','peek');doTrick(S,'p','peek')}
  return true}
 // ---------- player actions ----------
 function canCover(S,i){const c=S.hand.p[i];return S.phase==='cover'&&c&&K[c.k].c!=='s'}
@@ -1150,7 +1151,7 @@ function resolve(S){
  const own=(c,s)=>c.k&&K[c.k].o!==(s==='p'?'p':'e')?(s==='p'?'，他的牌':'，你的牌'):'';
  log(S,`亮牌：你「${P.k?K[P.k].name:'空手'}」（${P.k?CAT[cp()]:'—'}${own(P,'p')}） 對 ${S.name}「${E.k?K[E.k].name:'空手'}」（${E.k?CAT[ce()]:'—'}${own(E,'e')}）。`,'rev');
  const trySwap=(s)=>{const me=s==='p'?P:E,ot=s==='p'?E:P;if(!me.k||!ot.k)return;const mc=K[me.k].c,oc=K[ot.k].c;if(!beats(oc,mc))return;
-  const want=counter(oc);const h=S.hand[s];const j=h.findIndex(c=>K[c.k].c===want);if(j<0){log(S,`${NM(S,s)}想偷天換日，可是手上沒有能剋回去的牌。`,'sys');return}
+  const want=counter(oc);const h=S.hand[s];const j=h.findIndex(c=>K[c.k].c===want);if(j<0){log(S,`${NM(S,s)}想偷天換日，可是手上沒有剋得回去的牌。`,'sys');return}
   const nc=h.splice(j,1)[0];h.push(me);if(s==='p')P=nc;else E=nc;log(S,`${NM(S,s)}偷天換日！換成「${K[nc.k].name}」（${CAT[K[nc.k].c]}）。`,s==='p'?'ptrick':'etrick')};
  if(S.swap.p)trySwap('p');if(S.swap.e)trySwap('e');
  S.cover.p=P;S.cover.e=E;
@@ -1244,7 +1245,7 @@ function resolve(S){
  for(const c of[P,E])if(c.k&&!c.sh)S.disc.push(c);
  if(checkOver(S))return;
  if(a&&fp.calm)calm(S);
- if(S._qiCalm){S._qiCalm=0;log(S,'啞巴阿七用「守」剋到他，把風聲壓下去一點。','good');calm(S)}
+ if(S._qiCalm){S._qiCalm=0;log(S,'阿七用守剋到他，風聲壓下 1。','good');calm(S)}
  if(fp.stir&&a)windUp(S);if(S.over)return;
  if(fe.stir&&b){log(S,`${S.name}的「${K[E.k].name}」驚動了街坊。`,'wind');windUp(S);if(S.over)return}
  if(S._lieCaught){S._lieCaught=0;if(S.hero!=='liu'){windUp(S);if(S.over)return;if(S.rel.includes('jiuding')){log(S,'一言九鼎：吹牛被拆穿，風聲多升 1。','bad');windUp(S);if(S.over)return}}}
@@ -1272,20 +1273,20 @@ const FOE={};for(const k in QD.FOE)FOE[k]={name:QD.FOE[k].name,hp:QD.FOE[k].hp,b
 const TIER={A:['pa','da'],B:['yao','lao']};
 const ACT={2:{pool:['feng','yaoj','fan'],boss:'ti'},3:{pool:['tuo','chu','huo'],elite:'zheng',boss:'ying'}}; // v24: three acts
 const RELICS={
- glove:{name:'倒刺手套',txt:'他每打出一張你的金框牌（包括千術），他失去 2 生命。'},
- shuang:{name:'雙響砲',txt:'每場第一回合，你的牌只要沒被剋，效果兩倍。'},
- xuegu:{name:'血換骨',txt:'你每失去 8 生命，下一次「攻」的傷害 +3。'},
- qian:{name:'灌鉛銅錢',txt:'每場第一次用千術，風聲不升。'},
- xiu:{name:'百寶袖',txt:'手牌多 1 張（5 張）。'},
- hexi:{rule:1,name:'和氣生財',txt:'打平（雙方出同一類）時，你的牌效果 ×1.25。'},
- fengsheng:{rule:1,name:'風生水起',txt:'風聲滿了，火將只打你 3（原本 10），而且你下一手牌效果兩倍。'},
- jiuding:{rule:1,name:'一言九鼎',txt:'說到做到多打 6（原本 4）；但吹牛被拆穿，風聲一次升 2。'},
- shenjia:{rule:1,name:'押上身家',txt:'加碼押錯改賠 15 兩銀子，不賠生命（銀子不夠才賠生命）；押中多拿 10 兩。'},
- jiedao:{rule:1,name:'借刀殺人',txt:'你打出他帶來的牌時，改用朱紅那面（敵用面）打他，效果再 ×1.5。'},
- beishui:{rule:1,name:'背水一戰',txt:'生命一半以下時，你剋到他效果兩倍，但不能加碼。'},
- laohua:{name:'老花鏡',txt:'每場第一回合，他手上有一張暗牌讓你看到牌名。'},
- menshen:{name:'門神年畫',txt:'每場第一次風聲滿，火將只打你 5（原本 10）。'},
- hufu:{name:'護身符',txt:'拿到時生命上限 +8，也立刻回 8。'}
+ glove:{name:'倒刺手套',txt:'他打出你的金框牌（千術也算）：他失去 2 生命。'},
+ shuang:{name:'雙響砲',txt:'每場第一回合：你的牌沒被剋，效果兩倍。'},
+ xuegu:{name:'血換骨',txt:'你每失去 8 生命：下一次出攻，傷害 +3。'},
+ qian:{name:'灌鉛銅錢',txt:'每場第一次用千術：不升風聲。'},
+ xiu:{name:'百寶袖',txt:'手牌 +1，拿 5 張。'},
+ hexi:{rule:1,name:'和氣生財',txt:'打平（雙方同類）：你的牌 ×1.25。'},
+ fengsheng:{rule:1,name:'風生水起',txt:'風聲滿：火將只打你 3（原 10），你下一手效果兩倍。'},
+ jiuding:{rule:1,name:'一言九鼎',txt:'說到做到：多打 6（原 4）。吹牛被拆穿：風聲 +2。'},
+ shenjia:{rule:1,name:'押上身家',txt:'加碼押錯：賠 15 兩，不賠生命（銀子不夠才賠生命）。押中：多拿 10 兩。'},
+ jiedao:{rule:1,name:'借刀殺人',txt:'你打出他帶來的牌：改用朱紅的敵用面打他，再 ×1.5。'},
+ beishui:{rule:1,name:'背水一戰',txt:'生命一半以下：剋到他效果兩倍，不能加碼。'},
+ laohua:{name:'老花鏡',txt:'每場第一回合：看到他一張暗牌的牌名。'},
+ menshen:{name:'門神年畫',txt:'每場第一次風聲滿：火將只打你 5（原 10）。'},
+ hufu:{name:'護身符',txt:'拿到時：生命上限 +8，立刻回 8。'}
 };
 const RULE=[],NORM=[],POOL0=POOL.slice();
 // v28 老掌櫃：這些內容一開始鎖著，花銅錢解開後才會出現在獎勵、當鋪和事件裡
@@ -1298,7 +1299,7 @@ const CFG={minFights:3,teaCost:10,noTea5:1,silver0:20,winA:18,winB:24,teaHeal:14
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function sample(a,n){return shuffle(a.slice()).slice(0,n)}
 const BAIT=['hu','huo','jin'];
-const SETS={b:{name:'爆發成套',txt:'你每張「攻」的傷害 +3'},t:{name:'暗算成套',txt:'每場第一次用千術不升風聲，而且每場開局他中毒 3 層'},m:{name:'埋伏成套',txt:'你的每個埋伏多 4 傷害（每場開局先埋好的伏見下方流派加成）'},c:{name:'控場成套',txt:'每場開局風聲 −1，你的「守」回血時多回 3'},g:{name:'吹牛成套',txt:'牌組每張吹牛牌讓你每場開局多 1 點底氣，最多 2 點'},k:{name:'加碼成套',txt:'牌組每張加碼牌讓你每場開局多 1 個籌碼，最多 2 個'}};
+const SETS={b:{name:'爆發成套',txt:'你的攻，每張傷害 +3'},t:{name:'暗算成套',txt:'每場第一次千術不升風聲；開局他中毒 3 層'},m:{name:'埋伏成套',txt:'你的埋伏每個多打 4（開局先埋的伏，見下方流派加成）'},c:{name:'控場成套',txt:'開局風聲 −1；你的守回血時多回 3'},g:{name:'吹牛成套',txt:'牌組每張吹牛牌：開局底氣 +1，最多 2'},k:{name:'加碼成套',txt:'牌組每張加碼牌：開局籌碼 +1，最多 2'}};
 function setOf(deck){for(const t of ['b','t','c','m','g','k'])if(deck.filter(k=>TAG[k]===t).length>=CFG.setN)return t;return null}
 function offerCards(){
  if(!CFG.routeOffer)return sample(POOL,CFG.picks);
@@ -1307,24 +1308,24 @@ function offerCards(){
  if(CFG.bait&&R.rnd()<CFG.bait)out.push(sample(BAIT,1)[0]);
  return sample(out,out.length);
 }
-const HEROES={shen:{name:'沈三手',tag:'控牌，新手推薦',hp:5,txt:'生命多 5。每回合他手上有一張暗牌讓你看到牌名，不只類別。'},liu:{name:'柳如煙',tag:'陷阱流',card:'ban',txt:'她出的「陷」只要沒被「攻」拆掉，一定留在桌上變成埋伏。吹牛被拆穿不升風聲。開局多帶一張絆索。'},tie:{name:'鐵算盤',tag:'經濟流',card:'chou',silver:20,txt:'加碼押中多拿 5 兩。開局多 20 兩、多帶一張抽水。'},qi:{name:'啞巴阿七',tag:'風聲流',txt:'不能喊牌，對手也讀不到他喊什麼。剋到他時，風聲每 1 點，這一手的效果多 65%；用「守」剋到他會把風聲壓下 1。風聲高就是本錢，但火將也更近。'}};
+const HEROES={shen:{name:'沈三手',tag:'控牌，新手推薦',hp:5,say:'「那晚的牌，是我發的。」',txt:'生命 +5。每回合看到他一張暗牌的牌名，不只類別。'},liu:{name:'柳如煙',tag:'陷阱流',card:'ban',say:'「人是我帶進局的。」',txt:'你的陷沒被攻拆掉：一定留下埋伏。吹牛被拆穿：不升風聲。開局多帶一張絆索。'},tie:{name:'鐵算盤',tag:'經濟流',card:'chou',silver:20,say:'「帳我算得清，就是沒說出口。」',txt:'加碼押中：多拿 5 兩。開局多 20 兩，多帶一張抽水。'},qi:{name:'啞巴阿七',tag:'風聲流',say:'舌頭沒了，手還在。',txt:'不能喊牌，對手也讀不到你。剋到他時：風聲每 1 點，效果 +65%。用守剋到他：風聲 −1。風聲高是本錢，火將也更近。'}};
 // v28 師父：用該主角打倒提將（第二幕的王）就解開第二套起始牌組
-const ALT={shen:{name:'看穿起手',txt:'一張拳腳換成孤注一擲，一張鏡盾換成借刀：剋到就重傷他，被剋自己也痛，全靠看準他的牌。',deck:['zui','quan','du','jing','jie','jie','er','kan']},liu:{name:'埋伏起手',txt:'毒刃換成絆索，餌換成連環扣：開局就帶三張陷阱流的牌。',deck:['quan','quan','ban','jing','jing','jie','lian','kan']},tie:{name:'梭哈起手',txt:'一張拳腳換成梭哈，一張鏡盾換成對沖：加碼押中打更痛，押錯賠更少。',deck:['quan','suo','du','jing','dui','jie','er','kan']},qi:{name:'快刀起手',txt:'一張拳腳換成斷魂刀，餌換成迷香：一張重刀，加一張能壓風聲的守。',deck:['duan','quan','du','jing','jing','jie','mi','kan']}};
+const ALT={shen:{name:'看穿起手',txt:'一張拳腳換孤注一擲，一張鏡盾換借刀。剋到重傷他，被剋自己也痛，全看你讀得準不準。',deck:['zui','quan','du','jing','jie','jie','er','kan']},liu:{name:'埋伏起手',txt:'毒刃換絆索，餌換連環扣：一開局就帶三張陷阱流的牌。',deck:['quan','quan','ban','jing','jing','jie','lian','kan']},tie:{name:'梭哈起手',txt:'一張拳腳換梭哈，一張鏡盾換對沖：押中打得更痛，押錯賠得更少。',deck:['quan','suo','du','jing','dui','jie','er','kan']},qi:{name:'快刀起手',txt:'一張拳腳換斷魂刀，餌換迷香：一把重刀，一張壓風聲的守。',deck:['duan','quan','du','jing','jing','jie','mi','kan']}};
 function newRun(hero,opt){opt=opt||{};const H=HEROES[hero]||null,dk=(opt.alt&&ALT[hero]?ALT[hero].deck:QMX.starter).slice();if(H&&H.card)dk.push(H.card);const r={hero:H?hero:null,act:1,hp:CFG.hp+(H&&H.hp||0),max:CFG.hp+(H&&H.hp||0),deck:dk,ups:dk.map(()=>null),relics:[],wind:0,stage:0,offer:null,done:null,hist:[],silver:CFG.silver0+(H&&H.silver||0),removes:0,row:-1,col:0,map:genMap(),seen:[],foe:'pa',node:null,path:[]};r.rank=Math.max(1,Math.min(10,opt.rank||1));r.daily=opt.daily||null;r.alt=!!opt.alt;r.afu=!opt.daily&&opt.afu?{...opt.afu}:null;if(r.daily){const keep=R.rnd;R.rnd=mulberry(r.daily^0x9e3779b9);r.maps={1:genMap(1),2:genMap(2),3:genMap(3)};r.map=r.maps[1];R.rnd=keep}if(rk(r,10)){r.deck.push('pozhan');r.ups.push(null)}if(CFG.startPick)r.offer={cards:offerCards(),relics:[],start:1};return r}
 const QMX={starter:STARTER};
 function afuRoll(){return{f2:sample(ACT[2].pool,1)[0],f3:sample(ACT[3].pool,1)[0],ev:sample(Object.keys(EVENTS).filter(e=>e!=='tea2'),1)[0]}}
 function practice(hero,foe,hab,alt){const r=newRun(hero,{alt});r.offer=null;r.practice={foe,hab:hab||null};r.foe=foe;r.row=1;r.act=FOE[foe]&&QD.FOE[foe].tier?Math.min(3,QD.FOE[foe].tier):1;r.node={t:FOE[foe].boss?'boss':'fight'};r.foeHp=null;return r}
 const RANKS=[null,
- {name:'外門',txt:'一般難度。'},
- {name:'入門',txt:'一般牌局的對手生命 +15%。'},
- {name:'記名',txt:'每場牌堆多 2 張對手自己的牌。'},
- {name:'正式弟子',txt:'風聲滿了火將出手後，風聲回到 1，不是 0。'},
- {name:'堂主',txt:'正將和每一幕的王開局多埋 2 個伏。'},
- {name:'香主',txt:'打完一場少回 8 生命，茶館只回 8（原本 14），在茶館練手升級要付 10 兩。'},
- {name:'護法',txt:'當鋪的牌、遺物和刪牌都貴 20%。'},
- {name:'長老',txt:'開打前和打的時候，不再列出對手可能有哪三種習慣。'},
- {name:'副掌門',txt:'王多一個階段：生命 +20%，打到一半換習慣時，牌堆、棄牌和雙方手牌全部洗回去重發。'},
- {name:'掌門',txt:'開局帶一張丟不掉的「破綻」：你打出來沒有效果，他抽到打出就是 10 點的攻。'}];
+ {name:'外門',txt:'沒有額外規矩。'},
+ {name:'入門',txt:'一般牌局的對手：生命 +15%。'},
+ {name:'記名',txt:'每場牌堆多洗進 2 張對手自己的牌。'},
+ {name:'正式弟子',txt:'火將出手後，風聲回到 1，不是 0。'},
+ {name:'堂主',txt:'正將和每幕的王：開局多埋 2 個伏。'},
+ {name:'香主',txt:'打完一場少回 8 生命。茶館只回 8（原 14），練手升級要付 10 兩。'},
+ {name:'護法',txt:'當鋪的牌、遺物、刪牌都貴 20%。'},
+ {name:'長老',txt:'不再告訴你對手可能用哪三種習慣。'},
+ {name:'副掌門',txt:'王多一個階段：生命 +20%；半血換習慣時，牌堆、棄牌和雙方手牌全洗回去重發。'},
+ {name:'掌門',txt:'開局帶一張丟不掉的「破綻」：你打出無效，他抽到就是攻 10。'}];
 const rk=(run,n)=>(run.rank||1)>=n;
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function unseed(){R.rnd=Math.random;QD.setRnd(Math.random)}
@@ -1417,7 +1418,7 @@ function removeAt(run,i){if(i<0||i>=run.deck.length||!canRemove(run)||QD.K[run.d
 function upgrade(run,i,m){if(i<0||i>=run.deck.length||run.ups[i]||K[run.deck[i]].fixed||(m!=='+'&&m!=='-')||(m==='-'&&!canWeaken(run.deck[i])))return false;run.ups[i]=m;return true}
 function canWeaken(k){return !!K[k]&&Object.keys(K[k].foe).length>0}
 function upText(k,m){
- if(m==='-')return K[k].c==='s'?'敵用削弱：他用這張千術沒有效果':'敵用效果減半：他打出這張時，傷害、中毒、陷阱、回血和格擋都只剩一半';
+ if(m==='-')return K[k].c==='s'?'敵用削弱：他用這張千術無效':'敵用削弱：他打出時，傷害、中毒、陷阱、回血、格擋都只剩一半';
  return K[k].c==='s'?'你用面強化：用這張千術不升風聲':'你用面強化：'+QD.text(k,'p','+');}
 function teaRest(run){if(run.silver<(CFG.teaCost||0))return-1;run.silver-=CFG.teaCost||0;const h=Math.min(rk(run,6)?8:CFG.teaHeal,run.max-run.hp);run.hp+=h;run.teaDone=true;return h}
 // ---------- pawn shop ----------
@@ -1432,43 +1433,43 @@ function buyCard(run,i){const it=run.shop&&run.shop.cards[i];if(!it||it.sold||ru
 function buyRelic(run){const it=run.shop&&run.shop.relic;if(!it||it.sold||run.silver<it.p)return false;run.silver-=it.p;it.sold=true;gainRelic(run,it.r);return true}
 function pawnRemove(run,i){if(!run.shop||run.shop.rmUsed>=CFG.rmPer||run.silver<rmCost(run)||!canRemove(run))return null;const c=rmCost(run);const k=removeAt(run,i);if(!k)return null;run.silver-=c;run.removes++;run.shop.rmUsed++;return k}
 // ---------- wind outside battle ----------
-function windUp(run,n){run.wind+=n;let t=`風聲升到 ${Math.min(run.wind,CFG.windMax)}`;if(run.wind>=CFG.windMax){run.wind=0;const l=Math.min(CFG.windDmg,run.hp-1);run.hp-=l;t+=`，風聲滿了，火將出手，你失去 ${l} 生命`}return t}
+function windUp(run,n){run.wind+=n;let t=`風聲升到 ${Math.min(run.wind,CFG.windMax)}`;if(run.wind>=CFG.windMax){run.wind=0;const l=Math.min(CFG.windDmg,run.hp-1);run.hp-=l;t+=`。風聲滿，火將出手，你失去 ${l} 生命`}return t}
 function hurt(run,n){const l=Math.min(n,run.hp-1);run.hp-=l;return l}
 // ---------- rumors (events) ----------
 const EVENTS={
- dice:{title:'街頭賭局',text:'巷口有人擺攤擲骰，押 20 兩，點數比莊家大就拿回 50 兩。看起來公道，但攤子上的骰子可能灌了鉛。',ok:r=>true,
-  opts:[{label:'押 20 兩',can:r=>r.silver>=20,go:r=>{r.silver-=20;if(R.rnd()<0.45){r.silver+=50;return'你擲出大點，拿回 50 兩。'}return'莊家點數比你大，20 兩沒了。'}},
-   {label:'看穿他的灌鉛骰，當場拆穿（風聲 +1，拿 30 兩封口費）',can:r=>true,go:r=>{r.silver+=30;return'他塞給你 30 兩，求你別聲張。'+windUp(r,1)+'。'}},
+ dice:{title:'街頭賭局',text:'巷口有人擺攤擲骰：押 20 兩，點數比莊家大，拿回 50 兩。骰子落地的聲音有點悶。',ok:r=>true,
+  opts:[{label:'押 20 兩',can:r=>r.silver>=20,go:r=>{r.silver-=20;if(R.rnd()<0.45){r.silver+=50;return'你擲出大點，拿回 50 兩。'}return'莊家開出大點，20 兩沒了。'}},
+   {label:'當場拆穿灌鉛骰｜風聲 +1，拿 30 兩封口費',can:r=>true,go:r=>{r.silver+=30;return'他塞給你 30 兩，求你別聲張。'+windUp(r,1)+'。'}},
    {label:'走開',can:r=>true,go:r=>'你沒停下腳步。'}]},
- teller:{title:'落難說書人',text:'茶棚角落一位說書人窮得沒飯吃。他說年輕時混過千門，給他 15 兩，他就教你一手。',ok:r=>true,
-  opts:[{label:'給 15 兩，升級一張牌',can:r=>r.silver>=15&&r.ups.some(u=>!u),go:r=>{r.silver-=15;return{t:'他把手法教給你。選一張牌升級。',pick:'up'}}},
-   {label:'請他喝酒換一招（免費升級一張牌，風聲 +1）',can:r=>r.ups.some(u=>!u),go:r=>({t:'酒過三巡，他教了你一手。選一張牌升級。'+windUp(r,1)+'。',pick:'up'})},
-   {label:'聽完故事就走（回 8 生命）',can:r=>true,go:r=>{const h=Math.min(8,r.max-r.hp);r.hp+=h;return`故事很下飯，你回了 ${h} 生命。`}}]},
+ teller:{title:'落難說書人',text:'茶棚角落坐著個落魄說書人，說他年輕時混過千門。給他 15 兩，他教你一手。',ok:r=>true,
+  opts:[{label:'給他 15 兩｜升級一張牌',can:r=>r.silver>=15&&r.ups.some(u=>!u),go:r=>{r.silver-=15;return{t:'他把手法教給你。選一張牌升級。',pick:'up'}}},
+   {label:'請他喝酒換一招｜免費升級一張牌，風聲 +1',can:r=>r.ups.some(u=>!u),go:r=>({t:'酒過三巡，他教了你一手。選一張牌升級。'+windUp(r,1)+'。',pick:'up'})},
+   {label:'聽完故事就走｜回 8 生命',can:r=>true,go:r=>{const h=Math.min(8,r.max-r.hp);r.hp+=h;return`故事很下飯，你回了 ${h} 生命。`}}]},
  drug:{title:'黑市藥販',text:'一個蒙面藥販攔住你：「試試我的新藥，不收錢，只要借你一點血。」',ok:r=>NORM.some(x=>!r.relics.includes(x)),
-  opts:[{label:'讓他抽血（失去 7 生命，換一個隨機遺物）',can:r=>r.hp>8,go:r=>{const left=NORM.filter(x=>!r.relics.includes(x));const x=sample(left,1)[0];gainRelic(r,x);hurt(r,7);return`你失去 7 生命，拿到遺物「${RELICS[x].name}」：${RELICS[x].txt}`}},
-   {label:'花 30 兩買傷藥（回 15 生命）',can:r=>r.silver>=30,go:r=>{r.silver-=30;const h=Math.min(15,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}},
+  opts:[{label:'讓他抽血｜失去 7 生命，換一個隨機遺物',can:r=>r.hp>8,go:r=>{const left=NORM.filter(x=>!r.relics.includes(x));const x=sample(left,1)[0];gainRelic(r,x);hurt(r,7);return`你失去 7 生命，拿到遺物「${RELICS[x].name}」：${RELICS[x].txt}`}},
+   {label:'花 30 兩買傷藥｜回 15 生命',can:r=>r.silver>=30,go:r=>{r.silver-=30;const h=Math.min(15,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}},
    {label:'走開',can:r=>true,go:r=>'你繞過他。'}]},
  guard:{title:'官差盤查',text:'城門口官差搜身，你袖子裡的牌藏不住了。',ok:r=>true,
   opts:[{label:'塞 20 兩了事',can:r=>r.silver>=20,go:r=>{r.silver-=20;return'官差收了錢，揮手讓你過去。'}},
-   {label:'把一張牌丟進水溝（刪一張牌，風聲 +1）',can:r=>canRemove(r),go:r=>({t:'選一張牌丟掉。'+windUp(r,1)+'。',pick:'rm'})},
-   {label:'硬闖（失去 8 生命）',can:r=>true,go:r=>`你挨了幾棍才衝出城門，失去 ${hurt(r,8)} 生命。`}]},
+   {label:'把一張牌丟進水溝｜刪一張牌，風聲 +1',can:r=>canRemove(r),go:r=>({t:'選一張牌丟掉。'+windUp(r,1)+'。',pick:'rm'})},
+   {label:'硬闖｜失去 8 生命',can:r=>true,go:r=>`你挨了幾棍才衝出城門，失去 ${hurt(r,8)} 生命。`}]},
  friend:{title:'舊識托牌',text:'以前同門的師兄塞給你一張牌：「替我保管，別問是什麼。」',ok:r=>true,
-  opts:[{label:'收下（得一張隨機新牌和 25 兩）',can:r=>true,go:r=>{const k=sample(POOL.concat(BAIT),1)[0];addCard(r,k);r.silver+=25;return`你收下「${DEFS[k].name}」和 25 兩。你用：${DEFS[k].you}；敵用：${DEFS[k].foe}。`}},
+  opts:[{label:'收下｜得一張隨機新牌和 25 兩',can:r=>true,go:r=>{const k=sample(POOL.concat(BAIT),1)[0];addCard(r,k);r.silver+=25;return`你收下「${DEFS[k].name}」和 25 兩。你用：${DEFS[k].you}；敵用：${DEFS[k].foe}。`}},
    {label:'婉拒',can:r=>true,go:r=>'你搖搖頭，師兄嘆口氣走了。'}]},
  code:{title:'千門暗號',text:'牆上刻著千門的暗號，意思是「此處可銷贓」。',ok:r=>canRemove(r),
-  opts:[{label:'對上暗號（免費刪一張牌，風聲 +1）',can:r=>canRemove(r),go:r=>({t:'選一張牌交出去。'+windUp(r,1)+'。',pick:'rm'})},
+  opts:[{label:'對上暗號｜免費刪一張牌，風聲 +1',can:r=>canRemove(r),go:r=>({t:'選一張牌交出去。'+windUp(r,1)+'。',pick:'rm'})},
    {label:'假裝沒看到',can:r=>true,go:r=>'你低頭走過。'}]},
- job:{title:'賭坊打雜',text:'賭坊後門缺人洗牌，一晚 35 兩。只是在賭坊露臉，難免有人記住你。',ok:r=>true,
-  opts:[{label:'接下這份工（拿 35 兩，風聲 +1）',can:r=>true,go:r=>{r.silver+=35;return'你洗了一晚的牌，拿到 35 兩。'+windUp(r,1)+'。'}},
-   {label:'不幹',can:r=>true,go:r=>'你沒興趣。'}]},
- mark:{title:'肥羊上門',text:'一個外地富商在酒樓炫耀錢袋。你可以設個小局，也可以順手牽羊。',ok:r=>true,
-  opts:[{label:'設局騙他（拿 45 兩，牌組多一張「虎頭鍘」：他的保鑣記住你了）',can:r=>true,go:r=>{r.silver+=45;addCard(r,'hu');return'你贏走 45 兩。保鑣的「虎頭鍘」混進了你的牌堆，對手抽到打出來，會對你造成 12 傷害。'}},
-   {label:'順手摸走錢袋（拿 25 兩，風聲 +1）',can:r=>true,go:r=>{r.silver+=25;return'錢袋裡有 25 兩。'+windUp(r,1)+'。'}},
+ job:{title:'賭坊打雜',text:'賭坊後門缺人洗牌，一晚 35 兩。賭坊裡人多眼雜。',ok:r=>true,
+  opts:[{label:'接下這份工｜拿 35 兩，風聲 +1',can:r=>true,go:r=>{r.silver+=35;return'你洗了一晚的牌，拿到 35 兩。'+windUp(r,1)+'。'}},
+   {label:'不幹',can:r=>true,go:r=>'你擺擺手走了。'}]},
+ mark:{title:'肥羊上門',text:'外地富商在酒樓甩著錢袋，生怕別人不知道他有錢。',ok:r=>true,
+  opts:[{label:'設局騙他｜拿 45 兩，牌組多一張「虎頭鍘」：他的保鑣會記住你',can:r=>true,go:r=>{r.silver+=45;addCard(r,'hu');return'富商輸得臉色發青，45 兩到手。他的保鑣把你的臉記下了：「虎頭鍘」進了你的牌堆，對手抽到就打你 12。'}},
+   {label:'順手摸走錢袋｜拿 25 兩，風聲 +1',can:r=>true,go:r=>{r.silver+=25;return'錢袋裡有 25 兩。'+windUp(r,1)+'。'}},
    {label:'算了',can:r=>true,go:r=>'你看著他走遠。'}]},
  bank:{title:'地下錢莊',text:'錢莊掌櫃笑咪咪地說：「借錢不急著還，只要帶著這錠元寶就好。」',ok:r=>true,
-  opts:[{label:'借 60 兩（牌組多一張「金元寶」：對手抽到打出來會回 12 生命）',can:r=>true,go:r=>{r.silver+=60;addCard(r,'jin');return'你拿到 60 兩。「金元寶」進了你的牌堆，記得找機會去當鋪處理掉。'}},
+  opts:[{label:'借 60 兩｜牌組多一張「金元寶」：對手抽到會回 12 生命',can:r=>true,go:r=>{r.silver+=60;addCard(r,'jin');return'60 兩到手，那錠「金元寶」也進了你的牌堆。找機會去當鋪甩掉它。'}},
    {label:'不借',can:r=>true,go:r=>'你沒碰他的錢。'}]},
- tea2:{title:'路邊茶攤',text:'走累了，路邊有個茶攤。',ok:r=>true,opts:[{label:'坐下喝茶（回 6 生命）',can:r=>true,go:r=>{const h=Math.min(6,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}}]}
+ tea2:{title:'路邊茶攤',text:'走累了，路邊有個茶攤。',ok:r=>true,opts:[{label:'坐下喝茶｜回 6 生命',can:r=>true,go:r=>{const h=Math.min(6,r.max-r.hp);r.hp+=h;return`你回了 ${h} 生命。`}}]}
 };
 function doEvent(run,j){const E=EVENTS[run.event];if(!E||run.eventDone)return null;const o=E.opts[j];if(!o||!o.can(run))return null;run.eventDone=true;const res=o.go(run);return typeof res==='string'?{t:res}:res}
 function pickCard(run,k){if(k&&run.offer&&run.offer.cards.includes(k))addCard(run,k);if(run.offer){if(run.offer.start)run.offer=null;else run.offer.cards=null}}
@@ -1494,11 +1495,11 @@ const readLine=F=>F.read?`<b>他讀你</b>：${esc(F.read)}`:'';
 const habList=a=>a.map(h=>esc(QD.HAB[h].n)).join('／');
 const habPool=(F,tut,live)=>{const P=live&&S&&S.pool?S.pool:null;
  if(run&&run.practice)return run.practice.show&&S?`練習桌：他現在用的習慣是「${esc(QD.HAB[S.hab].n)}」${run.practice.hab?'，整場不換':'，半血時會換'}。`:`練習桌：不顯示他用哪一種。${P?`這場抽到的 ${P.length} 種`:'可能的習慣'}：${habList(P||F.pool)}`;
- if(run&&run.rank>=8&&!tut)return'長老輩分：不列出他可能有哪幾種習慣，從牌路自己看。';
+ if(run&&run.rank>=8&&!tut)return'長老輩分：不列他的習慣，從牌路自己看。';
  if(tut)return`教學局他只有一種習慣：${esc(QD.HAB[F.pool[0]].n)}，不會換。`;
  if(F.fixed)return`他的習慣（剩一半生命時暗中換）：${habList(F.pool)}`;
  if(P)return`這場他從 ${F.pool.length} 種習慣裡抽到這 ${P.length} 種，用其中一種，剩一半生命時暗中換：${P.map(h=>`<br>・${esc(QD.HAB[h].n)}`).join('')}`;
- return`他有 ${F.pool.length} 種習慣，每場抽 ${QD.CFG.habDraw||3} 種：開打後對局紀錄和「牌局細節」會列出是哪幾種。`};
+ return`他有 ${F.pool.length} 種習慣，每場抽 ${QD.CFG.habDraw||3} 種。開打後，對局紀錄和「牌局細節」列出是哪幾種。`};
 const rt=k=>QM.TAG[k]?`<span class="rt rr${QM.TAG[k]}">${RN[QM.TAG[k]]}</span>`:'';
 const upB=u=>u?`<span class="upb ${u==='+'?'up':'dn'}">${u==='+'?'強':'削'}</span>`:'';
 const catB=k=>`<span class="dcat c-${D[k].c}">${CC[D[k].c]}</span>`;
@@ -1524,7 +1525,7 @@ function deckHtml(){
  const cnt={};run.deck.forEach((k,i)=>{const key=k+'|'+(run.ups[i]||'');cnt[key]=(cnt[key]||0)+1});
  const cards=Object.entries(cnt).map(([key,n])=>{const[k,u]=key.split('|');return`<li><b>${D[k].name}</b>（${CC[D[k].c]}）${u?(u==='+'?'（已強化）':'（已削弱）'):''}${QM.TAG[k]?'（'+RN[QM.TAG[k]]+'）':''}${n>1?' ×'+n:''}：你用 ${esc(QD.text(k,'p',u||null))}；敵用 ${esc(QD.text(k,'e',u||null))}</li>`}).join('');
  const rel=run.relics.map(r=>`<li><b>${QM.RELICS[r].name}</b>：${esc(QM.RELICS[r].txt)}</li>`).join('')||'<li>還沒有</li>';
- return `<p><b>你的牌（${run.deck.length} 張）</b>：每場都會和對手的 4 張牌洗成一疊，你和他都從這疊抽。他抽到你的牌，就用敵用那面打你。<br>${esc(setLine())}</p><ul>${cards}</ul><p><b>遺物</b></p><ul>${rel}</ul>`;
+ return `<p><b>你的牌（${run.deck.length} 張）</b>。每場和他的 4 張洗成一疊，兩邊都抽。他抽到你的牌：用朱紅那面打你。<br>${esc(setLine())}</p><ul>${cards}</ul><p><b>遺物</b></p><ul>${rel}</ul>`;
 }
 function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
 function openR(title,sub,step){$('rtitle').textContent=title;$('rsub').textContent=sub||'';$('rstep').textContent=step||'';$('ropts').innerHTML='';$('ropts').className='opts';$('rskip').hidden=false;$('mapv').hidden=true;$('reward').hidden=false;if(run)$('runbar').innerHTML=runbar();$('reward').scrollTop=0;const sh=$('reward').querySelector('.sheet');if(sh)sh.scrollTop=0}
@@ -1535,14 +1536,14 @@ function showReward(){
  openR(run.newAct?`第 ${run.newAct-1} 幕過關：贏了${h.foe}`:`贏了${h.foe}`,'');
  $('rsub').innerHTML=`打了 ${h.rounds} 回合，拿到 ${run.gained} 兩銀子，現在有 ${run.silver} 兩。<span class="rest">${run.healed?`${run.newAct?'過幕先休整':'打完喘口氣'}，回了 ${run.healed} 生命，現在 ${run.hp}／${run.max}。${run.newAct?'':'想多回一點要去茶館。'}`:`生命是滿的（${run.hp}／${run.max}），不用回。`}</span>${run.newAct?`<span class="rest">下一站是第 ${run.newAct} 幕「${ACTN[run.newAct]}」，坐鎮的是千門八將，每一位都在讀你某件事。</span>`:''}`;
  const first=h.row===0&&(h.act||1)===1;
- if(first)$('rsub').innerHTML+='<span class="rest">教學局結束。之後的對手血比較多，習慣也各不相同：開打前先看他可能有哪幾種習慣，打的時候猜他用哪一種。</span>';
- if(first)$('rstep').innerHTML='<b>選一張新牌。</b>牌角下方的小印是它屬於哪一路，共六路，每次只出其中三路。同一路收滿 3 張就「成套」，之後每場都有額外效果：<span class="setl"><b>爆發</b>每張攻 +3 傷害</span><span class="setl"><b>暗算</b>每場第一次千術不升風聲，他開局中毒 3 層</span><span class="setl"><b>控場</b>開局風聲 −1，守回血多 3</span><span class="setl"><b>陷阱</b>你的埋伏每個多 4 傷害；每收 1 張，開局多埋 1 個伏（最多 2）</span><span class="setl"><b>吹牛</b>每收 1 張，開局多 1 點底氣（最多 2）</span><span class="setl"><b>加碼</b>每收 1 張，開局多 1 個籌碼（最多 2）</span>'+esc(setLine());
- else $('rstep').textContent='選一張新牌加進你的牌組（他抽到時會用敵用面打你）。'+setLine();
+ if(first)$('rsub').innerHTML+='<span class="rest">老掌櫃把算盤一收：「往後的人血厚，手路也雜。開打前先看他有哪幾種習慣，打的時候猜他用哪種。」</span>';
+ if(first)$('rstep').innerHTML='<b>挑一張帶走。</b>牌角小印是它的路數。六路裡每次出三路；同一路收滿 3 張就成套，之後每場生效：<span class="setl"><b>爆發</b>每張攻：多打 3</span><span class="setl"><b>暗算</b>每場第一次千術：不升風聲。他開局中毒 3 層</span><span class="setl"><b>控場</b>開局風聲 −1。守：多回 3</span><span class="setl"><b>陷阱</b>每個埋伏多打 4。每收 1 張：開局多 1 個埋伏，最多 2</span><span class="setl"><b>吹牛</b>每收 1 張：開局底氣 +1，最多 2</span><span class="setl"><b>加碼</b>每收 1 張：開局籌碼 +1，最多 2</span>'+esc(setLine());
+ else $('rstep').textContent='挑一張帶走。他抽到時，用朱紅那面打你。'+setLine();
  $('ropts').innerHTML=run.offer.cards.map(k=>`<div class="opt">${bigCard(k)}<button class="btn pri" data-pick="${k}">拿${D[k].name}</button></div>`).join('');
  skipAs('都不要','card');focusR();
 }
 function showRule(){
- openR('過幕獎勵：改規則的遺物','每過一幕，可以從三件裡挑一件。這種遺物不是加數字，而是改掉一條規則，整趟都有效，要配合你的打法挑。','選一件帶走。');
+ openR('過幕獎勵：改規則的遺物','過一幕，三件挑一件。每件改掉一條規矩，整趟有效。','選一件帶走。');
  $('ropts').innerHTML=run.offer.rule.map(r=>`<div class="opt rel"><h4>${QM.RELICS[r].name}</h4><p>${esc(QM.RELICS[r].txt)}</p><button class="btn pri" data-rule="${r}">拿${QM.RELICS[r].name}</button></div>`).join('');
  skipAs('都不要','rule');focusR();
 }
@@ -1552,7 +1553,7 @@ function setLine(){
  return s?`你已經${QM.SETS[s].name}：${QM.SETS[s].txt}。`:`目前收了：爆發 ${n.b}、暗算 ${n.t}、控場 ${n.c}、陷阱 ${n.m}、吹牛 ${n.g}、加碼 ${n.k} 張，同一路滿 3 張成套。`;
 }
 function showStart(){
- openR('出發前','先挑一張牌帶上路。每場你的牌和對手的牌洗成一疊，雙方都從這疊抽：你打出用「你用」那面，他抽到就用朱紅的「敵用」那面打你。','選一張加進牌組。按牌下的「看敵用面」翻過來，看清楚他抽到時會怎樣。');
+ openR('出發前','上路前先挑一張。每場你的牌和他的洗成一疊，兩邊都抽。你打出用金框那面；他抽到，用朱紅那面打你。','挑一張帶走。翻到背面，看他抽到時怎麼打你。');
  $('ropts').innerHTML=run.offer.cards.map(k=>`<div class="opt">${bigCard(k)}<button class="btn pri" data-pick="${k}">拿${D[k].name}</button></div>`).join('');
  skipAs('都不要','start');focusR();
 }
@@ -1563,11 +1564,11 @@ const xOf=(r,c)=>run.map[r].length===1?50:[17,50,83][c];
 const ROWH=86,TOP=44;
 function nodeDesc(r,c){const n=run.map[r][c];
  const A=run.act||1;
- if(n.t==='fight')return A===1&&r===0?'第一場牌局：對扒手，他血比較少，先熟悉喊牌、蓋牌和加碼。':A===2?`打一場牌局，對手是風將、謠將或反將之一，各讀你一件事。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。`:A===3?`打一場牌局，對手是脫將、除將或火將之一，各讀你兩件事，各有怪招。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。`:`打一場牌局，對手是${r>=4?'藥師或老千（比較硬）':'扒手或打手'}。贏了拿 ${r>=4?C.winB:C.winA} 兩銀子和一張新牌。會掉血。`;
- if(n.t==='elite')return`正將坐鎮，生命 ${Math.round(QM.FOE.zheng.hp*((QM.CFG.hpMulA[3]||[])[r]||1)*(QD.CFG.eHp||1))}。他先說真話養信用，等你照他喊的剋他兩次就收網。三條路都得過他這關。`;
- if(n.t==='tea')return`付 ${C.teaCost} 兩茶錢歇腳回 ${C.teaHeal} 生命，或免費挑一張牌升級（二選一）。不用打。`;
- if(n.t==='pawn')return`花銀兩買牌、買遺物，或丟掉一張不想要的牌。你現在有 ${run.silver} 兩。`;
- if(n.t==='rumor')return'會遇到一件江湖上的事，有好處也有代價，你自己選怎麼應對。不用打。';
+ if(n.t==='fight')return A===1&&r===0?'第一場對扒手。他血少，老掌櫃在旁邊看著。':A===2?`風將、謠將或反將坐這桌，各盯著你一件事。贏：拿 ${r>=4?C.winB:C.winA} 兩和一張新牌。`:A===3?`脫將、除將或火將坐這桌，各盯著你兩件事，手上都有怪招。贏：拿 ${r>=4?C.winB:C.winA} 兩和一張新牌。`:`${r>=4?'藥師或老千坐這桌，手比較硬':'扒手或打手坐這桌'}。贏：拿 ${r>=4?C.winB:C.winA} 兩和一張新牌。輸了掉血。`;
+ if(n.t==='elite')return`正將坐鎮，生命 ${Math.round(QM.FOE.zheng.hp*((QM.CFG.hpMulA[3]||[])[r]||1)*(QD.CFG.eHp||1))}。他先句句說真話，等你照著他的話剋他兩次，就翻臉收網。三條路都得過他這關。`;
+ if(n.t==='tea')return`二選一：付 ${C.teaCost} 兩歇腳，回 ${C.teaHeal} 生命；或免費升級一張牌。不用打牌。`;
+ if(n.t==='pawn')return`買牌、買遺物，或花錢丟掉一張牌。你身上 ${run.silver} 兩。`;
+ if(n.t==='rumor')return'一件江湖上的事，有甜頭也有代價。不用打牌。';
  const bk=A===1?'boss':A===2?'ti':'ying',bm=(A>1?QM.CFG.hpMulA[A]:QM.CFG.hpMul)[r]||1;
  return`${QM.FOE[bk].name}（王），生命 ${Math.round(QM.FOE[bk].hp*bm*(QD.CFG.eHp||1))}。${A<3?`打贏就進第 ${A+1} 幕「${ACTN[A+1]}」，過幕會先休整。`:'他拿你牌組的複本跟你打。打贏就通關。'}`;}
 function mapStat(){const w=run.wind,dots=Array.from({length:C.windMax},(_,i)=>`<i class="${i<w?'on':''}"></i>`).join('')+` 風聲 <b>${w}／${C.windMax}</b>`;
@@ -1586,7 +1587,7 @@ function renderMap(){
   nodes+=`<button class="${cls}" style="left:${xOf(r,c)}%;top:${y}px" ${can?`data-node="${c}"`:'disabled'} aria-label="第 ${r+1} 站：${n.t==='boss'?'這一幕的王':QM.NODE[n.t]}${can?'，可以走':''}${cur?'，你在這裡':''}"><span class="ic" aria-hidden="true">${ICON[n.t]}</span>${cur?'<span class="here">你在這</span>':''}</button>`;
  }));
  $('mstat').innerHTML=mapStat();$('mtitle').textContent=`第${'一二三'[(run.act||1)-1]}幕・${ACTN[run.act||1]}・往${ACTBOSS[run.act||1]}去`;
- $('mtip').textContent=run.row<0?`第 ${run.act||1} 幕「${ACTN[run.act||1]}」：從最上面出發，一路往下走到${ACTBOSS[run.act||1]}。每次只能走到跟你相連、有金框的那幾站。`:`第 ${run.row+1} 站走完了。選下一站：有金框的方印可以點，點了會先告訴你那是什麼。`;
+ $('mtip').textContent=run.row<0?`第 ${run.act||1} 幕「${ACTN[run.act||1]}」：從最上面往下走，盡頭是${ACTBOSS[run.act||1]}。只能走到相連、有金框的那幾站。`:`第 ${run.row+1} 站走完了。點有金框的方印，先看看那站是什麼。`;
  $('mapbox').style.height=H+'px';{const lg=$('mapv').querySelector('.lg.t-elite');if(lg)lg.style.display=(run.act||1)<3?'none':''}
  $('mapbox').innerHTML=`<svg class="mlines" width="100%" height="${H}" aria-hidden="true">${lines}</svg>${nodes}`;
  const nr=run.row+1;
@@ -1614,10 +1615,10 @@ function goNode(c){
 }
 // ---------- stations ----------
 function showFoe(){
- const F=QD.FOE[run.foe],hp=Math.round((run.foeHp||F.hp)*(run.row===0&&(run.act||1)===1?1:(QD.CFG.eHp||1)));
+ const F=QD.FOE[run.foe],tut1=run.row===0&&(run.act||1)===1,hp=run.coach&&tut1&&!run.practice&&!run.daily?QD.CFG.coachHp:Math.round((run.foeHp||F.hp)*(tut1?1:(QD.CFG.eHp||1)));
  openR(`第 ${run.act||1} 幕第 ${run.row+1} 站：${run.map[run.row][run.col].t==='elite'?'正將':run.map[run.row][run.col].t==='boss'?'這一幕的王':'牌局'}`,`你的生命 ${run.hp}／${run.max}。`,'');
  const pf=PORT.has(run.foe);
- $('ropts').innerHTML=`<div class="opt rel wide${pf?' hasp':''}">${pf?`<div class="porf">${por(run.foe)}</div><div class="ft">`:''}<h4>${F.name}${F.boss?'（王）':''}</h4><p>生命 ${hp}。${esc(F.habit)}${esc(F.shoutHabit)}</p>${F.read?`<p>${readLine(F)}他讀到的東西，牌局細節的紀錄裡你也看得到。</p>`:''}<p>${habPool(F)}</p><p>${F.shadow?'他沒有自己的牌：拿你整副牌組的複本洗進牌堆，用你用那面打你。':`他會把這 ${F.cards.length} 張牌洗進牌堆：${F.cards.map(k=>`${D[k].name}（${CC[D[k].c]}）`).join('、')}。`}</p>${run.row===0&&(run.act||1)===1?'<p>第一場是教學局：他血比較少。每回合照著畫面上的提示做就好。按住一張牌左右拖，可以翻面看敵用。</p>':''}<button class="btn pri" data-go="1">開打</button>${pf?'</div>':''}</div>`;
+ $('ropts').innerHTML=`<div class="opt rel wide${pf?' hasp':''}">${pf?`<div class="porf">${por(run.foe)}</div><div class="ft">`:''}<h4>${F.name}${F.boss?'（王）':''}</h4><p>生命 ${hp}。${esc(F.habit)}${esc(F.shoutHabit)}</p>${F.read?`<p>${readLine(F)}他讀到的東西，牌局細節的紀錄裡你也看得到。</p>`:''}<p>${habPool(F,tut1)}</p><p>${F.shadow?'他沒有自己的牌：拿你整副牌組的複本洗進牌堆，用你用那面打你。':`他會把這 ${F.cards.length} 張牌洗進牌堆：${F.cards.map(k=>`${D[k].name}（${CC[D[k].c]}）`).join('、')}。`}</p>${run.row===0&&(run.act||1)===1?'<p>第一場是教學局，他血少，老掌櫃會一步步帶你。按住一張牌左右拖，看它的朱紅那面。</p>':''}<button class="btn pri" data-go="1">開打</button>${pf?'</div>':''}</div>`;
  $('rskip').hidden=true;focusR();
 }
 function showTea(){
@@ -1653,13 +1654,13 @@ function showRumor(){
  openR(`江湖傳聞：${E.title}`,E.text,`生命 ${run.hp}／${run.max}・銀兩 ${run.silver}・風聲 ${run.wind}／${C.windMax}`);
  $('ropts').className='elist';
  const full=(o)=>/買傷藥/.test(o.label)&&run.hp>=run.max;
- $('ropts').innerHTML=E.opts.map((o,j)=>{const ok=o.can(run)&&!full(o);return`<button class="btn eopt" data-a="ev" data-j="${j}" ${ok?'':'disabled'}>${esc(o.label)}${ok?'':`<small>${full(o)?'生命是滿的，不用買':'現在做不到'}</small>`}</button>`}).join('');
+ $('ropts').innerHTML=E.opts.map((o,j)=>{const ok=o.can(run)&&!full(o);return`<button class="btn eopt" data-a="ev" data-j="${j}" ${ok?'':'disabled'}>${esc(o.label.split('｜')[0])}${o.label.includes('｜')?`<small>${esc(o.label.split('｜')[1])}</small>`:''}${ok?'':`<small>${full(o)?'生命是滿的，不用買':'現在做不到'}</small>`}</button>`}).join('');
  $('rskip').hidden=true;focusR();
 }
 function showHero(){
- openR('選一位主角',`四個人來千門的理由不同，手法也不同。這一趟用誰？（輩分：${hubRank}・${QM.RANKS[hubRank].name}）`,'每位主角都打同一條路、同樣的對手，差在下面這一條本事。');
+ openR('選一位主角',`四個人都坐過天仙局那張桌子。這一趟，誰上路？（輩分：${hubRank}・${QM.RANKS[hubRank].name}）`,'路和對手都一樣，差在各人那一手本事。');
  $('runbar').innerHTML='';
- $('ropts').innerHTML=Object.entries(QM.HEROES).map(([k,h])=>`<div class="opt rel"><div class="porf">${por(k)}</div><h4>${h.name}<small>（${esc(h.tag)}）</small></h4><p>${esc(h.txt)}</p><button class="btn pri" data-hero="${k}">用${h.name}</button>${svLoad().alt[k]?`<p class="mute">第二套起手「${QM.ALT[k].name}」：${esc(QM.ALT[k].txt)}</p><button class="btn" data-hero="${k}" data-alt="1">用${h.name}・${QM.ALT[k].name}</button>`:''}</div>`).join('');
+ $('ropts').innerHTML=Object.entries(QM.HEROES).map(([k,h])=>`<div class="opt rel"><div class="porf">${por(k)}</div><h4>${h.name}<small>（${esc(h.tag)}）</small></h4>${h.say?`<p class="say">${esc(h.say)}</p>`:''}<p>${esc(h.txt)}</p><button class="btn pri" data-hero="${k}">用${h.name}</button>${svLoad().alt[k]?`<p class="mute">第二套起手「${QM.ALT[k].name}」：${esc(QM.ALT[k].txt)}</p><button class="btn" data-hero="${k}" data-alt="1">用${h.name}・${QM.ALT[k].name}</button>`:''}</div>`).join('');
  $('rskip').hidden=true;focusR();
 }
 let pend=null;
@@ -1761,18 +1762,18 @@ const MASTER={
  tie:'「帳算得再清，也得敢押。提將讀的就是你什麼時候加碼，那就讓他讀，押給他看。」',
  qi:'「說不出口的，就用刀說。風聲越大，刀越快，但別讓火將先找上你。」'
 };
-const KEEPER=['「銅錢是千門的老規矩：一枚換一句話，十枚換一手。」','「這張牌是從總壇流出來的，你拿去，別說是我給的。」','「遺物沒有好壞，只有合不合手。」'];
+const KEEPER=['「銅錢是千門的老規矩：一枚換一句話，十枚換一手。」','「這張牌是從總壇流出來的，你拿去，別說是我給的。」','「遺物沒有好壞，只有合不合手。」','「銅錢給我，貨我放出去。碰不碰得上，看你的路。」'];
 const AFU=['「大哥，我在碼頭偷聽到的，不收錢，請我吃個包子就好。」','「這消息是我從賭坊後門的狗洞聽來的，八成準。」','「你上次沒死，我就知道你會再來問我。」'];
 const PRF=['pa','da','yao','lao','boss','feng','yaoj','fan','ti','tuo','chu','huo','zheng','ying'];
 let prFoe='pa',prHab='',prHero='shen',prShow=true;
 function unlName(k){const u=QM.UNL[k];return u.t==='card'?D[k].name:QM.RELICS[k].name}
 function unlTxt(k){const u=QM.UNL[k];return u.t==='card'?`${RN[QM.TAG[k]]}路的${CC[D[k].c]}牌。你用：${D[k].you}；敵用：${D[k].foe}`:(u.t==='rule'?'改規則的遺物，過幕時可能出現：':'遺物，當鋪和事件可能出現：')+QM.RELICS[k].txt}
 function shopHtml(S){const ks=Object.keys(QM.UNL);const left=ks.filter(k=>!S.unl.includes(k));
- return`<p>${esc(KEEPER[S.unl.length%KEEPER.length])}老掌櫃收銅錢，把新的牌和遺物放進江湖：買了不會直接給你，而是以後的獎勵、當鋪和事件裡會出現。你有 <b>${S.coins}</b> 枚銅錢，已經解開 ${S.unl.length}／${ks.length} 樣。</p>${left.length?`<ul class="unl">${left.map(k=>`<li><b>${unlName(k)}</b>：${esc(unlTxt(k))}<button class="btn sm" data-unl="${k}"${S.coins<QM.UNL[k].p?' disabled':''}>${QM.UNL[k].p} 枚解開</button></li>`).join('')}</ul>`:'<p>老掌櫃的東西都給你了。</p>'}${S.unl.length?`<p class="mute">已經放進江湖：${S.unl.map(unlName).join('、')}。</p>`:''}`}
-function masterHtml(S){return`<p>師父從不露面，只托人捎信。用某位主角打倒提將（第二幕的王），師父就教那個人第二套起手牌，出發時可以選。</p><ul class="unl">${Object.keys(QM.HEROES).map(h=>`<li><b>${QM.HEROES[h].name}・${QM.ALT[h].name}</b>：${S.alt[h]?esc(QM.ALT[h].txt):`還沒解開。用${QM.HEROES[h].name}打倒提將。`}</li>`).join('')}</ul>`}
-function afuHtml(S){const a=S.afu;return`<p>${esc(AFU[S.afuN%AFU.length])}阿福打聽到你下一趟（不算今日牌局）的事：第二幕第一場八將是<b>${QD.FOE[a.f2].name}</b>，第三幕第一場八將是<b>${QD.FOE[a.f3].name}</b>，第一次碰到江湖傳聞會是「${QM.EVENTS[a.ev].title}」。</p>`}
+ return`<p>老掌櫃：${esc(KEEPER[S.unl.length%KEEPER.length])}<small>買下的牌和遺物不直接給你，之後會在獎勵、當鋪和江湖傳聞裡出現。</small>你有 <b>${S.coins}</b> 枚銅錢，已經解開 ${S.unl.length}／${ks.length} 樣。</p>${left.length?`<ul class="unl">${left.map(k=>`<li><b>${unlName(k)}</b>：${esc(unlTxt(k))}<button class="btn sm" data-unl="${k}"${S.coins<QM.UNL[k].p?' disabled':''}>${QM.UNL[k].p} 枚解開</button></li>`).join('')}</ul>`:'<p>老掌櫃的東西都給你了。</p>'}${S.unl.length?`<p class="mute">已經放進江湖：${S.unl.map(unlName).join('、')}。</p>`:''}`}
+function masterHtml(S){return`<p>師父從不露面，只托人捎信。<small>用某位主角打倒提將（第二幕的王）：師父教他第二套起手牌，出發時可選。</small></p><ul class="unl">${Object.keys(QM.HEROES).map(h=>`<li><b>${QM.HEROES[h].name}・${QM.ALT[h].name}</b>：${S.alt[h]?esc(QM.ALT[h].txt):`還沒解開。用${QM.HEROES[h].name}打倒提將。`}</li>`).join('')}</ul>`}
+function afuHtml(S){const a=S.afu;return`<p>阿福：${esc(AFU[S.afuN%AFU.length])}<br>他壓低聲音：下一趟，第二幕頭一個八將是<b>${QD.FOE[a.f2].name}</b>，第三幕頭一個是<b>${QD.FOE[a.f3].name}</b>，頭一件江湖傳聞是「${QM.EVENTS[a.ev].title}」。</p>`}
 function pracInner(){const F=QD.FOE[prFoe];const hb=F.pool.map(h=>`<button class="btn sm${prHab===h?' pri':''}" data-phab="${h}" aria-pressed="${prHab===h}">${esc(QD.HAB[h].n)}</button>`).join('');
- return`<p>不算輩分、不存檔、不拿銅錢。挑一位對手和一種習慣，用主角原本的起手牌專心練讀牌。打完會告訴你剋到幾手、被剋幾手。</p>
+ return`<p>角落那張空桌，專門練讀牌。挑一位對手和一種習慣，用原本的起手牌打。<small>不算輩分、不存檔、不拿銅錢。</small></p>
 <p class="sect">對手</p><div class="rks">${PRF.map(k=>`<button class="btn sm${prFoe===k?' pri':''}" data-pfoe="${k}" aria-pressed="${prFoe===k}">${QD.FOE[k].name}</button>`).join('')}</div>
 <p class="sect">他這場用哪一種習慣</p><div class="rks"><button class="btn sm${!prHab?' pri':''}" data-phab="" aria-pressed="${!prHab}">隨機（半血時會換，跟正式一樣）</button>${hb}</div>
 <p class="sect">你用誰</p><div class="rks">${Object.keys(QM.HEROES).map(h=>`<button class="btn sm${prHero===h?' pri':''}" data-phero="${h}" aria-pressed="${prHero===h}">${QM.HEROES[h].name}</button>`).join('')}</div>
@@ -1788,14 +1789,14 @@ function heroWon(h){const S=svLoad();return Object.keys(S.wins[h]||{}).length>0}
 function allHeroesWon(){return Object.keys(QM.HEROES).every(heroWon)}
 function showHub(){
  document.body.dataset.act='0';const S=svLoad();run=null;QM.unseed();QM.setUnlocks(S.unl);if(!S.afu){S.afu=QM.afuRoll();svSave()}
- openR('破茶寮','城外的破茶寮，是你們這些被趕出千門的人落腳的地方。櫃台前那張桌子是出發的地方；老掌櫃在櫃台後，琴師在角落撥弦，阿福蹲在門口。點一個角落走過去。','');
+ openR('破茶寮','城外破茶寮，收留被趕出千門的人。老掌櫃在櫃台後撥算盤，琴師在角落調弦，阿福蹲在門口啃包子。','');
  $('runbar').innerHTML='';
  const today=QM.dailySeed(),dh=QM.dailyHero(today),db=S.daily[today];
  const fr=Object.keys(FRAG).filter(k=>k==='start'||S.frags.includes(k));
  const ranks=[];for(let i=1;i<=10;i++)ranks.push(`<button class="btn${i===hubRank?' pri':''}" data-rank="${i}"${i>S.maxRank?' disabled':''} aria-pressed="${i===hubRank}">${i}・${QM.RANKS[i].name}</button>`);
  $('ropts').className='hub';
  const nd=Object.keys(QM.UNL).filter(k=>!S.unl.includes(k)).length;
- $('ropts').innerHTML=`<section class="hubs big"><h4>出發</h4><div class="hubp">${Object.keys(QM.HEROES).map(h=>`<figure>${por(h)}<figcaption>${QM.HEROES[h].name}<small>${heroWon(h)?'通關過':'還沒通關'}</small></figcaption></figure>`).join('')}</div><p>選輩分，再選主角。每一級都包含前面幾級的規則；用任一位主角通關，就解開下一級。</p><div class="rks">${ranks.join('')}</div><p class="mute">${hubRank}・${QM.RANKS[hubRank].name}：${esc(QM.RANKS[hubRank].txt)}${hubRank>1?'（另含前面各級）':''}</p><button class="btn pri" data-hub="go">用這個輩分出發</button><p class="mute">${S.tutDone?'新手教學已經打過。':'第一場會一步一步教你打三手，會玩的人可以跳過。'}</p>${S.tutDone?'<button class="btn" data-hub="retut">下一趟重看新手教學</button>':''}</section>
+ $('ropts').innerHTML=`<section class="hubs big"><h4>出發</h4><div class="hubp">${Object.keys(QM.HEROES).map(h=>`<figure>${por(h)}<figcaption>${QM.HEROES[h].name}<small>${heroWon(h)?'通關過':'還沒通關'}</small></figcaption></figure>`).join('')}</div><p>先選輩分，再選主角。每一級含前面各級的規矩。任一位主角通關：解開下一級。</p><div class="rks">${ranks.join('')}</div><p class="mute">${hubRank}・${QM.RANKS[hubRank].name}：${esc(QM.RANKS[hubRank].txt)}${hubRank>1?'（另含前面各級）':''}</p><button class="btn pri" data-hub="go">用這個輩分出發</button><p class="mute">${S.tutDone?'新手教學已經打過。':'第一場會一步一步教你打三手，會玩的人可以跳過。'}</p>${S.tutDone?'<button class="btn" data-hub="retut">下一趟重看新手教學</button>':''}</section>
 <details class="hubs"><summary>今日牌局<small>${QM.HEROES[dh].name}・${db?'今天打過了':'今天還沒打'}</small></summary><p>每天一局，所有人同一位主角（今天是${QM.HEROES[dh].name}）、同一張三幕地圖、同一副開局牌，用外門難度。${db?`你今天最好的成績：${esc(db)}。`:'今天還沒打過。'}</p><button class="btn" data-hub="daily">打今日牌局</button></details>
 <details class="hubs"><summary>練習桌<small>角落那張空桌</small></summary><div id="prac">${pracInner()}</div></details>
 <details class="hubs"><summary>老掌櫃<small>你有 ${S.coins} 枚銅錢${nd?`・還有 ${nd} 樣可以解開`:''}</small></summary><div id="keeper">${shopHtml(S)}</div></details>
@@ -1833,9 +1834,9 @@ function prevSum(){const L=S.last,ca=L.a?CC[L.a]:'',cb=L.b?CC[L.b]:'',na=L.p&&L.
  return{r:S.round,html:`<b class="pl">上一手</b><span>${esc(v)}</span><span class="pn">${h('e')}${h('p')}</span>`}}
 function propBtn(cls,tip,inner){return`<button type="button" class="prop ${cls}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${inner}</button>`}
 function props(s){const X=S._anim?S._pre:S,am=(X.amb||S.amb)[s],ga=(X.gall||S.gall)[s],ch=(X.chip||S.chip)[s],o=[],bad=s==='e'?' bad':'';
- if(am){const per=QD.CFG.amb+(s==='p'&&S.set==='m'?QD.CFG.setM:0);o.push(propBtn('amb'+bad,s==='p'?`你的埋伏 ${am} 個：他出「守」就全踩中，受 ${am*per}；他出「攻」會拆掉 1 個`:`他的埋伏 ${am} 個：你出「守」就全踩中，受 ${am*per}；你出「攻」能拆掉 1 個`,`${'<i></i>'.repeat(am)}<span class="cnt">${am}</span><small>埋伏</small>`))}
- if(ga&&(s==='p'||inFight(['xu','kong']))){const M=QD.CFG.gallMax;o.push(propBtn('cup'+bad,s==='p'?`你的底氣 ${ga}／${M}：空城計可打 ${ga*QD.CFG.kongMul}；虛張吹牛成功多打 ${ga*2}`:`他的底氣 ${ga}／${M}：他抽到空城計就能打你 ${ga*QD.CFG.kongMul}`,`<img src="img/cup.webp" alt=""><span class="cnt">${ga}</span><small>底氣</small>`))}
- if(ch&&(s==='p'||inFight(['suo']))){const M=QD.CFG.chipMax;o.push(propBtn('chips'+bad,s==='p'?`你的籌碼 ${ch}／${M}：梭哈押中可多打 ${ch*3}；1 個可抵一次千術的風聲 +1`:`他的籌碼 ${ch}／${M}：他拿梭哈加碼又剋到你，就多打你 ${ch*3}`,`<img src="img/coins.webp" alt=""><span class="cnt">${ch}</span><small>籌碼</small>`))}
+ if(am){const per=QD.CFG.amb+(s==='p'&&S.set==='m'?QD.CFG.setM:0);o.push(propBtn('amb'+bad,s==='p'?`你的埋伏 ${am} 個。他出守：全踩中，受 ${am*per}。他出攻：拆掉 1 個`:`他的埋伏 ${am} 個。你出守：全踩中，受 ${am*per}。你出攻：拆掉 1 個`,`${'<i></i>'.repeat(am)}<span class="cnt">${am}</span><small>埋伏</small>`))}
+ if(ga&&(s==='p'||inFight(['xu','kong']))){const M=QD.CFG.gallMax;o.push(propBtn('cup'+bad,s==='p'?`你的底氣 ${ga}／${M}。空城計：打 ${ga*QD.CFG.kongMul}。虛張吹牛成功：多打 ${ga*2}`:`他的底氣 ${ga}／${M}。他打出空城計：打你 ${ga*QD.CFG.kongMul}`,`<img src="img/cup.webp" alt=""><span class="cnt">${ga}</span><small>底氣</small>`))}
+ if(ch&&(s==='p'||inFight(['suo']))){const M=QD.CFG.chipMax;o.push(propBtn('chips'+bad,s==='p'?`你的籌碼 ${ch}／${M}。梭哈押中：多打 ${ch*3}。1 個抵一次千術的風聲 +1`:`他的籌碼 ${ch}／${M}。他梭哈加碼又剋到你：多打你 ${ch*3}`,`<img src="img/coins.webp" alt=""><span class="cnt">${ch}</span><small>籌碼</small>`))}
  return o.join('')}
 const inFight=ks=>[...S.draw,...S.hand.p,...S.hand.e,...S.disc,S.cover.p,S.cover.e].some(c=>c&&ks.includes(c.k));
 function hpbar(s){const X=S._anim?S._pre:S,h=X.hp[s],m=S.max[s],po=X.po[s];
@@ -1865,7 +1866,7 @@ function fxLines(L){
  const sec=[['埋伏',L.amb],['喊牌',L.sh],['籌碼',L.ch]].filter(([,x])=>x&&x.length).map(([k,x])=>`<span><b>${k}</b>${nb(esc(x.join('；')))}</span>`).join('');
  return`<p class="fx fxg"><b>你的牌</b>${g?nb(g):'沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r?nb(r):'沒打到你'}</p>`+(sec?`<p class="fx fx2">${sec}</p>`:'');
 }
-function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他想溜：再撐 ${S.esc} 回合沒打倒他，他就帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`你升了風聲，他記著：之後 ${S.huoQ} 手一定出「攻」並加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他用的是你牌組的複本，打的都是你的牌（用你用那面）');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
+function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他眼睛往門口瞟：${S.esc} 回合內沒打倒他，他帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`火將盯上你：之後 ${S.huoQ} 手他必出攻，還加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他照著你的牌組打：每張都是你的牌，用你用那面');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
 function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
 function recLine(){const r=QD.eRecord(S);if(!r.last.length)return'他還沒亮過牌。';return`他出過：攻 ${r.n.a}、守 ${r.n.d}、陷 ${r.n.t}；最近三手：${r.last.map(c=>CC[c]).join('、')}（最新在後）`}
 // ---------- v42 新手教學：第一場帶著打三手，每一步只開一個按鈕 ----------
@@ -1875,31 +1876,31 @@ const coNm=c=>{const x=coCards().find(y=>QD.K[y.k].c===c||y.k===c);return x?QD.K
 function coStep(){if(!CO||!S||!S.coach||S._anim)return null;const P=S.phase,r=S.round,qi=run.hero==='qi',TB=QD.CFG.truthBonus;
  if(P==='over')return null;
  if(r===1){
-  if(P==='shout')return{h:'新手教學・第一手：剋制',t:`這一局我帶你打三手。上面是${S.name}手上的暗牌，你只看得到類別。每一手雙方各蓋一張，亮牌時比類別：守剋攻、陷剋守、攻剋陷。剋到他，你的牌照打，他的牌多半落空。這一手先不喊牌：按「${qi?'繼續':'不喊'}」。`,da:['sh-n']};
-  if(P==='cover')return{h:'新手教學・第一手：剋制',t:`${S.name}喊了「攻」。他這場只有一個習慣：出「攻」時很愛加碼，所以這手他多半出攻。守剋攻：點你的「${coNm('d')}」（守），再按「蓋」。`,cat:'d',da:['cover']};
-  if(P==='bet')return{h:'新手教學・第一手：剋制',t:`他加碼了，他以為這手會贏。加碼就是押注：剋到對方效果加倍，被剋要多賠。你還沒看到他的牌，這手先按「不加碼」；第三手再教你什麼時候該加碼。`,da:['bet0']};
-  if(P==='done')return{h:'新手教學・第一手：剋制',t:`你的守剋了他的攻：他的攻沒打到你，他又加了碼，所以多賠。上面「你的牌」「他的牌」兩行寫著這手誰受了多少。按「下一回合」。`,da:['next']};
+  if(P==='shout')return{h:'新手教學・第一手：剋制',t:`我帶你打三手。上面是${S.name}的暗牌，只露類別。兩邊各蓋一張，亮牌比類別：守剋攻、陷剋守、攻剋陷。剋到他，你的牌照打，他那張多半白出。這手先別開口。`,da:['sh-n']};
+  if(P==='cover')return{h:'新手教學・第一手：剋制',t:`他喊攻。這人只有一個毛病：出攻就愛加碼，這手多半是攻。守剋攻。`,do:`點你的「${coNm('d')}」（守），再按「蓋」。`,cat:'d',da:['cover']};
+  if(P==='bet')return{h:'新手教學・第一手：剋制',t:`他加碼了，以為這手穩贏。加碼就是押注：剋到對方，效果加倍；被剋，多賠。你還沒看到他的牌，先忍著，第三手再教你押。`,da:['bet0']};
+  if(P==='done')return{h:'新手教學・第一手：剋制',t:`守剋攻：他那拳落空，又加了碼，賠得更多。誰掉了多少，牌底下寫著。`,da:['next']};
  }
  if(r===2){
-  if(P==='shout')return qi?{h:'新手教學・第二手：喊牌',t:'別的主角蓋牌前可以喊一個類別，說真話或吹牛。阿七不能喊，對手也讀不到他。按「繼續」。',da:['sh-n']}:{h:'新手教學・第二手：喊牌',t:`蓋牌前雙方同時喊一個類別，可以說真話，也可以吹牛。說真話又沒被剋，多打 ${TB}；吹牛又沒剋到他，風聲 +1。這手你要出「陷」，就照實喊：按「喊「陷」」。`,da:['sh-t']};
-  if(P==='cover')return{h:'新手教學・第二手：喊牌',t:`${S.name}喊了「守」，他這場多半說真話。陷剋守：點你的「${coNm('t')}」（陷），再按「蓋」。`,cat:'t',da:['cover']};
-  if(P==='bet')return{h:'新手教學・第二手：喊牌',t:'他沒加碼。這手也先按「不加碼」。',da:['bet0']};
-  if(P==='done')return{h:'新手教學・第二手：喊牌',t:qi?'陷剋守，又剋到他了。按「下一回合」。':`你說了真話又剋到他，多打了 ${TB}。對手會記你說真話幾次：越信你，越會照你喊的去剋你，所以真話和吹牛要混著用。按「下一回合」。`,da:['next']};
+  if(P==='shout')return qi?{h:'新手教學・第二手：喊牌',t:'別人蓋牌前能喊一個類別，真話假話隨他。阿七喊不了，對手也讀不到你。',da:['sh-n']}:{h:'新手教學・第二手：喊牌',t:`蓋牌前兩邊同時喊一個類別，真假隨你。說真話又沒被剋：多打 ${TB}。吹牛又沒剋到他：風聲 +1。這手你出陷，就照實喊。`,da:['sh-t']};
+  if(P==='cover')return{h:'新手教學・第二手：喊牌',t:`他喊守。這人喊牌多半老實。陷剋守。`,do:`點你的「${coNm('t')}」（陷），再按「蓋」。`,cat:'t',da:['cover']};
+  if(P==='bet')return{h:'新手教學・第二手：喊牌',t:'他沒加碼。你也先別押。',da:['bet0']};
+  if(P==='done')return{h:'新手教學・第二手：喊牌',t:qi?'陷剋守，又剋到他了。':`說真話又剋到他，多打了 ${TB}。他會記你老實幾次：越信你，越照你喊的來剋你。真話假話，要摻著說。`,da:['next']};
  }
  if(r===3){
-  if(P==='shout')return{h:'新手教學・第三手：千術',t:`這手先不喊：按「${qi?'繼續':'不喊'}」。`,da:['sh-n']};
-  if(P==='cover'&&!S.eCommitted)return{h:'新手教學・第三手：千術',t:`${S.name}喊了「攻」，可是喊牌可能是吹牛。你手上的「${coNm('kan')}」是千術：千術不能蓋，要在蓋牌前用，每手只能用一次，用一次風聲 +1。點「${coNm('kan')}」，再按「用千術」，他會先把牌蓋下，讓你看到類別。`,cat:'kan',da:['trick']};
-  if(P==='cover'&&!CO.ack)return{h:'新手教學・最後一課：風聲',t:`你剛用了千術，上面的燈籠亮了：風聲 ${S.wind}／${QD.CFG.windMax}。用千術、吹牛沒剋到他，風聲都會 +1；滿 ${QD.CFG.windMax}，火將出手打你 ${QD.CFG.windDmg} 生命，風聲再歸零。所以千術和吹牛別用太兇。`,ack:1,wind:1};
-  if(P==='cover'){const ec=S.cover.e&&S.cover.e.k?QD.K[S.cover.e.k].c:null;if(!ec)return null;const need=QD.counter(ec);return{h:'新手教學・第三手：千術',t:`看破了：他蓋的是「${CC[ec]}」${ec!=='a'?'，剛才喊「攻」是吹牛':''}。${CC[need]}剋${CC[ec]}：點你的「${coNm(need)}」（${CC[need]}），再按「蓋」。`,cat:need,da:['cover']}}
-  if(P==='bet')return{h:'新手教學・第三手：千術',t:'你已經看到他的牌，這手穩贏：按「加碼」，你的牌效果加倍。沒把握時加碼，被剋就要多賠。',da:['bet1']};
-  if(P==='done')return{h:'新手教學・打完了',t:'剋制、喊牌、千術、風聲都教完了。之後的對手各有好幾種習慣，喊牌真真假假，要從牌路讀他。按「下一回合」，自己把這場打完。',da:['next'],last:1};
+  if(P==='shout')return{h:'新手教學・第三手：千術',t:`這手先別開口。`,da:['sh-n']};
+  if(P==='cover'&&!S.eCommitted)return{h:'新手教學・第三手：千術',t:`他喊攻，誰知道真假。你袖裡那張「${coNm('kan')}」是千術：不能蓋，蓋牌前用，一手一次，用了風聲 +1。用了，他得先把牌蓋下，你看得到類別。`,do:`點「${coNm('kan')}」，再按「用千術」。`,cat:'kan',da:['trick']};
+  if(P==='cover'&&!CO.ack)return{h:'新手教學・最後一課：風聲',t:`看見燈籠亮了沒？風聲 ${S.wind}／${QD.CFG.windMax}。用千術、吹牛沒剋到他，風聲都 +1。滿 ${QD.CFG.windMax}，火將出手打你 ${QD.CFG.windDmg}，風聲歸零。千術和吹牛，別用太兇。`,ack:1,wind:1};
+  if(P==='cover'){const ec=S.cover.e&&S.cover.e.k?QD.K[S.cover.e.k].c:null;if(!ec)return null;const need=QD.counter(ec);return{h:'新手教學・第三手：千術',t:`他蓋的是${CC[ec]}${ec!=='a'?'，剛才喊攻是吹牛':''}。${CC[need]}剋${CC[ec]}。`,do:`點你的「${coNm(need)}」（${CC[need]}），再按「蓋」。`,cat:need,da:['cover']}}
+  if(P==='bet')return{h:'新手教學・第三手：千術',t:'他的牌你都看到了，這手穩。押下去，你的牌效果加倍。沒把握時押，被剋就多賠。',da:['bet1']};
+  if(P==='done')return{h:'新手教學・打完了',t:'剋制、喊牌、千術、風聲，都教了。往後的人路數多，喊牌真真假假，得從牌路讀他。剩下的，你自己打完。',da:['next'],last:1};
  }
  return null}
 function coOk(i){const cs=coStep();if(!cs)return true;if(!cs.cat)return false;const c=S.hand.p[i];return!!c&&(cs.cat==='kan'?QD.K[c.k].c==='s'&&c.k==='kan':QD.K[c.k].c===cs.cat)}
 function coachEnd(){if(!CO)return;CO=null;if(S)S.coach=0;const V=svLoad();if(!V.tutDone){V.tutDone=1;svSave()}}
 function coApply(){const cs=coStep(),box=$('bcoach');$('blant').classList.toggle('coh',!!(cs&&cs.wind));
  if(!cs){box.hidden=true;box.innerHTML='';$('bph').classList.remove('cocv');return}
- box.hidden=false;box.innerHTML=`<b>${cs.h}</b><p>${esc(cs.t)}</p><div class="cob">${cs.ack?'<button class="btn pri" data-co="ack">知道了</button>':''}${cs.last?'':'<button class="btn lnk" data-co="skip">我會玩，跳過教學</button>'}</div>`;
+ box.hidden=false;box.innerHTML=`<b>${cs.h}</b><p><span class="who">老掌櫃</span>${esc(cs.t)}</p>${cs.do?`<p class="codo">${esc(cs.do)}</p>`:''}<div class="cob">${cs.ack?'<button class="btn pri" data-co="ack">知道了</button>':''}${cs.last?'':'<button class="btn lnk" data-co="skip">我會玩，跳過教學</button>'}</div>`;
  if(cs.ack)$('bacts').innerHTML='';
  $('bacts').querySelectorAll('[data-da]').forEach(b=>{if(!cs.da||!cs.da.includes(b.dataset.da))b.disabled=true});
  $('bacts').querySelectorAll('.keys').forEach(k=>k.remove());
@@ -1954,33 +1955,33 @@ function render(){
  const re=S.rec.e,rp=S.rec.p;$('brec').innerHTML=`${esc(S.name)}喊過 ${re.n} 次，說真話 ${re.t} 次。你喊過 ${rp.n} 次，說真話 ${rp.t} 次。<br>${recLine()}${S.F.tier?myRec():''}`;
  const rem=QD.remaining(S),dn={};S.disc.forEach(c=>{const x=QD.K[c.k];(dn[x.c]=dn[x.c]||[]).push(x.name)});
  const mineN=S.draw.filter(c=>QD.K[c.k].o==='p').length,hisN=S.draw.length-mineN,eUsed=S.hist.length?S.log.filter(l=>l.c==='rev'&&/，你的牌）/.test(l.t)).length:0;
- $('bcount').innerHTML=`<p class="shared"><b>共用牌堆</b>：你的牌和他的 ${S.F.cards.length} 張洗成一疊，雙方都從這裡抽。他抽到你的牌，會用朱紅那面打你。牌堆裡現在 <span class="own-g">你的 ${mineN} 張</span>、<span class="own-r">他的 ${hisN} 張</span>${eUsed?`；這場他已經用你的牌打了 ${eUsed} 次`:''}。</p><b>牌堆還有 ${S.draw.length} 張</b>：${['a','d','t','s'].map(x=>`<span class="cc c-${x}">${CC[x]} ${rem[x]}</span>`).join('')}<details><summary>出過的牌（${S.disc.length}）</summary><p>${['a','d','t','s'].map(x=>dn[x]?`${CC[x]}：${dn[x].join('、')}`:'').filter(Boolean).join('<br>')||'還沒有'}</p></details>`;
+ $('bcount').innerHTML=`<p class="shared"><b>共用牌堆</b>：你的牌和他的 ${S.F.cards.length} 張洗成一疊，兩邊都從這裡抽。他抽到你的牌：用朱紅那面打你。現在 <span class="own-g">你的 ${mineN} 張</span>、<span class="own-r">他的 ${hisN} 張</span>${eUsed?`；這場他已經用你的牌打了 ${eUsed} 次`:''}。</p><b>牌堆還有 ${S.draw.length} 張</b>：${['a','d','t','s'].map(x=>`<span class="cc c-${x}">${CC[x]} ${rem[x]}</span>`).join('')}<details><summary>出過的牌（${S.disc.length}）</summary><p>${['a','d','t','s'].map(x=>dn[x]?`${CC[x]}：${dn[x].join('、')}`:'').filter(Boolean).join('<br>')||'還沒有'}</p></details>`;
  let pr='',acts='';const tut=run.row===0&&(run.act||1)===1&&!coStep();
  if(S._anim){pr='亮牌！（點一下可跳過）'}
  else if(P==='truce'){
-  pr=`${S.name}開口求和：給你 ${QD.CFG.truceSilver} 兩，風聲 −${QD.CFG.truceWind}，這場到此為止。接受就不算贏，沒有新牌；拒絕就照打，他也不會再開口。`;
+  pr=`${S.name}開口求和：給你 ${QD.CFG.truceSilver} 兩，風聲 −${QD.CFG.truceWind}，就此收手。接受不算贏，沒有新牌；拒絕就照打，他不會再開口。`;
   acts=`<button class="btn pri" data-da="truce1">接受求和</button><button class="btn" data-da="truce0">拒絕，繼續打</button>`;
  }else if(P==='shout'){
-  pr=`第 ${S.round} 回合：先喊牌。`+(tut&&S.round===1?'喊一個類別給他聽，可以說真話，也可以吹牛；也可以不喊。雙方同時喊。':'')+(tut&&S.round===1?'（教學：先看他手上三張暗牌的類別，再想你要喊什麼。喊牌只是嘴上說，不用跟你等一下蓋的牌一樣。還有，牌堆是你們共用的，他也可能抽到你的牌來打你，最下面「牌局細節」裡的「共用牌堆」寫著還剩幾張是你的。）':'');
-  if(run.hero==='qi'){pr=`第 ${S.round} 回合：阿七不能喊牌，他也讀不到你喊什麼。`;acts=`<button class="btn pri" data-da="sh-n">繼續</button><p class="mute">${S.wind?`現在風聲 ${S.wind}：這一手剋到他，效果 ×${+(1+S.wind*QD.CFG.qiW).toFixed(2)}`:'現在風聲 0：剋到他沒有加成，風聲越高剋到他效果越大'}。風聲滿 ${C.windMax} 會被火將追打。</p>`}else
-  acts=['a','d','t'].map(x=>`<button class="btn" data-da="sh-${x}">喊「${CC[x]}」</button>`).join('')+`<button class="btn" data-da="sh-n">不喊</button><p class="mute">${tut?`說真話又沒被剋：多打 ${QD.CFG.truthBonus}。吹牛又沒剋到他：風聲 +1。${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'吹牛又剋到他：底氣 +1。':''}他越信你，越會照你喊的去剋你；不信你，就出跟你喊的同一類。`:`說真話沒被剋多打 ${QD.CFG.truthBonus}；吹牛沒剋到他風聲 +1${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'；吹牛剋到他底氣 +1':''}。`}</p>`;
+  pr=`第 ${S.round} 回合：先喊牌。`+(tut&&S.round===1?'喊一個類別給他聽，真話、吹牛、不喊都行。兩邊同時喊。':'')+(tut&&S.round===1?'先看他三張暗牌的類別。喊的是嘴上說的，不必和你蓋的一樣。牌堆兩邊共用，他也會抽到你的牌；「牌局細節」寫著還剩幾張是你的。':'');
+  if(run.hero==='qi'){pr=`第 ${S.round} 回合：阿七不能喊牌，他也讀不到你喊什麼。`;acts=`<button class="btn pri" data-da="sh-n">繼續</button><p class="mute">${S.wind?`現在風聲 ${S.wind}：這一手剋到他，效果 ×${+(1+S.wind*QD.CFG.qiW).toFixed(2)}`:'現在風聲 0：剋到他沒加成，風聲越高越狠'}。風聲滿 ${C.windMax}，火將出手。</p>`}else
+  acts=['a','d','t'].map(x=>`<button class="btn" data-da="sh-${x}">喊「${CC[x]}」</button>`).join('')+`<button class="btn" data-da="sh-n">不喊</button><p class="mute">${tut?`說真話又沒被剋：多打 ${QD.CFG.truthBonus}。吹牛又沒剋到他：風聲 +1。${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'吹牛又剋到他：底氣 +1。':''}他越信你，越照你喊的來剋你；不信你，就跟你喊的出同一類。`:`說真話沒被剋多打 ${QD.CFG.truthBonus}；吹牛沒剋到他風聲 +1${S.gall.p||run.deck.some(k=>QM.TAG[k]==='g')?'；吹牛剋到他底氣 +1':''}。`}</p>`;
  }else if(P==='cover'){
   const sel=dsel!=null?S.hand.p[dsel]:null,sc=sel?QD.K[sel.k].c:null,hasReal=S.hand.p.some(c=>QD.K[c.k].c!=='s');
   const shp=`${S.shout.p?'你喊了「'+CC[S.shout.p]+'」':'你沒喊'}，${esc(S.name)}${S.shout.e?'喊了「'+CC[S.shout.e]+'」':'沒喊'}。`;
-  pr=shp+(S.peek.e?`${S.name}用了千里眼：你蓋什麼他都看得到，他會出剋你的牌。這回合別加碼。`:S.eCommitted?(S.cover.e&&S.cover.e.k?`你看破了：他蓋的是「${CC[QD.K[S.cover.e.k].c]}」，挑一張剋它的蓋下去（${({a:'守',d:'陷',t:'攻'})[QD.K[S.cover.e.k].c]}剋${CC[QD.K[S.cover.e.k].c]}）。`:'你看破了：他手上只有千術，只能空手。隨便蓋一張都不會被剋。'):'猜他會出哪一類，選一張剋他的蓋下去。'+(tut&&S.round<=2?'（守剋攻、陷剋守、攻剋陷。點一張牌選它，再按「蓋」。）':''));
+  pr=shp+(S.peek.e?`${S.name}用了千里眼：你蓋什麼他都看得見，會出剋你的牌。這回合別加碼。`:S.eCommitted?(S.cover.e&&S.cover.e.k?`你看破了：他蓋的是「${CC[QD.K[S.cover.e.k].c]}」，挑一張剋它的蓋下去（${({a:'守',d:'陷',t:'攻'})[QD.K[S.cover.e.k].c]}剋${CC[QD.K[S.cover.e.k].c]}）。`:'你看破了：他手上只剩千術，只能空手。隨便蓋一張都不會被剋。'):'猜他出哪類，蓋一張剋他的。'+(tut&&S.round<=2?'（守剋攻、陷剋守、攻剋陷。點一張牌，再按「蓋」。）':''));
   if(!hasReal)acts=`<button class="btn pri" data-da="empty">你手上只剩千術，蓋空手</button>`;
-  else if(!sel)acts=tut?'<p class="mute">千術牌不能蓋，要在蓋牌前用掉，每回合一次。按住一張牌左右拖，可以翻面看他抽到時用的敵用面。</p>':'<p class="mute">點一張牌選它。</p>';
+  else if(!sel)acts=tut?'<p class="mute">千術不能蓋，要在蓋牌前用，每回合一次。按住牌左右拖，翻面看他抽到時的敵用面。</p>':'<p class="mute">點一張牌選它。</p>';
   else if(sc==='s'){const cost=QD.trickCost(S,sel);acts=QD.canTrick(S,dsel)?`<button class="btn pri" data-da="trick">用千術「${QD.K[sel.k].name}」（${cost?'風聲 +1':'不升風聲'}${sel.k==='kong'?(S.gall.p?`，打他 ${S.gall.p*QD.CFG.kongMul}`:'，你現在沒有底氣，打不出傷害'):''}）</button>${cost&&S.chip.p?`<button class="btn" data-da="trickc">付 1 個籌碼用（不升風聲，剩 ${S.chip.p-1} 個）</button>`:''}<button class="btn" data-da="unsel">取消</button>`:'<p class="mute">這回合已經用過千術了。</p><button class="btn" data-da="unsel">取消</button>'}
   else acts=`<button class="btn pri" data-da="cover">蓋「${QD.K[sel.k].name}」（${CC[sc]}）</button><button class="btn" data-da="unsel">取消</button>`;
  }else if(P==='bet'){
-  pr=(S.bet.e?`${S.name}加碼了。`:`${S.name}沒加碼。`)+'你要不要加碼？'+(tut&&S.round<=2?'（教學：加碼就是押注。你覺得自己這張剋得到他，就加碼；沒把握就不加。）':'');
+  pr=(S.bet.e?`${S.name}加碼了。`:`${S.name}沒加碼。`)+'你要不要加碼？'+(tut&&S.round<=2?'（加碼就是押注：覺得這張剋得到他就押，沒把握就不押。）':'');
   {const cv=S.cover.p&&S.cover.p.k?QD.face(S.cover.p.k,'p',S.cover.p.u):{},ls=cv.hedge||QD.CFG.bet,kd=S.chip.p||run.deck.some(k=>QM.TAG[k]==='k');const nb=S.rel.includes('beishui')&&S.hp.p<=S.max.p/2,sj=S.rel.includes('shenjia')&&run.silver+S.silverGain>=QD.CFG.sjLose;
   acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>你這張牌的效果加倍${sj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cv.allin?`，梭哈再花光籌碼多打 ${Math.min(QD.CFG.chipMax,S.chip.p+1)*cv.allin}`:''}${kd?'，籌碼 +1':''}</span><span><i class="cc c-bad">他剋你</i>${sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${kd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（押 ${sj?QD.CFG.sjLose+' 兩':ls+' 生命'}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
  }else if(P==='done'){
-  {const ca=L.a?'「'+CC[L.a]+'」':'空手',cb=L.b?'「'+CC[L.b]+'」':'空手';pr=L.win.p?`你剋到他了：你的${ca}剋他的${cb}。`:L.win.e?`被他剋了：他的${cb}剋你的${ca}。`:L.a&&L.a===L.b?`兩邊都出${ca}，互不相剋，兩張牌都照牌面生效。`:`你出${ca}、他出${cb}，互不相剋，各自照牌面生效。`}
+  {const ca=L.a?'「'+CC[L.a]+'」':'空手',cb=L.b?'「'+CC[L.b]+'」':'空手';pr=L.win.p?`你剋到他了：你的${ca}剋他的${cb}。`:L.win.e?`被他剋了：他的${cb}剋你的${ca}。`:L.a&&L.a===L.b?`兩邊都出${ca}，互不相剋，各照牌面算。`:`你出${ca}、他出${cb}，互不相剋，各照牌面算。`}
   acts=`<button class="btn pri" data-da="next">下一回合</button>`;
  }else if(P==='over'){
-  const ow=S.over.winner,w=ow==='p';pr=ow==='esc'?`${S.name}溜了，順手摸走你的銀兩。這場不算輸，但也沒有新牌。`:ow==='truce'?`你接受了${S.name}的求和。`:w?`你贏了${S.name}！打了 ${S.round} 回合，剩 ${S.hp.p} 生命。`:`你輸給${S.name}了，撐了 ${S.round} 回合。`;
+  const ow=S.over.winner,w=ow==='p';pr=ow==='esc'?`${S.name}溜了，順手摸走你的銀兩。這場不算輸，也沒有新牌。`:ow==='truce'?`你接受了${S.name}的求和。`:w?`你贏了${S.name}。${S.round} 回合，剩 ${S.hp.p} 生命。`:`你輸給${S.name}了，撐了 ${S.round} 回合。`;
   acts=`<button class="btn pri" data-da="fin">繼續</button>`;
  }
  const KEYS={shout:run.hero==='qi'?'鍵盤：<kbd>Enter</kbd>繼續':'鍵盤：<kbd>1</kbd>攻 <kbd>2</kbd>守 <kbd>3</kbd>陷 <kbd>0</kbd>不喊',cover:'鍵盤：<kbd>1</kbd>到<kbd>9</kbd>選牌，再按一次或<kbd>Enter</kbd>蓋下',bet:'鍵盤：<kbd>Y</kbd>加碼 <kbd>N</kbd>不加碼'};
@@ -2008,7 +2009,7 @@ function afterBattle(){
  if(run.practice){const st=pracStats(S);S=null;render();showPrac(st);return}
  const r=QM.finish(S);S=null;render();
  if(r==='reward'){showReward();return}
- if(r==='esc'){const h=run.hist[run.hist.length-1];showDone(`${h.foe}溜了`,`撐到他跑掉，你沒倒下，但他摸走了你 ${run.lost||0} 兩銀子（現在有 ${run.silver} 兩）。沒有新牌，也不回血，生命 ${run.hp}／${run.max}。`);return}
+ if(r==='esc'){const h=run.hist[run.hist.length-1];showDone(`${h.foe}溜了`,`他趁亂溜出門，順手摸走你 ${run.lost||0} 兩。你還站著，身上剩 ${run.silver} 兩，生命 ${run.hp}／${run.max}。這場沒有新牌，也不回血。`);return}
  if(r==='truce'){const h=run.hist[run.hist.length-1];showDone(`和${h.foe}講和`,`你拿了 ${run.gained} 兩（現在有 ${run.silver} 兩），風聲降到 ${run.wind}。${run.healed?`喘口氣回了 ${run.healed} 生命，`:''}生命 ${run.hp}／${run.max}。沒有新牌。`);return}
  showEnd(r==='won');
 }
@@ -2108,7 +2109,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('.fc'))e.prevent
 const NWRE=(()=>{const set=new Set();const add=o=>{if(o)Object.values(o).forEach(v=>{if(v&&typeof v.name==='string'&&v.name.length>=2&&v.name.length<=6)set.add(v.name)})};
  [QD.K,QD.FOE,QM.RELICS,QM.HEROES,QM.FOE,QM.RANKS,QM.SETS].forEach(add);
  const ns=[...set].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
- return new RegExp('「[^」\\n]{1,6}」|[\\u4e00-\\u9fff]{1,2}[ \\u00a0]?[+＋−\\-×]?\\d+(?:\\.\\d+)?%?|'+(ns.length?ns.join('|')+'|':'')+'四分之三|四分之一|江湖傳聞|別的類別|破茶寮|老掌櫃|天仙局|下回合|這回合|下一手|下一張|茶館|當鋪|總壇|掌門|銅錢|輩分|成套|撥弦|閉嘴|兩倍|加倍|可能|傷害|中毒|反彈|一半|風聲|加碼|喊牌|千術|生命|銀兩|底氣|埋伏|擋下|打平|剋到|被剋|手牌|牌組|籌碼|遺物','g')})();
+ return new RegExp('「[^」\\n]{1,6}」|[\\u4e00-\\u9fff]{1,2}[ \\u00a0]?[+＋−\\-×]?\\d+(?:\\.\\d+)?%?|'+(ns.length?ns.join('|')+'|':'')+'擋下的一半|擋下的全部|加碼又剋到他|加碼被剋|互不相剋|他沒出陷|他沒出守|他沒出攻|你沒出陷|四分之三|四分之一|江湖傳聞|別的類別|破茶寮|老掌櫃|天仙局|下回合|這回合|下一手|下一張|茶館|當鋪|總壇|掌門|銅錢|輩分|成套|撥弦|閉嘴|兩倍|加倍|可能|傷害|中毒|反彈|一半|風聲|加碼|喊牌|千術|生命|銀兩|底氣|埋伏|擋下|打平|剋到|被剋|手牌|牌組|籌碼|遺物','g')})();
 function nwGlue(root){
  if(!root||root.nodeType!==1&&root.nodeType!==3)return;
  const list=[];

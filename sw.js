@@ -1,6 +1,6 @@
 // 千門 service worker（由 tools/build.py 產生 dist/sw.js，請改這份樣板）
 // 每版的快取名稱帶建置編號：版本一換，sw.js 內容就變，手機會下載新版並等使用者按「立即更新」。
-var CACHE='qianmen-45-cbe80a35cf';
+var CACHE='qianmen-46-fe2543e8e4';
 var FONT_CACHE='qianmen-fonts';
 var ASSETS=["./", "./index.html", "./manifest.webmanifest", "./img/back.webp", "./img/cloth1g.webp", "./img/cloth2g.webp", "./img/cloth3g.webp", "./img/coins.webp", "./img/cup.webp", "./img/di.webp", "./img/face.webp", "./img/lantern-off.webp", "./img/lantern-on.webp", "./img/leaf2.webp", "./img/seal-a.webp", "./img/seal-d.webp", "./img/seal-s.webp", "./img/seal-t.webp", "./img/wood.jpg", "./img/p/boss.webp", "./img/p/chu.webp", "./img/p/da.webp", "./img/p/fan.webp", "./img/p/feng.webp", "./img/p/huo.webp", "./img/p/lao.webp", "./img/p/liu.webp", "./img/p/pa.webp", "./img/p/qi.webp", "./img/p/shen.webp", "./img/p/ti.webp", "./img/p/tie.webp", "./img/p/tuo.webp", "./img/p/yao.webp", "./img/p/yaoj.webp", "./img/p/ying.webp", "./img/p/zheng.webp", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512-maskable.png", "./icons/icon-512.png"];
 self.addEventListener('install',function(e){
