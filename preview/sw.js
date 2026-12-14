@@ -1,6 +1,9 @@
 // 千門 service worker（由 tools/build.py 產生 dist/sw.js，請改這份樣板）
 // 每版的快取名稱帶建置編號：版本一換，sw.js 內容就變，手機會下載新版並等使用者按「立即更新」。
-var CACHE='qianmen-47-f6bd12c3dd';
+// 正式版（/qianmen-play/）和預覽版（/qianmen-play/preview/）在同一個網域：快取名帶上 scope 路徑，只清自己路徑的
+// 前綴用 qm-：v47 以前的舊版會刪光所有 qianmen- 開頭的快取，換掉前綴，舊版就刪不到新版的快取
+var SCOPE=new URL(self.registration.scope).pathname;
+var CACHE='qm-48-00d25d6962@'+SCOPE;
 var FONT_CACHE='qianmen-fonts';
 var ASSETS=["./", "./index.html", "./manifest.webmanifest", "./img/back.webp", "./img/cloth1g.webp", "./img/cloth2g.webp", "./img/cloth3g.webp", "./img/coins.webp", "./img/cup.webp", "./img/di.webp", "./img/face.webp", "./img/lantern-off.webp", "./img/lantern-on.webp", "./img/leaf2.webp", "./img/seal-a.webp", "./img/seal-d.webp", "./img/seal-s.webp", "./img/seal-t.webp", "./img/wood.jpg", "./img/p/boss.webp", "./img/p/chu.webp", "./img/p/da.webp", "./img/p/fan.webp", "./img/p/feng.webp", "./img/p/huo.webp", "./img/p/lao.webp", "./img/p/liu.webp", "./img/p/pa.webp", "./img/p/qi.webp", "./img/p/shen.webp", "./img/p/ti.webp", "./img/p/tie.webp", "./img/p/tuo.webp", "./img/p/yao.webp", "./img/p/yaoj.webp", "./img/p/ying.webp", "./img/p/zheng.webp", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512-maskable.png", "./icons/icon-512.png"];
 self.addEventListener('install',function(e){
@@ -11,7 +14,12 @@ self.addEventListener('install',function(e){
 self.addEventListener('message',function(e){if(e.data==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k.indexOf('qianmen-')===0&&k!==CACHE&&k!==FONT_CACHE}).map(function(k){return caches.delete(k)}));
+    return Promise.all(ks.filter(function(k){return(k.indexOf('qm-')===0||k.indexOf('qianmen-')===0)&&k!==CACHE&&k!==FONT_CACHE}).map(function(k){
+      var at=k.indexOf('@');
+      if(at>=0)return k.slice(at+1)===SCOPE?caches.delete(k):null;
+      // 舊格式（名字沒帶路徑）：裡面有自己路徑的首頁才算自己的
+      return caches.open(k).then(function(c){return c.match(new URL('index.html',self.registration.scope).href)}).then(function(m){return m?caches.delete(k):null});
+    }));
   }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
