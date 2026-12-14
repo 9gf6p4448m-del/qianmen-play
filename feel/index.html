@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1410">
+<title>千門手感小樣</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 手感小樣：只試手感，不改原型。不用漸層、霓虹、外發光、毛玻璃、圓角面板、膠囊按鈕、紫藍青。 */
+:root{color-scheme:dark;--wood:#3B2A1E;--shade:#1A1410;--paper:#EDE3CC;--paper2:#E2D6BA;--ink:#1C1A17;--ink2:#4A4136;--gold:#B08D3E;--goldt:#D9B467;--ver:#A3322A;--vert:#D0664F;--lamp:#E6B566;--mute:#B3A68C;--pm:#6A5F4E;--hand:214px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:var(--shade)}
+body{margin:0;color:var(--paper);font:16px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;background:var(--shade) url(img/wood.jpg) center/cover;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;text-wrap:pretty}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 12px 0;box-shadow:inset 0 0 0 999px rgba(20,14,10,.35)}
+.num{font-family:"Noto Sans TC","Noto Serif TC",sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
+/* 上：對手 */
+.foe{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center}
+.por{width:62px;height:82px;object-fit:cover;object-position:50% 20%;border:1px solid #5E4A37;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.who h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.12em;line-height:1.1}
+.who h1 small{font-size:12px;font-weight:700;color:var(--vert);letter-spacing:.05em;margin-left:6px}
+.hprow{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.hprow .num{font-size:28px;line-height:1;display:inline-block;transform-origin:50% 70%}
+.hprow small{font-size:12px;color:var(--mute)}
+.bar{position:relative;height:8px;margin-top:5px;background:rgba(237,227,204,.12);border:1px solid rgba(237,227,204,.45)}
+.bar i,.bar b{position:absolute;left:0;top:0;bottom:0}
+.bar b{background:var(--paper2);transition:width .5s ease .45s}
+.bar i{background:var(--ver);transition:width .12s linear}
+.me .bar i{background:var(--gold)}
+.ehand{display:flex;gap:4px;align-self:start}
+.eb{position:relative;width:38px;height:54px;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.eb::before{content:"";position:absolute;inset:0;background:url(img/back.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.eb img{position:relative;width:24px;height:24px;object-fit:contain}
+.eb:nth-child(2){transform:rotate(2deg) translateY(2px)}.eb:nth-child(3){transform:rotate(-1.5deg)}
+.eb.gone{display:none}
+.ehl{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-4px;text-align:right}
+/* 中：牌桌 */
+.table{position:relative;flex:1 1 auto;min-height:0;margin:8px -4px 0;padding:10px 12px;background:#9C8463 url(img/cloth1g.webp) 0 0/440px repeat;border:2px solid #4A3826;box-shadow:inset 0 0 0 999px rgba(28,18,10,.38);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:4px 14px;justify-items:center;align-content:center}
+.table.drop{box-shadow:inset 0 0 0 999px rgba(28,18,10,.22);border-color:var(--goldt)}
+.table .lb{font-size:12px;color:var(--paper);opacity:.8;letter-spacing:.1em}
+.slot{position:relative;width:116px;height:188px;border:1px dashed rgba(237,227,204,.35)}
+.slot.full{border-color:transparent}
+.dmg{min-height:30px;font-size:24px;line-height:30px;color:var(--vert);opacity:0}
+.dmg.me{color:var(--goldt)}
+.dmg.zero{color:var(--mute);font-size:18px}
+.msg{grid-column:1/-1;align-self:start;min-height:76px;margin-top:4px;width:100%;text-align:center;font-size:14px;line-height:1.5;color:var(--paper)}
+.msg b{color:var(--lamp)}
+.msg .btn{margin-top:4px}
+/* 牌：宣紙 */
+.card{position:relative;width:116px;height:188px;color:var(--ink);font-size:12px;line-height:1.35;perspective:900px}
+.card .fi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
+.card.down .fi{transform:rotateY(180deg)}
+.face,.backf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{display:flex;flex-direction:column;gap:3px;padding:11px 10px 9px;background:url(img/face.webp) center/100% 100% no-repeat}
+.backf{transform:rotateY(180deg);background:url(img/back.webp) center/100% 100% no-repeat}
+.top{display:flex;align-items:flex-start;gap:3px}
+.top .sl{width:30px;height:30px;object-fit:contain}
+.top .mk{width:14px;height:14px;object-fit:contain;margin-top:1px}
+.bn{margin-left:auto;font-size:24px;line-height:1}
+.bn small{font-family:"Noto Serif TC",serif;font-size:11px;font-weight:700;margin-left:2px;color:var(--pm)}
+.nm{font-size:16px;font-weight:900;letter-spacing:.1em;line-height:1.15}
+.face em{font-style:normal;font-size:10px;font-weight:700;color:var(--pm);letter-spacing:.1em}
+.bt{font-size:10.5px;color:var(--ink2);line-height:1.35}
+.rws{display:grid;gap:0;margin-top:auto;border-top:1px solid rgba(28,26,23,.35);padding-top:3px;font-size:9.5px;line-height:1.28}
+.rws>span{display:grid;grid-template-columns:2.7em 1fr;gap:2px}
+.rws>span.no{color:#8C8170}
+.rws i{font-style:normal;font-weight:900;color:var(--pm)}
+.rws .w i{color:#3F5A38}.rws .l i{color:var(--ver)}
+.foec .bn,.foec .nm,.foec em{color:var(--ver)}
+.foec .face::before{content:"";position:absolute;left:9%;right:9%;top:6%;height:2px;background:var(--ver)}
+.card .sh{position:absolute;inset:4px 2px -2px;background:rgba(0,0,0,.42);transform:translate(0,3px);filter:blur(2px);z-index:-1;transition:transform .25s,opacity .25s}
+.card.lose .face{filter:grayscale(1) brightness(.8)}
+/* 印 */
+.stamp{position:absolute;z-index:6;right:-12px;top:40%;padding:0 6px;font-size:17px;font-weight:900;line-height:28px;letter-spacing:.06em;color:#F3EAD6;border:2px solid #F3EAD6;transform:rotate(-9deg);opacity:0;pointer-events:none}
+.stamp.w{background:var(--ver)}.stamp.l{background:#5B554C}.stamp.t{background:var(--ink)}
+.stamp.big{right:auto;left:50%;top:44%;font-size:30px;line-height:44px;padding:0 10px;margin-left:-40px}
+/* 下：你 */
+.me{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px;padding:6px 2px 0}
+.me .nmline{font-size:14px;font-weight:700;letter-spacing:.1em}
+.me .hprow{margin:0}
+.me .bar{grid-column:1/-1;margin-top:2px}
+.hint{font-size:12px;color:var(--mute);text-align:right}
+.hand{position:relative;flex:0 0 var(--hand);margin:0 -12px;touch-action:none}
+.hc{position:absolute;left:50%;bottom:0;margin-left:-58px;transform-origin:50% 120%;transition:transform .38s cubic-bezier(.25,1.35,.45,1),filter .2s;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.hc.lift{z-index:20;transform-origin:50% 50%;transition:transform .32s cubic-bezier(.2,1.25,.4,1)}
+.hc.lift .sh{transform:translate(0,14px);opacity:.75}
+.hand.reading .hc:not(.lift){filter:brightness(.6)}
+.hc.drag{z-index:30;transition:none;cursor:grabbing;transform-origin:50% 50%}
+.hc.drag .sh{transform:translate(8px,22px);opacity:.6}
+.lbar{position:absolute;z-index:25;left:0;right:0;bottom:calc(var(--hand) + 6px);display:flex;justify-content:center;gap:10px}
+.lbar{visibility:hidden}.hand.reading+.lbar{visibility:visible}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--paper);background:transparent;color:var(--paper);border-radius:0;font:inherit;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.btn.pri{background:var(--paper);color:var(--ink)}
+.btn:focus-visible,.hc:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.btn[hidden]{display:none}
+.fine{position:absolute;left:0;right:0;bottom:2px;font-size:10.5px;color:var(--mute);text-align:center;opacity:.75;pointer-events:none}
+.fly{position:fixed;z-index:40;margin:0;pointer-events:none}
+@media (min-width:700px){#app{padding-top:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="foe" aria-label="對手">
+  <img class="por" src="img/p/pa.webp" alt="扒手">
+  <div class="who"><h1>扒手<small>茶樓街</small></h1>
+   <div class="hprow"><span class="num" id="ehp">30</span><small>／<span id="emax">30</span> 生命</small></div>
+   <div class="bar" id="ebar"><b></b><i></i></div></div>
+  <div class="ehand" id="ehand" aria-label="他手上的牌，看得到類別"></div>
+  <div class="ehl">他手上三張，你只看得到類別</div>
+ </section>
+ <section class="table" id="table" aria-label="牌桌">
+  <span class="lb">他蓋的</span><span class="lb">你出的</span>
+  <div class="slot" id="eslot"></div><div class="slot" id="pslot"></div>
+  <div class="dmg num" id="edmg"></div><div class="dmg num me" id="pdmg"></div>
+  <div class="msg" id="msg"></div>
+ </section>
+ <section class="me" aria-label="你">
+  <span class="nmline">你</span><div class="hprow"><span class="num" id="php">40</span><small>／40 生命</small></div>
+  <div class="bar" id="pbar"><b></b><i></i></div>
+  <span class="hint" id="hint" style="grid-column:1/-1">點一張牌拿起來看，拖到牌桌上就出牌</span>
+ </section>
+ <div class="hand" id="hand" aria-label="你的手牌"></div>
+ <div class="lbar" id="lbar"><button class="btn pri" id="play">出這張</button><button class="btn" id="back">放回去</button></div>
+ <p class="fine">手感小樣：數字照牌面，只算剋制和擋，不算喊牌、加碼和附帶。</p>
+</div>
+<script src="dark.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),K=QD.K,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SEAL={a:'img/seal-a.webp',d:'img/seal-d.webp',t:'img/seal-t.webp',s:'img/seal-s.webp'},CC={a:'攻',d:'守',t:'陷',s:'術'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PDECK=['quan','quan','du','jing','jing','jie','er','duan','mi','xian','tbs','quan'],EDECK=['dao','dao','shai','gun','dun','dun','zhen','zhen','yao'];
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,60):ms));
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let G,busy=false,lifted=null;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function bigNum(f){if(f.dmg)return[f.dmg,'傷'];if(f.trap)return[f.trap,'陷'];if(f.blk)return[f.blk,'擋'];return['—','']}
+function cardH(k,side,extra){const d=K[k],f=QD.face(k,side),[n,u]=bigNum(f),R={};QD.riders(k,side).forEach(([r,t])=>R[r]=t);
+ return`<div class="card ${side==='e'?'foec':''} ${extra||''}" data-k="${k}"><span class="sh"></span><div class="fi"><div class="face"><span class="top"><img class="sl" src="${SEAL[d.c]}" alt="${CC[d.c]}"><img class="mk" src="${d.o==='p'?'img/leaf2.webp':'img/di.webp'}" alt=""><span class="bn num">${n}${u?`<small>${u}</small>`:''}</span></span><span class="nm">${d.name}</span><em>${side==='p'?'你用':'敵用'}</em><span class="bt">${esc(QD.text(k,side,null,'base'))}</span><span class="rws">${['w','t','l'].map(r=>`<span class="${r}${R[r]?'':' no'}"><i>${QD.RES[r]}</i><b>${R[r]?esc(R[r]):'—'}</b></span>`).join('')}</span></div><div class="backf"></div></div></div>`}
+function newGame(){G={hp:{p:40,e:30},max:{p:40,e:30},pd:shuf(PDECK),ed:shuf(EDECK),ph:[],eh:[],ek:null,pk:null,over:false};
+ for(let i=0;i<4;i++)G.ph.push(G.pd.pop());for(let i=0;i<3;i++)G.eh.push(G.ed.pop());
+ $('table').querySelectorAll('.stamp.big').forEach(x=>x.remove());['edmg','pdmg'].forEach(id=>{$(id).style.opacity=0;$(id).getAnimations().forEach(a=>a.cancel())});$('eslot').innerHTML='';$('pslot').innerHTML='';$('eslot').className='slot';$('pslot').className='slot';
+ setHp('p',40,true);setHp('e',30,true);drawHand();drawEHand();foeCover()}
+function setHp(s,v,inst){const el=$(s+'bar'),pc=Math.max(0,v)/G.max[s]*100+'%';el.querySelector('i').style.width=pc;if(inst){el.querySelector('b').style.transition='none';el.querySelector('b').style.width=pc;void el.offsetWidth;el.querySelector('b').style.transition=''}else el.querySelector('b').style.width=pc;if(inst)$(s+'hp').textContent=v}
+function drawEHand(){$('ehand').innerHTML=G.eh.map((k,i)=>`<span class="eb" data-i="${i}"><img src="${SEAL[K[k].c]}" alt="${CC[K[k].c]}"></span>`).join('')}
+/* 手牌扇形 */
+function fanPos(i,n){const mid=(n-1)/2,o=i-mid,sp=Math.min(74,300/Math.max(n,1));return{x:o*sp,y:Math.abs(o)*Math.abs(o)*6+26,r:o*7}}
+function drawHand(newIdx){const h=$('hand');h.innerHTML=G.ph.map((k,i)=>cardH(k,'p','hc')).join('');
+ [...h.children].forEach((el,i)=>{el.dataset.i=i;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',K[G.ph[i]].name+'，'+CC[K[G.ph[i]].c]);bind(el)});layout(newIdx)}
+function layout(newIdx){const cs=[...$('hand').children],n=cs.length;cs.forEach((el,i)=>{if(el===lifted)return;const p=fanPos(i,n);el.style.zIndex=i+1;
+ const t=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`;if(i===newIdx&&!RM){el.style.transition='none';el.style.transform=`translate(260px,${p.y-40}px) rotate(28deg)`;void el.offsetWidth;el.style.transition='';}el.style.transform=t})}
+function liftCard(el){if(busy||G.over)return;if(lifted&&lifted!==el)dropBack();lifted=el;el.classList.add('lift');$('hand').classList.add('reading');
+ const H=$('hand').getBoundingClientRect(),lb=$('lbar').getBoundingClientRect(),sc=1.62,cy=Math.max(188*sc/2+8,lb.top-10-188*sc/2);el.style.transform=`translate(0px,${cy-(H.bottom-94)}px) rotate(0deg) scale(${sc})`;buzz(6)}
+function dropBack(){if(!lifted)return;lifted.classList.remove('lift');lifted=null;$('hand').classList.remove('reading');layout()}
+/* 拖牌：跟著手指，依速度傾斜 */
+function bind(el){let st=null;
+ el.addEventListener('pointerdown',e=>{if(busy||G.over||e.button>0)return;try{el.setPointerCapture(e.pointerId)}catch(_){}const r=el.getBoundingClientRect();st={x0:e.clientX,y0:e.clientY,lx:e.clientX,ly:e.clientY,lt:performance.now(),moved:false,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2),tz:0,tx:0,base:null}});
+ el.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x0,dy=e.clientY-st.y0;
+  if(!st.moved){if(Math.hypot(dx,dy)<8)return;st.moved=true;const r=el.getBoundingClientRect();el.classList.remove('lift');el.classList.add('drag');$('hand').classList.remove('reading');if(lifted===el)lifted=null;else dropBack();
+   const hb=$('hand').getBoundingClientRect();st.hx=hb.left+hb.width/2;st.hy=hb.bottom-94;}
+  const now=performance.now(),dt=Math.max(16,now-st.lt),vx=(e.clientX-st.lx)/dt*16,vy=(e.clientY-st.ly)/dt*16;st.lx=e.clientX;st.ly=e.clientY;st.lt=now;
+  st.tz+=(Math.max(-22,Math.min(22,vx*1.6))-st.tz)*.35;st.tx+=(Math.max(-18,Math.min(18,-vy*1.2))-st.tx)*.35;
+  const x=e.clientX-st.hx,y=e.clientY-st.hy;el.style.transform=`translate(${x}px,${y}px) rotate(${st.tz}deg) rotateX(${st.tx}deg) rotateY(${st.tz*.8}deg) scale(1.08)`;
+  $('table').classList.toggle('drop',overTable(e.clientY))});
+ const end=e=>{if(!st)return;const s=st;st=null;$('table').classList.remove('drop');
+  if(!s.moved){if(lifted===el)dropBack();else liftCard(el);return}
+  el.classList.remove('drag');if(overTable(e.clientY)&&!busy)play(+el.dataset.i,el);else{el.style.transform+=' ';layout()}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',e=>{st&&(st.moved=true);end({clientY:1e9})});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lifted===el?play(+el.dataset.i,el):liftCard(el)}})}
+function overTable(y){const r=$('table').getBoundingClientRect();return y<r.bottom-10&&y>r.top}
+/* 飛牌：從 A 到 B，落桌時有重量 */
+async function flyTo(srcEl,html,slot,opts={}){const a=srcEl.getBoundingClientRect(),b=slot.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=html;document.body.appendChild(f);
+ const sx=a.left+a.width/2-58,sy=a.top+a.height/2-94,ex=b.left,ey=b.top,rot0=opts.rot0||0;f.style.left='0px';f.style.top='0px';
+ const dur=RM?60:(opts.dur||360);
+ await f.animate([{transform:`translate(${sx}px,${sy}px) rotate(${rot0}deg) scale(${opts.s0||1})`},{transform:`translate(${(sx+ex)/2}px,${Math.min(sy,ey)-34}px) rotate(${rot0/2-4}deg) scale(1.16)`,offset:.55},{transform:`translate(${ex}px,${ey}px) rotate(-1deg) scale(1.1)`,offset:.86},{transform:`translate(${ex}px,${ey+2}px) rotate(0deg) scale(.97)`,offset:.94},{transform:`translate(${ex}px,${ey}px) rotate(0deg) scale(1)`}],{duration:dur,easing:'cubic-bezier(.45,0,.75,.4)'}).finished;
+ slot.innerHTML=html;slot.classList.add('full');f.remove();thump(opts.heavy?1:.6)}
+function thump(k){if(RM)return;buzz(k>.8?14:8);const t=$('table'),a=3*k;t.animate([{transform:'translate(0,0)'},{transform:`translate(${a}px,${a*.7}px)`},{transform:`translate(${-a*.7}px,${-a*.3}px)`},{transform:`translate(${a*.3}px,${a*.2}px)`},{transform:'translate(0,0)'}],{duration:170,easing:'ease-out'})}
+/* 他先蓋 */
+async function foeCover(){busy=true;msg('他從手上挑一張……');await wait(450);
+ const i=Math.random()*G.eh.length|0;G.ek=G.eh[i];const eb=$('ehand').children[i];
+ await flyTo(eb,cardH(G.ek,'e','down'),$('eslot'),{dur:420,s0:.36,rot0:8});eb.classList.add('gone');G.eh.splice(i,1);
+ msg('他蓋好了。<b>挑一張出</b>');busy=false}
+/* 出牌 */
+async function play(i,el){if(busy||G.over)return;busy=true;dropBack();const k=G.ph[i];G.pk=k;
+ el.style.visibility='hidden';await flyTo(el,cardH(k,'p'),$('pslot'),{heavy:true,dur:330,rot0:fanPos(i,G.ph.length).r});
+ G.ph.splice(i,1);drawHand();msg('');await wait(380);
+ const ec=$('eslot').querySelector('.card');ec.classList.remove('down');buzz(5);await wait(460);
+ await resolve()}
+function outcome(pk,ek){const pc=K[pk].c,ec=K[ek].c,pf=QD.face(pk,'p'),ef=QD.face(ek,'e');let r='t',toE=0,toP=0;
+ if(QD.beats(pc,ec))r='w';else if(QD.beats(ec,pc))r='l';
+ const blockHit=(dmg,blk)=>{const b=Math.min(dmg,blk);return[dmg-b,Math.floor(b/2)]};
+ if(pc==='a'&&ec==='a'){toE=pf.dmg;toP=ef.dmg}
+ else if(pc==='a'&&ec==='d'){const[x,rf]=blockHit(pf.dmg,ef.blk);toE=x;toP=rf}
+ else if(pc==='a'&&ec==='t'){toE=pf.dmg}
+ else if(pc==='d'&&ec==='a'){const[x,rf]=blockHit(ef.dmg,pf.blk);toP=x;toE=rf}
+ else if(pc==='d'&&ec==='t'){toP=ef.trap}
+ else if(pc==='t'&&ec==='a'){toP=ef.dmg}
+ else if(pc==='t'&&ec==='d'){toE=pf.trap}
+ return{r,toE,toP}}
+async function stamp(slot,cls,txt,big){const s=document.createElement('span');s.className='stamp '+cls+(big?' big':'');s.textContent=txt;slot.appendChild(s);
+ if(RM){s.style.opacity=1;return}
+ await s.animate([{opacity:0,transform:'translateY(-30px) rotate(-22deg) scale(2.3)',filter:'blur(1.5px)'},{opacity:1,transform:'translateY(0) rotate(-7deg) scale(.9)',filter:'blur(0)',offset:.72},{opacity:1,transform:'rotate(-9deg) scale(1)'}],{duration:230,easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'}).finished;
+ s.style.opacity=1;s.style.transform='rotate(-9deg)';thump(.9);await wait(150)}
+async function resolve(){const o=outcome(G.pk,G.ek),es=$('eslot'),ps=$('pslot');
+ if(o.r==='t'){await stamp(es,'t','打平');await stamp(ps,'t','打平')}
+ else{const win=o.r==='w'?ps:es,lose=o.r==='w'?es:ps;await stamp(win,'w','剋到');lose.querySelector('.card').classList.add('lose');await stamp(lose,'l','被剋')}
+ await wait(120);
+ await Promise.all([hit('e',o.toE),hit('p',o.toP)]);
+ let t=o.r==='w'?`你剋到他`:o.r==='l'?`你被剋`:`打平`;
+ t+=o.toE||o.toP?`。他失去 <b>${o.toE}</b>，你失去 <b>${o.toP}</b>。`:'，兩邊都沒受傷。';
+ if(G.hp.e<=0||G.hp.p<=0){G.over=true;const won=G.hp.e<=0;await wait(250);await stamp($('table'),won?'w':'l',won?'勝':'敗',true);
+  msg(`${won?'扒手倒下了':'你倒下了'}。<br><button class="btn pri" id="again">再打一局</button>`);$('again').onclick=()=>{$('table').querySelectorAll('.stamp.big').forEach(x=>x.remove());newGame()};busy=false;return}
+ msg(t+'<br><button class="btn pri" id="nx">下一手</button>');$('nx').onclick=nextHand;busy=false}
+async function hit(s,n){const dm=$(s==='e'?'edmg':'pdmg');dm.textContent=n?'−'+n:'沒受傷';dm.classList.toggle('zero',!n);
+ if(!RM)dm.animate([{opacity:0,transform:'translateY(-14px) scale(1.6)'},{opacity:1,transform:'translateY(0) scale(.95)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'ease-out',fill:'forwards'});else dm.style.opacity=1;
+ if(!n)return;const from=G.hp[s],to=Math.max(0,from-n);G.hp[s]=to;setHp(s,to);const el=$(s+'hp');
+ for(let v=from-1;v>=to;v--){el.textContent=v;if(!RM)el.animate([{transform:'scale(1.32)',color:s==='e'?'#D0664F':'#D9B467'},{transform:'scale(1)'}],{duration:110});await wait(Math.max(28,260/n))}
+ if(s==='p'&&!RM)$('app').animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:180})}
+/* 下一手：桌上的牌掃到一邊，補牌 */
+async function nextHand(){if(busy)return;busy=true;msg('');
+ const cards=[...$('table').querySelectorAll('.slot')];
+ await Promise.all(cards.map((s,i)=>{const c=s.firstElementChild;return c?s.animate([{transform:'none',opacity:1},{transform:`translate(${-200-i*30}px,${-30+i*20}px) rotate(${-24-i*10}deg)`,opacity:0}],{duration:RM?60:320,easing:'cubic-bezier(.5,0,.8,.6)'}).finished:null}));
+ cards.forEach(s=>{s.innerHTML='';s.className='slot'});['edmg','pdmg'].forEach(id=>{$(id).style.opacity=0;$(id).getAnimations().forEach(a=>a.cancel())});
+ if(!G.pd.length)G.pd=shuf(PDECK);if(!G.ed.length)G.ed=shuf(EDECK);
+ G.ph.push(G.pd.pop());drawHand(G.ph.length-1);
+ G.eh.push(G.ed.pop());drawEHand();buzz(5);await wait(380);busy=false;foeCover()}
+function msg(h){$('msg').innerHTML=h}
+$('play').onclick=()=>{if(lifted)play(+lifted.dataset.i,lifted)};$('back').onclick=dropBack;
+document.addEventListener('pointerdown',e=>{if(lifted&&!e.target.closest('.hc')&&!e.target.closest('.lbar'))dropBack()});
+addEventListener('resize',()=>layout());
+newGame();
+</script>
+</body>
+</html>
