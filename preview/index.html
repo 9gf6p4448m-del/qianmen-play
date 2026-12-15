@@ -50,8 +50,8 @@ a{color:var(--goldt)}
 .mute{color:var(--mute)}.warn{color:var(--vert);font-weight:700}
 .g{color:var(--goldt)}.r{color:var(--vert)}
 details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-summary::before{content:"▸";flex:none;width:1.1em;font-weight:400}details[open]>summary::before{content:"▾"}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;position:relative;padding-left:1.1em}
+summary::before{content:"▸";position:absolute;left:0;top:0;height:40px;width:1.1em;display:flex;align-items:center;font-weight:400}details[open]>summary::before{content:"▾"}
 kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 /* 類別：小方印 */
 .c-a{--cc:var(--ca)}.c-d{--cc:var(--cd)}.c-t{--cc:var(--ct)}.c-s{--cc:var(--cs)}.c-ok{--cc:#5B7553}.c-bad{--cc:var(--ver)}.c-mid{--cc:#6E6354}
@@ -257,7 +257,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 @media(prefers-reduced-motion:reduce){.dkph .card:hover{transform:none}}
 .coach{position:sticky;bottom:0;z-index:20;border-top:1px solid var(--ink2);margin:12px 0 4px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 14px;background:var(--paper);color:var(--ink);border-left:4px solid var(--ver);font-size:15px;line-height:1.65}.coach>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--ver);margin-bottom:2px}.coach p{margin:0}.coach .who{font-weight:700;color:var(--ver);margin-right:.5em}.coach .codo{margin-top:6px;font-size:13px;line-height:1.5;color:var(--ink2)}.coach .cob{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.coach .btn.lnk{background:none;border:0;padding:4px 0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:0}.coach .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.coach .btn.pri:hover{background:var(--ink2);border-color:var(--ink2)}.card.coh{outline:2px solid var(--goldt);outline-offset:2px}.coach.coin{position:static}.card.colk{pointer-events:none}.card.colk:hover{transform:none}.cocv .card.colk{opacity:.3;filter:saturate(.3)}#blant.coh{outline:2px solid var(--vert);outline-offset:4px}
 .betbox{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(26,20,16,.6);font-size:14px;max-width:560px}
-.betbox>span{display:flex;gap:8px;align-items:baseline}.betbox i{font-style:normal;font-size:12px;min-width:64px;text-align:center}.betbox small{color:var(--mute)}
+.betbox>span{display:block;padding-left:72px;text-indent:-72px}.betbox i{font-style:normal;font-size:12px;width:64px;text-indent:0;text-align:center;margin-right:8px}.betbox small{color:var(--mute)}
 /* 抽屜 */
 .drawer{margin-top:14px;border-top:1px solid var(--line);padding-top:4px;font-size:14px}
 .drawer>summary{color:var(--mute);font-weight:700}
@@ -535,7 +535,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='48', BUILD='2026-12-15 01:02';
+  var VER='48', BUILD='2026-12-15 09:52';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var reg=null,newLabel='',lastCheck=0,resetT=0;
   function el(id){return document.getElementById(id)}
