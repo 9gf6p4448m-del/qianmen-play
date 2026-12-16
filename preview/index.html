@@ -536,7 +536,7 @@ body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px +
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='49', BUILD='2026-12-16 18:35';
+  var VER='49', BUILD='2026-12-16 23:10';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   // ID：版號＋建置編號（r2 F3：同一分鐘建置的兩版建置編號相同，只比建置編號會誤判已更新）
   var ID=VER+'@'+BUILD;
