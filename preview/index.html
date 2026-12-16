@@ -50,8 +50,8 @@ a{color:var(--goldt)}
 .mute{color:var(--mute)}.warn{color:var(--vert);font-weight:700}
 .g{color:var(--goldt)}.r{color:var(--vert)}
 details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;position:relative;padding-left:1.1em}
-summary::before{content:"▸";position:absolute;left:0;top:0;height:40px;width:1.1em;display:flex;align-items:center;font-weight:400}details[open]>summary::before{content:"▾"}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;position:relative;padding-left:1.1em;line-height:1.6;padding-top:max(0px,calc(20px - .8em));padding-bottom:max(0px,calc(20px - .8em))}
+summary::before{content:"▸";position:absolute;left:0;top:max(0px,calc(20px - .8em));height:1.6em;width:1.1em;display:flex;align-items:center;font-weight:400}details[open]>summary::before{content:"▾"}
 kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 /* 類別：小方印 */
 .c-a{--cc:var(--ca)}.c-d{--cc:var(--cd)}.c-t{--cc:var(--ct)}.c-s{--cc:var(--cs)}.c-ok{--cc:#5B7553}.c-bad{--cc:var(--ver)}.c-mid{--cc:#6E6354}
@@ -416,6 +416,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 @media (display-mode:standalone){html,body{overscroll-behavior-y:none}body{-webkit-tap-highlight-color:transparent}}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(94vw,560px);background:var(--paper);color:var(--ink);border:1px solid var(--ink2);border-left:4px solid var(--gold);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .updbar[hidden]{display:none}
+body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px + env(safe-area-inset-bottom));padding-bottom:10px}
 .updbar span{flex:1 1 200px;font-weight:700}
 .updbar .btn{border-color:var(--ink);color:var(--ink);background:transparent}
 /* v45 亮牌畫面：剋印等兩張都翻開才出現；被剋變灰蓋印、打平兩邊蓋印；牌下大數字；生效那一行放大；上一手留一行 */
@@ -457,7 +458,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十八版</span>・<span class="qnw">新手看得懂</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第四十九版</span>・<span class="qnw">說明照實際寫</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -514,9 +515,9 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 <li><b>破茶寮</b>：每趟從這裡出發。輩分：十級難度，每級多一條規矩，任一位主角通關就解開下一級。今日牌局：每天同一位主角、同一張地圖、同一副起手牌。輸給哪位八將，瞎眼琴師就講那人當年在天仙局做了什麼。通關後可選主角的結局或千門的結局；四位主角都通關，才有「離開江湖」。</li>
 <li><b>破茶寮的人</b>：老掌櫃收銅錢（每趟照勝場、打倒的王、通關給），把三張新牌、三件新遺物和三件改規矩的遺物放進之後的隨機池。師父：用某位主角打倒提將，就寄信解開那位主角的第二套起手牌。阿福：說出下一趟第二、三幕先碰到哪位八將，和頭一件江湖傳聞。</li>
 <li><b>練習桌</b>：自選對手和習慣，也能隨機。不算輩分、不存檔。打完告訴你剋到、打平、被剋各幾手，和他用了哪種習慣。</li>
-<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下次出牌兩倍（空手不算；江湖傳聞裡的留到下一場真正出牌）。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯賠 15 兩，不賠生命；押中多拿 10 兩。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
+<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下次出牌兩倍（空手不算；江湖傳聞裡的留到下一場真正出牌）。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯，銀兩有 15 兩就賠 15 兩、不賠生命，不到 15 兩照賠生命；押中多拿 10 兩（金蟬脫殼護身時押錯不賠）。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
 <li><b>主角</b>：開局四選一。沈三手（控牌，新手推薦）：生命 +5，每回合看得到他一張暗牌的牌名。柳如煙（陷阱流）：陷沒被攻剋到，一定留下埋伏；普通陷被攻剋到不留，牌上寫「被剋也留下 1 個埋伏」的（如絆索）照牌面；吹牛被拆穿不升風聲；開局多帶絆索。鐵算盤（經濟流）：加碼押中多拿 5 兩；開局多 20 兩和一張抽水。啞巴阿七（風聲流）：不能喊牌；剋到他時，風聲每 1 點效果 +65%；用守剋到他：風聲 −1。</li>
-<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。他照同一個習慣出牌（出的是習慣瞄準的那一類）時被你剋中，累計兩次（不必連續）：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，多半出攻加碼（手上沒攻牌、或反過來釣你時會出別的）。影子：拿你牌組的複本跟你打。</li>
+<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。他照同一個習慣出牌（出的是習慣瞄準的那一類）時被你剋中，累計兩次（不必連續）：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，多半出攻加碼（手上沒攻牌就出別的；反過來釣你時多半改出陷）。影子：拿你牌組的複本跟你打。</li>
 <li><b>升級</b>：強化你用那面（數字 +3，千術改成不升風聲），或削弱朱紅那面（他用時主效果減半，剋到／打平／被剋的附帶不變；千術直接無效）。每張牌只能升級一次。</li>
 <li><b>六路新牌</b>：爆發、暗算、控場、陷阱、吹牛、加碼，每次只出其中三路。爆發、暗算、控場、陷阱這四路收滿 3 張就成套。爆發：每張攻多打 3。暗算：每場第一次千術不升風聲，他開局中毒 3 層。控場：開局風聲 −1，守多回 3。陷阱：每個埋伏多打 4。吹牛、加碼不成套；吹牛、加碼、陷阱也是流派：牌組裡每張這路的牌，開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2，不必收滿 3 張。陷阱這路三張：絆索（被剋也留下埋伏）、連環扣（他踩中時每個埋伏多算一次）、引蛇（喊守打它不算吹牛；他出陷（打平），多埋 1 個）。這些牌他也會抽到，用朱紅那面埋伏你。</li>
 <li><b>底氣（吹牛流）</b>：你喊的和出的不同，又剋到他：吹牛成功，底氣 +1，最多 5，每場歸零。互不相剋：不加。虛張（攻）：吹牛成功時再多打底氣 ×2。面不改色（守）：打出時底氣 +1，下次吹牛被拆穿不升風聲。兩邊代價不同：你被拆穿升風聲，他被拆穿失去 4 生命，所以他用面不改色是免掉那 4 生命。空城計（千術）：打底氣 ×4，底氣歸零。你底氣越高，他越不信你喊的，越常出和你喊的同一類。他抽到虛張時，也比較常吹牛。</li>
@@ -535,13 +536,58 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
 (function(){
-  var VER='48', BUILD='2026-12-15 09:52';
+  var VER='49', BUILD='2026-12-16 18:35';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
-  var reg=null,newLabel='',lastCheck=0,resetT=0;
+  // ID：版號＋建置編號（r2 F3：同一分鐘建置的兩版建置編號相同，只比建置編號會誤判已更新）
+  var ID=VER+'@'+BUILD;
+  var reg=null,newLabel='',newId='',lastCheck=0,resetT=0;
+  // 更新進行中的旗標（r5 F2）：按「立即更新」後若 5 秒內沒換手就先重載，重載後的頁面靠這個旗標接手——
+  // 有等待中的新版就再送一次 SKIP_WAITING，等換手（controllerchange）再重載一次。
+  // 只存在這個分頁（sessionStorage），名字帶路徑（正式版／預覽版同網域各算各的）；最多重載 FLOW_MAX 次、FLOW_TTL 後作廢，不會無限重載。
+  var FLOW_KEY='qmUpdFlow@'+location.pathname,FLOW_MAX=3,FLOW_TTL=90000,reloading=false;
+  // r2 F1：sessionStorage 不存在或寫不進去時，旗標改存在 window.name（同一個分頁重載後還在）；前綴＝FLOW_KEY+'='，只存旗標 JSON
+  var WN=FLOW_KEY+'=';
+  function wnGet(){try{var n=window.name;if(typeof n==='string'&&n.indexOf(WN)===0)return n.slice(WN.length)}catch(e){}return null}
+  function wnClear(){try{if(wnGet()!==null)window.name=''}catch(e){}}
+  function ssDel(){try{sessionStorage.removeItem(FLOW_KEY)}catch(e){}}
+  function readFlow(){
+    var f=null;try{f=JSON.parse(sessionStorage.getItem(FLOW_KEY)||'null')}catch(e){}
+    if(!f){try{f=JSON.parse(wnGet()||'null')}catch(e){f=null}}
+    if(f&&Date.now()-f.t<FLOW_TTL)return f;
+    if(f){ssDel();wnClear()}return null;
+  }
+  // 回傳旗標有沒有寫進去（兩處都寫不進才算失敗；失敗時不准做會丟掉更新意圖的逾時重載）
+  function setFlow(f){
+    if(!f){ssDel();wnClear();return true}
+    var j=JSON.stringify(f);
+    try{sessionStorage.setItem(FLOW_KEY,j);wnClear();return true}catch(e){}
+    try{window.name=WN+j;if(wnGet()===j)return true}catch(e){}
+    return false;
+  }
+  function flowReload(){ // 更新流程內的重載：計次，到上限就停
+    if(reloading)return;var f=readFlow();
+    if(f){if(f.n>=FLOW_MAX){setFlow(null);flowing=false;return}f.n++;setFlow(f)}
+    reloading=true;location.reload();
+  }
+  var flow=readFlow(),flowing=!!flow;
+  // r1 F4：逾時重載回首頁後，玩家可能已經開始一趟（這一趟只在記憶體，重載就沒了）。
+  // 這時晚到的換手不自動重載，改跳提示條讓玩家自己按；不在對局中才自動重載。對局狀態由 ui_head.js 的 QMBusy 提供。
+  function busy(){try{return!!(window.QMBusy&&window.QMBusy())}catch(e){return false}}
+  // 重載後的頁面發動的自動重載一律走這裡（r2 F2）：對局中就結束流程、跳提示條讓玩家自己按
+  function autoReload(label){if(busy()){setFlow(null);flowing=false;show(label)}else flowReload()}
+  if(flow&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!readFlow())return;
+    autoReload();
+  });
   function el(id){return document.getElementById(id)}
+  // 提示條的高度寫進 --qm-updh：教學框（.coach，貼底）在提示條出現時改貼在提示條上面，按鈕不會被蓋住（r5 F3）。
+  // 用 ResizeObserver：不論提示條怎麼被打開、文字換幾行、轉向，高度都會跟著更新。
+  (function(){var bar=el('qmUpdBar');if(!bar||!window.ResizeObserver)return;
+    new ResizeObserver(function(){document.documentElement.style.setProperty('--qm-updh',(bar.hidden?0:bar.offsetHeight)+'px')}).observe(bar)})();
   function setBtn(t){Q.label=t;var b=el('qmUpd');if(b)b.textContent=t}
   function show(label){
     newLabel=label||newLabel||'新版';
+    if(flowing)return; // 更新進行中（重載後接手）：不再跳提示條
     var t=el('qmUpdTxt');if(t)t.textContent='發現新版本 '+newLabel+'（目前 v'+VER+'）';
     var bar=el('qmUpdBar');if(bar)bar.hidden=false;
     setBtn('有新版・點此更新');
@@ -564,12 +610,44 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
   function apply(){
     setBtn('更新中…');var g=el('qmUpdGo');if(g)g.textContent='更新中…';
     getWaiting().then(function(w){
-      if(!w){location.reload();return} // 沒有等待中的新版（例如斷網）：只重新載入，不刪現役快取
+      if(!w&&reg&&reg.waiting)w=reg.waiting;
+      var inst=!w&&reg?reg.installing:null; // r2 F1：新版裝了超過 15 秒還在安裝
+      if(!w&&!inst){location.reload();return} // 沒有等待中的新版（例如斷網）：只重新載入，不刪現役快取
+      // from：按下時的版號＋建置，重載後不是它就代表已經換到新版（to 可能還沒拿到）
+      var saved=setFlow({n:0,t:Date.now(),to:newId,from:ID});
+      if(inst&&saved){flowReload();return} // 留下旗標再重載，重載後的頁面等它裝好再送 SKIP_WAITING
+      // 以下是玩家自己按的這一頁：換手就重載，不看對局中
       var done=false;
-      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!done){done=true;location.reload()}});
-      w.postMessage('SKIP_WAITING');
-      setTimeout(function(){if(!done){done=true;location.reload()}},5000); // 逾時沒換手（例如斷網）：只重新載入，不刪快取
+      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!done){done=true;flowReload()}});
+      if(w)w.postMessage('SKIP_WAITING');
+      else if(inst.state==='installed')inst.postMessage('SKIP_WAITING');
+      else inst.addEventListener('statechange',function(){if(inst.state==='installed')inst.postMessage('SKIP_WAITING')});
+      if(saved)setTimeout(function(){if(!done){done=true;flowReload()}},5000); // 逾時沒換手：先重載（不刪快取），重載後的頁面照旗標接手
+      else setTimeout(function(){if(!done&&!reloading){flowing=false;show()}},20000); // 旗標寫不進去：留在本頁等換手，20 秒時重新顯示提示條
     }).catch(function(){location.reload()});
+  }
+  function resume(r){ // 重載後接手更新流程
+    if(!flow||reloading)return;
+    if((flow.to&&flow.to===ID)||(flow.from&&flow.from!==ID)){setFlow(null);flowing=false;return} // 已經是新版
+    setBtn('更新中…');
+    var tm=0;
+    // 結束流程（清旗標）只在新版裝不起來（redundant）或確定沒有新版時；新版還在 installing／waiting／activating 時不清（r1 F1）
+    function giveUp(){clearTimeout(tm);setFlow(null);flowing=false;if(r.waiting&&navigator.serviceWorker.controller)show()}
+    // 等太久（20 秒）：重新顯示提示條讓玩家自己按，但保留旗標和換手監聽——新版之後接手，照樣載入新版（r1 F1）
+    function stall(){if(reloading)return;var f=readFlow();if(!f)return;f.t=Date.now();setFlow(f);flowing=false;show()}
+    function wait(){clearTimeout(tm);tm=setTimeout(stall,20000)}
+    function skip(w){w.postMessage('SKIP_WAITING');wait()}
+    if(r.waiting){skip(r.waiting);return}
+    var w=r.installing;
+    if(w){w.addEventListener('statechange',function(){if(w.state==='installed')skip(w);else if(w.state==='redundant')giveUp()});wait();return}
+    if(r.active&&r.active.state==='activating'){wait();return} // 新版正在啟用：等 controllerchange
+    // 沒有等待中的新版：新版已接手但這頁是重載前就拿到的舊首頁 → 再重載一次（計次）；否則結束流程
+    if(!navigator.serviceWorker.controller){giveUp();return}
+    if(flow.to){autoReload();return}
+    // 按下時還不知道新版的建置編號（提示條由 SW 偵測觸發、版本檔還沒回來）：現在問一次版本檔
+    fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(v){
+      if((v.version&&String(v.version)!==VER)||(v.buildId&&v.buildId!==BUILD)){var f=readFlow();if(f){f.to=String(v.version||'')+'@'+(v.buildId||'');setFlow(f)}clearTimeout(tm);autoReload('v'+v.version+(v.buildId?'（'+v.buildId+'）':''))}else giveUp();
+    }).catch(giveUp);
   }
   function check(manual){
     lastCheck=Date.now();
@@ -579,7 +657,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
       if(!r.ok)throw 0;return r.json();
     }).then(function(v){
       var newer=(v.version&&String(v.version)!==VER)||(v.buildId&&v.buildId!==BUILD);
-      if(newer){show('v'+v.version+(v.buildId?'（'+v.buildId+'）':''));return}
+      if(newer){newId=String(v.version||'')+'@'+(v.buildId||'');show('v'+v.version+(v.buildId?'（'+v.buildId+'）':''));return}
       if(reg&&reg.waiting&&navigator.serviceWorker.controller){show();return}
       if(manual&&!newLabel){setBtn('已是最新 v'+VER);clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
     }).catch(function(){
@@ -595,7 +673,7 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',function(){
       navigator.serviceWorker.register('./sw.js').then(function(r){
-        reg=r;
+        reg=r;resume(r);
         if(r.waiting&&navigator.serviceWorker.controller)show();
         r.addEventListener('updatefound',function(){
           var w=r.installing;if(!w)return;
@@ -644,9 +722,9 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 <li><b>破茶寮</b>：每趟從這裡出發。輩分：十級難度，每級多一條規矩，任一位主角通關就解開下一級。今日牌局：每天同一位主角、同一張地圖、同一副起手牌。輸給哪位八將，瞎眼琴師就講那人當年在天仙局做了什麼。通關後可選主角的結局或千門的結局；四位主角都通關，才有「離開江湖」。</li>
 <li><b>破茶寮的人</b>：老掌櫃收銅錢（每趟照勝場、打倒的王、通關給），把三張新牌、三件新遺物和三件改規矩的遺物放進之後的隨機池。師父：用某位主角打倒提將，就寄信解開那位主角的第二套起手牌。阿福：說出下一趟第二、三幕先碰到哪位八將，和頭一件江湖傳聞。</li>
 <li><b>練習桌</b>：自選對手和習慣，也能隨機。不算輩分、不存檔。打完告訴你剋到、打平、被剋各幾手，和他用了哪種習慣。</li>
-<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下次出牌兩倍（空手不算；江湖傳聞裡的留到下一場真正出牌）。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯賠 15 兩，不賠生命；押中多拿 10 兩。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
+<li><b>改規矩的遺物</b>：打倒第一、二幕的王後三選一，整趟有效。和氣生財：打平時你的牌 ×1.25。風生水起：風聲滿時火將只打你 3，你下次出牌兩倍（空手不算；江湖傳聞裡的留到下一場真正出牌）。一言九鼎：說到做到多打 6；吹牛被拆穿，風聲 +2。押上身家：加碼押錯，銀兩有 15 兩就賠 15 兩、不賠生命，不到 15 兩照賠生命；押中多拿 10 兩（金蟬脫殼護身時押錯不賠）。借刀殺人：你打出他帶來的牌，改用朱紅那面打他，效果再 ×1.5。背水一戰：生命一半以下，剋到他效果兩倍，不能加碼。遺物列上框線是雙線的，就是這種。</li>
 <li><b>主角</b>：開局四選一。沈三手（控牌，新手推薦）：生命 +5，每回合看得到他一張暗牌的牌名。柳如煙（陷阱流）：陷沒被攻剋到，一定留下埋伏；普通陷被攻剋到不留，牌上寫「被剋也留下 1 個埋伏」的（如絆索）照牌面；吹牛被拆穿不升風聲；開局多帶絆索。鐵算盤（經濟流）：加碼押中多拿 5 兩；開局多 20 兩和一張抽水。啞巴阿七（風聲流）：不能喊牌；剋到他時，風聲每 1 點效果 +65%；用守剋到他：風聲 −1。</li>
-<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。他照同一個習慣出牌（出的是習慣瞄準的那一類）時被你剋中，累計兩次（不必連續）：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，多半出攻加碼（手上沒攻牌、或反過來釣你時會出別的）。影子：拿你牌組的複本跟你打。</li>
+<li><b>千門八將</b>：第二幕的風將、謠將、反將、提將各讀你一件事。第三幕的脫將、除將、火將各讀你兩件事；正將（第三幕第七站，三條路都會碰上）和影子什麼都讀。他讀什麼，寫在名字底下；他看到的，你也看得到（「牌局細節」紀錄裡「你出過」那行）。他照同一個習慣出牌（出的是習慣瞄準的那一類）時被你剋中，累計兩次（不必連續）：他反過來釣你，照舊喊，卻出剋你的牌。脫將：半血後倒數三回合要逃。除將：半血時求和一次。火將：你升風聲後，多半出攻加碼（手上沒攻牌就出別的；反過來釣你時多半改出陷）。影子：拿你牌組的複本跟你打。</li>
 <li><b>升級</b>：強化你用那面（數字 +3，千術改成不升風聲），或削弱朱紅那面（他用時主效果減半，剋到／打平／被剋的附帶不變；千術直接無效）。每張牌只能升級一次。</li>
 <li><b>六路新牌</b>：爆發、暗算、控場、陷阱、吹牛、加碼，每次只出其中三路。爆發、暗算、控場、陷阱這四路收滿 3 張就成套。爆發：每張攻多打 3。暗算：每場第一次千術不升風聲，他開局中毒 3 層。控場：開局風聲 −1，守多回 3。陷阱：每個埋伏多打 4。吹牛、加碼不成套；吹牛、加碼、陷阱也是流派：牌組裡每張這路的牌，開局多 1 點底氣、1 個籌碼或 1 個埋伏，每種最多 2，不必收滿 3 張。陷阱這路三張：絆索（被剋也留下埋伏）、連環扣（他踩中時每個埋伏多算一次）、引蛇（喊守打它不算吹牛；他出陷（打平），多埋 1 個）。這些牌他也會抽到，用朱紅那面埋伏你。</li>
 <li><b>底氣（吹牛流）</b>：你喊的和出的不同，又剋到他：吹牛成功，底氣 +1，最多 5，每場歸零。互不相剋：不加。虛張（攻）：吹牛成功時再多打底氣 ×2。面不改色（守）：打出時底氣 +1，下次吹牛被拆穿不升風聲。兩邊代價不同：你被拆穿升風聲，他被拆穿失去 4 生命，所以他用面不改色是免掉那 4 生命。空城計（千術）：打底氣 ×4，底氣歸零。你底氣越高，他越不信你喊的，越常出和你喊的同一類。他抽到虛張時，也比較常吹牛。</li>
@@ -789,14 +867,14 @@ const FOE={
  boss:{name:'賭坊老闆',hp:50,cards:['shai','shai','tou','yao'],ai:'boss',boss:1,
   pool:['boss1','boss2','boss3','boss4','boss5','boss6','boss7'],habit:'沉得住氣，手上最多的那一類是他的明牌。',shoutHabit:'喊牌常常吹牛；他信不信你喊的，要看你之前老不老實。'},
  // v24 千門八將. tier 2 = act 2 (reads one thing), 3 = act 3 (reads two), 4 = 正將／影子 (reads everything)
- feng:{name:'風將',hp:42,cards:['dun','zhen','zhen','shai'],ai:'feng',tier:2,pool:['feng1','feng2','feng3','feng4','feng5','feng6','feng7'],read:'讀你這一場出過哪些類別。',habit:'耳目靈通，記得你每一手。',shoutHabit:'從不喊牌，也不理你喊什麼。'},
+ feng:{name:'風將',hp:42,cards:['dun','zhen','zhen','shai'],ai:'feng',tier:2,pool:['feng1','feng2','feng3','feng4','feng5','feng6','feng7'],read:'讀你這一場出過哪些類別。',habit:'耳目靈通，記得你每一手。',shoutHabit:'不主動喊牌，抽到虛張時有時會喊；你喊什麼他不理，但你籌碼越多，他越常出和你喊的同一類。'},
  yaoj:{name:'謠將',hp:44,cards:['dao','dao','yao','zhen'],ai:'yaoj',tier:2,liar:1,pool:['yaoj1','yaoj2','yaoj3','yaoj4','yaoj5','yaoj6'],read:'讀你喊的牌。',habit:'專放消息，專聽消息。',shoutHabit:'他喊的牌一定是假的；謊話被拆穿也不扣他生命。'},
- fan:{name:'反將',hp:40,cards:['gun','dun','zhen','shai'],ai:'fan',tier:2,pool:['fan1','fan2','fan3','fan4','fan5','fan6'],read:'讀你手上各類有幾張。',habit:'看你的牌下菜。',shoutHabit:'永遠喊你手上最多的那一類。'},
+ fan:{name:'反將',hp:40,cards:['gun','dun','zhen','shai'],ai:'fan',tier:2,pool:['fan1','fan2','fan3','fan4','fan5','fan6'],read:'讀你手上各類有幾張。',habit:'看你的牌下菜。',shoutHabit:'喊你手上最多的那一類；你手上沒有攻守陷時，喊他自己要出的；抽到虛張時有時會改喊別的。'},
  ti:{name:'提將',hp:58,cards:['zhen','zhen','dun','yao'],ai:'ti',tier:2,boss:1,amb0:2,pool:['ti1','ti2','ti3','ti4','ti5','ti6'],read:'讀你什麼時候加碼。',habit:'開局就先埋好伏（堂主以上更多），半血再補一個。',shoutHabit:'喊牌一半真一半假；你喊的，他看你老不老實再決定信不信。'},
  tuo:{name:'脫將',hp:44,cards:['dao','dao','dun','yao'],ai:'tuo',tier:3,esc:1,pool:['tuo1','tuo2','tuo3','tuo4','tuo5','tuo6'],read:'讀上一手誰剋誰，還有雙方血量。',habit:'打不贏就跑：半血後倒數三回合，沒打倒他就帶著你 20 兩溜走。',shoutHabit:'喊牌多半說真話。'},
  chu:{name:'除將',hp:46,cards:['dun','dun','yao','shai'],ai:'chu',tier:3,truce:1,pool:['chu1','chu2','chu3','chu4','chu5','chu6'],read:'讀你的血量和風聲。',habit:'半血時會開口求和一次。',shoutHabit:'喊牌多半說真話。'},
- huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3','huo4','huo5','huo6'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手多半出「攻」並加碼（手上沒攻牌、或反過來釣你時會出別的）。',shoutHabit:'從不喊牌。'},
- zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3','zheng4','zheng5','zheng6'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'喊牌一直是真的，直到收網那一手。'},
+ huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3','huo4','huo5','huo6'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手多半出「攻」並加碼（手上沒攻牌就出別的；反過來釣你時多半改出「陷」）。',shoutHabit:'不主動喊牌，抽到虛張時有時會喊。'},
+ zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3','zheng4','zheng5','zheng6'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'多半喊真話，收網那一手才騙你；但喊完到亮牌之間，他看過你的牌（千里眼、迷香）、抽到虛張、反過來釣你、你籌碼多、他的牌被拿走或他用了千術時，都可能改出別的。'},
  ying:{name:'影子',hp:75,cards:[],ai:'ying',tier:4,boss:1,shadow:1,fixed:1,pool:['ying1','ying2'],read:'什麼都讀：你出過的、上一手、你喊的、你加碼的。',habit:'拿你牌組的複本跟你打；半血後反著學你。',shoutHabit:'你多老實他就多老實；半血後反過來。'},
 };
 const TELL={y:'他用指節敲了兩下桌面。',n:'他神色如常，慢慢喝了口茶。'};
@@ -1291,7 +1369,7 @@ const RELICS={
  hexi:{rule:1,name:'和氣生財',txt:'打平（雙方同類）：你的牌 ×1.25。'},
  fengsheng:{rule:1,name:'風生水起',txt:'風聲滿：火將只打你 3（原 10），你下次出牌效果兩倍（空手不算；江湖傳聞裡的留到下一場真正出牌）。'},
  jiuding:{rule:1,name:'一言九鼎',txt:'說到做到：多打 6（原 4）。吹牛被拆穿：風聲 +2。'},
- shenjia:{rule:1,name:'押上身家',txt:'加碼押錯：賠 15 兩，不賠生命（銀子不夠才賠生命）。押中：多拿 10 兩。'},
+ shenjia:{rule:1,name:'押上身家',txt:'加碼押錯：賠 15 兩，不賠生命（銀子不夠才賠生命；金蟬脫殼護身時不賠）。押中：多拿 10 兩。'},
  jiedao:{rule:1,name:'借刀殺人',txt:'你打出他帶來的牌：改用朱紅的敵用面打他，再 ×1.5。'},
  beishui:{rule:1,name:'背水一戰',txt:'生命一半以下：剋到他效果兩倍，不能加碼。'},
  laohua:{name:'老花鏡',txt:'每場第一回合：看到他一張暗牌的牌名。'},
@@ -1492,6 +1570,7 @@ if(typeof module!=='undefined')module.exports=QM;
 {
 const $=id=>document.getElementById(id),D=QM.DEFS,C=QM.CFG;
 let S=null,run=null,timer=[],dsel=null,dseen=0;
+window.QMBusy=()=>!!run; // 已開始一趟（含牌局、地圖、練習）：pwa.js 用它決定晚到的新版換手要不要自動重載（r1 F4）
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // v31 角色立繪：四位主角、千門八將、影子。第一幕的對手沒有立繪。
 const PORT=new Set(['shen','liu','tie','qi','feng','yaoj','fan','ti','tuo','chu','huo','zheng','ying','pa','da','yao','lao','boss']),PTALL=new Set(['pa','da','yao','lao','boss']);
@@ -1913,7 +1992,7 @@ function fxLines(L){
  const sec=[['埋伏',L.amb],['喊牌',L.sh],['籌碼',L.ch]].filter(([,x])=>x&&x.length).map(([k,x])=>`<span><b>${k}</b>${nb(esc(x.join('；')))}</span>`).join('');
  return`<p class="fx fxg"><b>你的牌</b>${g?nb(g):'沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r?nb(r):'沒打到你'}</p>`+(sec?`<p class="fx fx2">${sec}</p>`:'')+firstNotes();
 }
-function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他眼睛往門口瞟：${S.esc} 回合內沒打倒他，他帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(`火將盯上你：之後 ${S.huoQ} 手他多半出攻，還加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他照著你的牌組打：每張都是你的牌，用你用那面');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
+function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他眼睛往門口瞟：${S.esc} 回合內沒打倒他，他帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(S.huoEat>=2?`火將盯上你，想反過來釣你：${S.phase!=='done'&&S.huoQs>0?'這手':'下一手'}他多半出陷，還加碼`:`火將盯上你：之後 ${S.huoQ} 手他多半出攻，還加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他照著你的牌組打：每張都是你的牌，用你用那面');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
 function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
 function recLine(){const r=QD.eRecord(S);if(!r.last.length)return'他還沒亮過牌。';return`他出過：攻 ${r.n.a}、守 ${r.n.d}、陷 ${r.n.t}；最近三手：${r.last.map(c=>CC[c]).join('、')}（最新在後）`}
 // ---------- v42 新手教學：第一場帶著打三手，每一步只開一個按鈕 ----------
@@ -2024,8 +2103,8 @@ function render(){
   else acts=`<button class="btn pri" data-da="cover">蓋「${QD.K[sel.k].name}」（${CC[sc]}）</button><button class="btn" data-da="unsel">取消</button>`;
  }else if(P==='bet'){
   pr=(S.bet.e?`${S.name}加碼了。`:`${S.name}沒加碼。`)+'你要不要加碼？'+(tut&&S.round<=2?'（加碼就是押注：覺得這張剋得到他就押，沒把握就不押。）':'');
-  {const cv=S.cover.p&&S.cover.p.k?QD.face(S.cover.p.k,'p',S.cover.p.u):{},ls=cv.hedge||QD.CFG.bet,kd=S.chip.p||run.deck.some(k=>QM.TAG[k]==='k');const nb=S.rel.includes('beishui')&&S.hp.p<=S.max.p/2,sj=S.rel.includes('shenjia')&&run.silver+S.silverGain>=QD.CFG.sjLose;
-  acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>${S.cover.p&&S.cover.p.k&&QD.K[S.cover.p.k].c==='d'?`你這張牌的反彈${cv.heal?'和回血':''}加倍（擋下的量不變）`:'你這張牌的效果加倍'}${sj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cv.allin?`，梭哈再花光籌碼多打 ${allinX(S.chip.p,cv.allin)}`:''}${kd?'，籌碼 +1':''}</span><span><i class="cc c-bad">他剋你</i>${sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${kd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（押 ${sj?QD.CFG.sjLose+' 兩':ls+' 生命'}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
+  {const cv=S.cover.p&&S.cover.p.k?QD.face(S.cover.p.k,'p',S.cover.p.u):{},ls=cv.hedge||QD.CFG.bet,cu=S.chip.p<QD.CFG.chipMax,cd=S.chip.p>0;const nb=S.rel.includes('beishui')&&S.hp.p<=S.max.p/2,hsj=S.rel.includes('shenjia'),sj=hsj&&(S.silver0||0)+S.silverGain>=QD.CFG.sjLose,shd=!!(S.shield&&S.shield.p);
+  acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>${S.cover.p&&S.cover.p.k&&QD.K[S.cover.p.k].c==='d'?`你這張牌的反彈${cv.heal?'和回血':''}加倍（擋下的量不變）`:'你這張牌的效果加倍'}${hsj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cv.allin?`，梭哈再花光籌碼多打 ${allinX(S.chip.p,cv.allin)}`:''}${cu?'，籌碼 +1':''}</span><span><i class="cc c-bad">他剋你</i>${shd?'你押錯不賠（金蟬脫殼護身）':sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${cd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake&&cu?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（${shd?'金蟬脫殼護身，押錯不賠':'押 '+(sj?QD.CFG.sjLose+' 兩':ls+' 生命')}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
  }else if(P==='done'){
   {const ca=L.a?'「'+CC[L.a]+'」':'空手',cb=L.b?'「'+CC[L.b]+'」':'空手';pr=L.win.p?`你剋到他了：你的${ca}剋他的${cb}。`:L.win.e?`被他剋了：他的${cb}剋你的${ca}。`:L.a&&L.a===L.b?`兩邊都出${ca}，互不相剋，各照牌面算。`:`你出${ca}、他出${cb}，互不相剋，各照牌面算。`}
   acts=`<button class="btn pri" data-da="next">下一回合</button>`;
