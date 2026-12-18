@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="千門">
+<meta name="qm-build" content="6f18f868919bee6e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -419,6 +420,9 @@ body[data-act] .tablez.hot{box-shadow:inset 0 0 0 999px rgba(110,30,22,.45)}
 body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px + env(safe-area-inset-bottom));padding-bottom:10px}
 .updbar span{flex:1 1 200px;font-weight:700}
 .updbar .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+/* v50（AGY #2、L1、L2）：提示條按鈕不換行、不被擠窄；提示條出現時茶寮等視窗底部讓出提示條的高度，捲到底時版本列不被蓋住 */
+.updbar .btn{white-space:nowrap;flex:0 0 auto}
+body:has(#qmUpdBar:not([hidden])) .sheet{padding-bottom:calc(var(--qm-updh,0px) + 32px + env(safe-area-inset-bottom))}
 /* v45 亮牌畫面：剋印等兩張都翻開才出現；被剋變灰蓋印、打平兩邊蓋印；牌下大數字；生效那一行放大；上一手留一行 */
 .dktable:not(.v) .slot::after{display:none}
 .slot.lose::after,.slot.tie::after{position:absolute;right:-8px;top:-10px;padding:1px 5px;font-size:15px;font-weight:900;line-height:24px;letter-spacing:.05em;border:2px solid #F3EAD6;transform:rotate(-8deg)}
@@ -458,7 +462,7 @@ body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px +
 </head>
 <body>
 <div class="wrap">
-<header><h1>千門<small><span class="qnw">原型第四十九版</span>・<span class="qnw">說明照實際寫</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
+<header><h1>千門<small><span class="qnw">原型第五十版</span>・<span class="qnw">更新流程簡化</span><span class="qnw">（數值為暫定）</span></small></h1><div class="acts"><button class="btn" id="rb">規則</button><button class="btn" id="rs">重新開始</button></div></header>
 <div class="runbar" id="runbar"></div>
 <section id="battle" hidden aria-label="牌局">
 <div class="foez" id="bfz">
@@ -535,119 +539,110 @@ body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px +
 <script>// 千門 手機 App（PWA）：註冊離線快取、顯示版本、「檢查更新」按鈕和新版本提示條。
 // 做法沿用墨勢對決（ink-duel docs/ROADMAP.md「版本號與自動更新提示條」）：
 // 繞過快取讀 version.json ＋ service worker 換版偵測，兩種都會跳出「發現新版本・立即更新」。
+// v50（D27／D28）：只在新版真的接手（controllerchange）時才重新載入；不設逾時重載、不用跨重載旗標。
+//   接手時在旅程中 → 不重載，提示條改「新版已就緒・這趟打完再按」，按了才重載（r1-F4：旅程只在記憶體，按了整趟重來）；
+//   r3：「新版接手」只認身分——問接管的 SW 是哪一版（QM_ID），和這頁不同才算；問到是同一版（例：這頁自己的 SW 第一次接管）不算；
+//       問不到（假環境、不回 QM_ID 的舊 SW）照 r2 以前的判法；
+//   按下 20 秒還沒接手 → 提示「更新卡住了…」＋「知道了」，之後新版接手照上一條處理；
+//   按下時找不到新版（斷網、新版裝不起來）→ 不重載，提示「連不上網路，等一下再試」。
 (function(){
-  var VER='49', BUILD='2026-12-16 23:10';
+  var VER='50', BUILD='2026-12-18 21:16';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
-  // ID：版號＋建置編號（r2 F3：同一分鐘建置的兩版建置編號相同，只比建置編號會誤判已更新）
-  var ID=VER+'@'+BUILD;
-  var reg=null,newLabel='',newId='',lastCheck=0,resetT=0;
-  // 更新進行中的旗標（r5 F2）：按「立即更新」後若 5 秒內沒換手就先重載，重載後的頁面靠這個旗標接手——
-  // 有等待中的新版就再送一次 SKIP_WAITING，等換手（controllerchange）再重載一次。
-  // 只存在這個分頁（sessionStorage），名字帶路徑（正式版／預覽版同網域各算各的）；最多重載 FLOW_MAX 次、FLOW_TTL 後作廢，不會無限重載。
-  var FLOW_KEY='qmUpdFlow@'+location.pathname,FLOW_MAX=3,FLOW_TTL=90000,reloading=false;
-  // r2 F1：sessionStorage 不存在或寫不進去時，旗標改存在 window.name（同一個分頁重載後還在）；前綴＝FLOW_KEY+'='，只存旗標 JSON
-  var WN=FLOW_KEY+'=';
-  function wnGet(){try{var n=window.name;if(typeof n==='string'&&n.indexOf(WN)===0)return n.slice(WN.length)}catch(e){}return null}
-  function wnClear(){try{if(wnGet()!==null)window.name=''}catch(e){}}
-  function ssDel(){try{sessionStorage.removeItem(FLOW_KEY)}catch(e){}}
-  function readFlow(){
-    var f=null;try{f=JSON.parse(sessionStorage.getItem(FLOW_KEY)||'null')}catch(e){}
-    if(!f){try{f=JSON.parse(wnGet()||'null')}catch(e){f=null}}
-    if(f&&Date.now()-f.t<FLOW_TTL)return f;
-    if(f){ssDel();wnClear()}return null;
-  }
-  // 回傳旗標有沒有寫進去（兩處都寫不進才算失敗；失敗時不准做會丟掉更新意圖的逾時重載）
-  function setFlow(f){
-    if(!f){ssDel();wnClear();return true}
-    var j=JSON.stringify(f);
-    try{sessionStorage.setItem(FLOW_KEY,j);wnClear();return true}catch(e){}
-    try{window.name=WN+j;if(wnGet()===j)return true}catch(e){}
-    return false;
-  }
-  function flowReload(){ // 更新流程內的重載：計次，到上限就停
-    if(reloading)return;var f=readFlow();
-    if(f){if(f.n>=FLOW_MAX){setFlow(null);flowing=false;return}f.n++;setFlow(f)}
-    reloading=true;location.reload();
-  }
-  var flow=readFlow(),flowing=!!flow;
-  // r1 F4：逾時重載回首頁後，玩家可能已經開始一趟（這一趟只在記憶體，重載就沒了）。
-  // 這時晚到的換手不自動重載，改跳提示條讓玩家自己按；不在對局中才自動重載。對局狀態由 ui_head.js 的 QMBusy 提供。
-  function busy(){try{return!!(window.QMBusy&&window.QMBusy())}catch(e){return false}}
-  // 重載後的頁面發動的自動重載一律走這裡（r2 F2）：對局中就結束流程、跳提示條讓玩家自己按
-  function autoReload(label){if(busy()){setFlow(null);flowing=false;show(label)}else flowReload()}
-  if(flow&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!readFlow())return;
-    autoReload();
-  });
+  var TX={ready:'新版已就緒・這趟打完再按',stuck:'更新卡住了：請把千門從多工畫面滑掉，再重新打開',offline:'連不上網路，等一下再試'};
+  var reg=null,newLabel='',lastCheck=0,resetT=0,stallT=0,reloading=false;
+  // state：idle 沒在更新／applying 已按「立即更新」、等新版接手／ready 新版已接手、等玩家按
+  var state='idle';
+  var SW=('serviceWorker' in navigator)?navigator.serviceWorker:null;
+  var ctrl=!!(SW&&SW.controller); // 這頁目前有沒有 SW 在管（沒有→有＝第一次安裝的接手，不算換版；r1-F2：每次換手都更新）
+  var cand=null,tries=0,gen=0; // 已請它接手的新版；它失效（redundant）時重找的次數；gen：第幾次按更新（r3-F4：舊一次的非同步回覆不准改狀態）
+  var ID=(function(){var m=typeof document.querySelector==='function'?document.querySelector('meta[name="qm-build"]'):null;return m?m.getAttribute('content')||'':''})(); // 這頁首頁的建置身分（r2-F3）
+  // v49 的跨重載旗標（qmUpdFlow@…，存在 sessionStorage 或 window.name）v50 起不用：載入時清掉；window.name 不是旗標就不動
+  (function(){var P='qmUpdFlow@';
+    try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf(P)===0)sessionStorage.removeItem(k)}}catch(e){}
+    try{var n=window.name;if(typeof n==='string'&&n.indexOf(P)===0)window.name=''}catch(e){}
+  })();
   function el(id){return document.getElementById(id)}
-  // 提示條的高度寫進 --qm-updh：教學框（.coach，貼底）在提示條出現時改貼在提示條上面，按鈕不會被蓋住（r5 F3）。
-  // 用 ResizeObserver：不論提示條怎麼被打開、文字換幾行、轉向，高度都會跟著更新。
-  (function(){var bar=el('qmUpdBar');if(!bar||!window.ResizeObserver)return;
-    new ResizeObserver(function(){document.documentElement.style.setProperty('--qm-updh',(bar.hidden?0:bar.offsetHeight)+'px')}).observe(bar)})();
+  // 對局狀態由 ui_head.js 的 QMBusy 提供（這一趟只在記憶體，重載就沒了）
+  function busy(){try{return!!(window.QMBusy&&window.QMBusy())}catch(e){return false}}
+  function reload(){if(reloading)return;reloading=true;location.reload()}
+  // 提示條的高度寫進 --qm-updh：教學框（.coach，貼底）和茶寮視窗在提示條出現時讓出位置（r5 F3、v50 L1）。
+  (function(){var b=el('qmUpdBar');if(!b||!window.ResizeObserver)return;
+    new ResizeObserver(function(){document.documentElement.style.setProperty('--qm-updh',(b.hidden?0:b.offsetHeight)+'px')}).observe(b)})();
   function setBtn(t){Q.label=t;var b=el('qmUpd');if(b)b.textContent=t}
-  function show(label){
+  // 提示條：txt 文字；go 主按鈕文字（空＝不顯示）；no 次按鈕文字
+  function bar(txt,go,no){
+    var t=el('qmUpdTxt');if(t)t.textContent=txt;
+    var g=el('qmUpdGo');if(g){g.hidden=!go;if(go)g.textContent=go}
+    var n=el('qmUpdNo');if(n)n.textContent=no;
+    var b=el('qmUpdBar');if(b)b.hidden=false;
+  }
+  function stopStall(){clearTimeout(stallT);stallT=0}
+  function show(label){ // 發現新版本（更新進行中不蓋掉當下的提示）
     newLabel=label||newLabel||'新版';
-    if(flowing)return; // 更新進行中（重載後接手）：不再跳提示條
-    var t=el('qmUpdTxt');if(t)t.textContent='發現新版本 '+newLabel+'（目前 v'+VER+'）';
-    var bar=el('qmUpdBar');if(bar)bar.hidden=false;
+    if(state!=='idle')return;
+    bar('發現新版本 '+newLabel+'（目前 v'+VER+'）','立即更新','等一下');
     setBtn('有新版・點此更新');
   }
-  function getWaiting(){
-    if(!reg)return Promise.resolve(null);
-    if(reg.waiting)return Promise.resolve(reg.waiting);
-    return reg.update().catch(function(){}).then(function(){
-      if(reg.waiting)return reg.waiting;
-      var w=reg.installing;if(!w)return null;
-      return new Promise(function(res){
-        var to=setTimeout(function(){res(null)},15000);
-        w.addEventListener('statechange',function(){
-          if(w.state==='installed'){clearTimeout(to);res(w)}
-          else if(w.state==='redundant'){clearTimeout(to);res(null)}
-        });
-      });
+  function ready(){state='ready';stopStall();bar(TX.ready,'立即更新','等一下');setBtn('有新版・點此更新')}
+  function fail(){state='idle';stopStall();newLabel='';bar(TX.offline,'','知道了');setBtn('檢查更新')}
+  function stuck(){stallT=0;if(state==='applying')bar(TX.stuck,'','知道了')}
+  // 問某個 SW 是哪一版：回 {ver,build,id}；沒有對象、舊版 SW 不回話、1.5 秒沒回＝null（問不到）
+  function who(w){return new Promise(function(res){
+    var c=w||(SW&&SW.controller);if(!c||typeof MessageChannel!=='function'){res(null);return}
+    var ch=new MessageChannel(),t=setTimeout(function(){res(null)},1500);
+    ch.port1.onmessage=function(e){clearTimeout(t);res(e.data||null)};
+    try{c.postMessage('QM_ID',[ch.port2])}catch(e){clearTimeout(t);res(null)}
+  })}
+  function other(d){return d.ver!==VER||d.build!==BUILD||(!!ID&&d.id!==ID)} // d 不是這頁這一版
+  // 新版已接手：按了更新、不在旅程中 → 重載；其餘（旅程中、沒按更新的分頁）→ 提示條等玩家按
+  function taken(){if(state==='applying'&&!busy())reload();else ready()}
+  if(SW)SW.addEventListener('controllerchange',function(){
+    var first=!ctrl;ctrl=true;
+    who().then(function(d){
+      if(state==='ready')return;
+      // r3-F1：同分鐘的新版第一次接管也算；問不到身分照舊（第一次安裝的接手不算）。
+      // 按了更新後的「換手」（不是第一次接管）＝控制這頁的 SW 程式換了，一律算新版接手（U7：同身分、不同位元組的新版）
+      if(d?(other(d)||(state==='applying'&&!first)):(state==='applying'||!first))taken();
+      else if(state==='applying')go(1); // r3-F2：接管的是這頁自己這一版，不重載；繼續找新版，找不到就報連不上
     });
+  });
+  function live(w){return w&&w.state!=='redundant'?w:null}
+  function find(){ // 等待中或安裝中的新版（已失效的不算）；都沒有＝找不到新版
+    if(!reg)return Promise.resolve(null);
+    var w=live(reg.waiting);if(w)return Promise.resolve(w);
+    return reg.update().catch(function(){}).then(function(){return live(reg.waiting)||live(reg.installing)});
+  }
+  // 找新版、請它接手。r1-F3：一直盯著它；它失效（被更新的版本取代、裝不起來）就重找，最多 3 次，找不到才算連不上。
+  // 失效那一刻瀏覽器可能還沒換上取代它的版本：失效後的重找 n＞0，找不到就隔 0.5 秒再找，最多 6 次
+  function go(n){
+    var g=gen;function cur(){return g===gen&&state==='applying'} // r3-F4：這一輪還是最新一次按更新才處理
+    find().then(function(w){
+      if(!cur())return;
+      if(!w){
+        // r2-F4：有一版正在啟用、還沒接管（等待中、安裝中都空了）→ 不算找不到，等它接手（controllerchange）；20 秒沒接手照卡住處理
+        // r3-F3：只認「正在啟用」；已啟用的那一版往下問身分（這頁沒被接管時它可能就是這頁自己這一版）
+        var a=reg&&live(reg.active);if(a&&a.state==='activating'&&a!==SW.controller)return;
+        if(n&&n<6){setTimeout(function(){if(cur())go(n+1)},500);return}
+        // r2-F3：接管這頁的（沒有接管者就看已啟用的那一版）不是這頁這一版 → 新版早就接手了，照接手處理；否則＝連不上
+        who(SW.controller||a).then(function(d){if(!cur())return;if(d&&other(d))taken();else fail()});
+        return;
+      }
+      if(cand!==w){cand=w;w.addEventListener('statechange',function(){
+        if(state!=='applying'||cand!==w)return;
+        if(w.state==='installed')w.postMessage('SKIP_WAITING');
+        else if(w.state==='redundant'){if(++tries<=3)go(1);else fail()}
+      })}
+      if(w===reg.waiting||w.state==='installed')w.postMessage('SKIP_WAITING');
+    }).catch(function(){if(cur())fail()});
   }
   function apply(){
+    if(state==='ready'){reload();return}
+    if(state!=='applying'){state='applying';tries=0}
+    gen++;
+    // 更新中再按（例如卡住提示之後）＝重試：重新找新版、重新計 20 秒
     setBtn('更新中…');var g=el('qmUpdGo');if(g)g.textContent='更新中…';
-    getWaiting().then(function(w){
-      if(!w&&reg&&reg.waiting)w=reg.waiting;
-      var inst=!w&&reg?reg.installing:null; // r2 F1：新版裝了超過 15 秒還在安裝
-      if(!w&&!inst){location.reload();return} // 沒有等待中的新版（例如斷網）：只重新載入，不刪現役快取
-      // from：按下時的版號＋建置，重載後不是它就代表已經換到新版（to 可能還沒拿到）
-      var saved=setFlow({n:0,t:Date.now(),to:newId,from:ID});
-      if(inst&&saved){flowReload();return} // 留下旗標再重載，重載後的頁面等它裝好再送 SKIP_WAITING
-      // 以下是玩家自己按的這一頁：換手就重載，不看對局中
-      var done=false;
-      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!done){done=true;flowReload()}});
-      if(w)w.postMessage('SKIP_WAITING');
-      else if(inst.state==='installed')inst.postMessage('SKIP_WAITING');
-      else inst.addEventListener('statechange',function(){if(inst.state==='installed')inst.postMessage('SKIP_WAITING')});
-      if(saved)setTimeout(function(){if(!done){done=true;flowReload()}},5000); // 逾時沒換手：先重載（不刪快取），重載後的頁面照旗標接手
-      else setTimeout(function(){if(!done&&!reloading){flowing=false;show()}},20000); // 旗標寫不進去：留在本頁等換手，20 秒時重新顯示提示條
-    }).catch(function(){location.reload()});
-  }
-  function resume(r){ // 重載後接手更新流程
-    if(!flow||reloading)return;
-    if((flow.to&&flow.to===ID)||(flow.from&&flow.from!==ID)){setFlow(null);flowing=false;return} // 已經是新版
-    setBtn('更新中…');
-    var tm=0;
-    // 結束流程（清旗標）只在新版裝不起來（redundant）或確定沒有新版時；新版還在 installing／waiting／activating 時不清（r1 F1）
-    function giveUp(){clearTimeout(tm);setFlow(null);flowing=false;if(r.waiting&&navigator.serviceWorker.controller)show()}
-    // 等太久（20 秒）：重新顯示提示條讓玩家自己按，但保留旗標和換手監聽——新版之後接手，照樣載入新版（r1 F1）
-    function stall(){if(reloading)return;var f=readFlow();if(!f)return;f.t=Date.now();setFlow(f);flowing=false;show()}
-    function wait(){clearTimeout(tm);tm=setTimeout(stall,20000)}
-    function skip(w){w.postMessage('SKIP_WAITING');wait()}
-    if(r.waiting){skip(r.waiting);return}
-    var w=r.installing;
-    if(w){w.addEventListener('statechange',function(){if(w.state==='installed')skip(w);else if(w.state==='redundant')giveUp()});wait();return}
-    if(r.active&&r.active.state==='activating'){wait();return} // 新版正在啟用：等 controllerchange
-    // 沒有等待中的新版：新版已接手但這頁是重載前就拿到的舊首頁 → 再重載一次（計次）；否則結束流程
-    if(!navigator.serviceWorker.controller){giveUp();return}
-    if(flow.to){autoReload();return}
-    // 按下時還不知道新版的建置編號（提示條由 SW 偵測觸發、版本檔還沒回來）：現在問一次版本檔
-    fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(v){
-      if((v.version&&String(v.version)!==VER)||(v.buildId&&v.buildId!==BUILD)){var f=readFlow();if(f){f.to=String(v.version||'')+'@'+(v.buildId||'');setFlow(f)}clearTimeout(tm);autoReload('v'+v.version+(v.buildId?'（'+v.buildId+'）':''))}else giveUp();
-    }).catch(giveUp);
+    stopStall();stallT=setTimeout(stuck,20000);
+    go();
   }
   function check(manual){
     lastCheck=Date.now();
@@ -657,27 +652,30 @@ body:has(#qmUpdBar:not([hidden])) .coach{bottom:calc(var(--qm-updh,0px) + 18px +
       if(!r.ok)throw 0;return r.json();
     }).then(function(v){
       var newer=(v.version&&String(v.version)!==VER)||(v.buildId&&v.buildId!==BUILD);
-      if(newer){newId=String(v.version||'')+'@'+(v.buildId||'');show('v'+v.version+(v.buildId?'（'+v.buildId+'）':''));return}
-      if(reg&&reg.waiting&&navigator.serviceWorker.controller){show();return}
+      if(newer){show('v'+v.version+(v.buildId?'（'+v.buildId+'）':''));return}
+      if(reg&&reg.waiting&&SW&&SW.controller){show();return}
+      // r3-F1：版本檔一樣（同一分鐘的新版）但接管這頁的已經是別的建置 → 新版已接手
+      return who().then(function(d){if(d&&other(d)){if(state==='idle')ready();return}
       if(manual&&!newLabel){setBtn('已是最新 v'+VER);clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
+      });
     }).catch(function(){
-      if(manual&&!newLabel){setBtn('連不上網路，等一下再試');clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
+      if(manual&&!newLabel){setBtn(TX.offline);clearTimeout(resetT);resetT=setTimeout(function(){if(!newLabel)setBtn('檢查更新')},2400)}
     });
   }
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target:null;if(!t)return;
-    if(t.closest('#qmUpd')){e.preventDefault();if(newLabel)apply();else check(true)}
+    if(t.closest('#qmUpd')){e.preventDefault();if(state!=='idle'||(newLabel&&reg&&reg.waiting))apply();else check(true)} // 還沒有裝好的新版：先檢查（裝好會跳提示條）
     else if(t.closest('#qmUpdGo')){e.preventDefault();apply()}
-    else if(t.closest('#qmUpdNo')){e.preventDefault();var b=el('qmUpdBar');if(b)b.hidden=true}
+    else if(t.closest('#qmUpdNo')){e.preventDefault();var b=el('qmUpdBar');if(b)b.hidden=true;stopStall()} // 玩家說等一下：不再跳卡住提示；新版接手照常處理
   });
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  if(SW&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./sw.js').then(function(r){
-        reg=r;resume(r);
-        if(r.waiting&&navigator.serviceWorker.controller)show();
+      SW.register('./sw.js').then(function(r){
+        reg=r;
+        if(r.waiting&&SW.controller)show();
         r.addEventListener('updatefound',function(){
           var w=r.installing;if(!w)return;
-          w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)show()});
+          w.addEventListener('statechange',function(){if(w.state==='installed'&&SW.controller)show()});
         });
       }).catch(function(){});
       setTimeout(function(){check(false)},2500);
@@ -874,7 +872,7 @@ const FOE={
  tuo:{name:'脫將',hp:44,cards:['dao','dao','dun','yao'],ai:'tuo',tier:3,esc:1,pool:['tuo1','tuo2','tuo3','tuo4','tuo5','tuo6'],read:'讀上一手誰剋誰，還有雙方血量。',habit:'打不贏就跑：半血後倒數三回合，沒打倒他就帶著你 20 兩溜走。',shoutHabit:'喊牌多半說真話。'},
  chu:{name:'除將',hp:46,cards:['dun','dun','yao','shai'],ai:'chu',tier:3,truce:1,pool:['chu1','chu2','chu3','chu4','chu5','chu6'],read:'讀你的血量和風聲。',habit:'半血時會開口求和一次。',shoutHabit:'喊牌多半說真話。'},
  huo:{name:'火將',hp:42,cards:['huoq','huoq','gun','gun'],ai:'huo',tier:3,huo:1,pool:['huo1','huo2','huo3','huo4','huo5','huo6'],read:'讀你這一場升了幾次風聲，和你上一手。',habit:'你每升一次風聲，他下一手多半出「攻」並加碼（手上沒攻牌就出別的；反過來釣你時多半改出「陷」）。',shoutHabit:'不主動喊牌，抽到虛張時有時會喊。'},
- zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3','zheng4','zheng5','zheng6'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'多半喊真話，收網那一手才騙你；但喊完到亮牌之間，他看過你的牌（千里眼、迷香）、抽到虛張、反過來釣你、你籌碼多、他的牌被拿走或他用了千術時，都可能改出別的。'},
+ zheng:{name:'正將',hp:60,cards:['tian','tou','shai','dun'],ai:'zheng',tier:4,net:1,pool:['zheng1','zheng2','zheng3','zheng4','zheng5','zheng6'],read:'讀你信不信他喊的、你出過的類別、你什麼時候加碼。',habit:'先說真話養信用，等你照他喊的剋他兩次就收網。',shoutHabit:'多半喊真話，收網那一手才騙你；抽到虛張、或想反過來釣你時，喊的可能不是他要出的；喊完到亮牌之間，他看過你的牌（千里眼、迷香）、你籌碼多、他的牌被拿走或他用了千術時，都可能改出別的。'},
  ying:{name:'影子',hp:75,cards:[],ai:'ying',tier:4,boss:1,shadow:1,fixed:1,pool:['ying1','ying2'],read:'什麼都讀：你出過的、上一手、你喊的、你加碼的。',habit:'拿你牌組的複本跟你打；半血後反著學你。',shoutHabit:'你多老實他就多老實；半血後反過來。'},
 };
 const TELL={y:'他用指節敲了兩下桌面。',n:'他神色如常，慢慢喝了口茶。'};
@@ -918,7 +916,7 @@ function heal(S,s,n){const h=Math.max(0,Math.min(n,S.max[s]-S.hp[s]));S.hp[s]+=h
 function checkOver(S){if(S.over)return true;if(S._hold)return false;if(S.hp.p<=0||S.hp.e<=0){S.over={winner:S.hp.e<=0&&S.hp.p>0?'p':'e'};S.phase='over';log(S,S.over.winner==='p'?`你贏了${S.name}。`:`你被${S.name}打倒了。`,'sys');return true}return false}
 // 風聲滿的規則（牌局和江湖傳聞共用）：風聲回到 floor；風生水起只打 fsDmg、下一手兩倍；門神每場第一次只打 msDmg
 function windFull(rel,floor,msUsed){const fs=rel.includes('fengsheng'),ms=!fs&&rel.includes('menshen')&&!msUsed;return{wind:floor||0,fs,ms,dm:fs?CFG.fsDmg:ms?CFG.msDmg:CFG.windDmg}}
-function windUp(S){S.wind++;if(S.F.huo){S.huoQ++;log(S,`火將聽到風聲：他下一手多半出攻，還加碼。`,'bad')}let t=`風聲 ${S.wind}／${CFG.windMax}`;if(S.wind>=CFG.windMax){const x=windFull(S.rel,S.windFloor,S.msUsed);S.wind=x.wind;if(x.ms)S.msUsed=1;const h0=S.hp.p;hurt(S,'p',x.dm);const l=h0-S.hp.p;if(x.fs){S.windX=1;t+=`，風聲滿了。風生水起：火將只打你 ${l}，你下次出牌效果兩倍`}else{t+=`，風聲滿了，火將出手，你失去 ${l} 生命${x.ms?'（門神擋了一半）':''}`}}log(S,t,'wind');checkOver(S)}
+function windUp(S){S.wind++;if(S.F.huo){S.huoQ++;log(S,`火將聽到風聲，記下了。`,'bad')}let t=`風聲 ${S.wind}／${CFG.windMax}`;if(S.wind>=CFG.windMax){const x=windFull(S.rel,S.windFloor,S.msUsed);S.wind=x.wind;if(x.ms)S.msUsed=1;const h0=S.hp.p;hurt(S,'p',x.dm);const l=h0-S.hp.p;if(x.fs){S.windX=1;t+=`，風聲滿了。風生水起：火將只打你 ${l}，你下次出牌效果兩倍`}else{t+=`，風聲滿了，火將出手，你失去 ${l} 生命${x.ms?'（門神擋了一半）':''}`}}log(S,t,'wind');checkOver(S)}
 function calm(S){if(S.wind>0){S.wind--;log(S,`風聲降到 ${S.wind}／${CFG.windMax}`,'sys')}}
 const handCats=h=>h.filter(c=>K[c.k].c!=='s').map(c=>K[c.k].c);
 function bossRead(S){ // public: his most common cat (明牌) and the cat that beats your counter to it
@@ -1992,7 +1990,9 @@ function fxLines(L){
  const sec=[['埋伏',L.amb],['喊牌',L.sh],['籌碼',L.ch]].filter(([,x])=>x&&x.length).map(([k,x])=>`<span><b>${k}</b>${nb(esc(x.join('；')))}</span>`).join('');
  return`<p class="fx fxg"><b>你的牌</b>${g?nb(g):'沒打到他'}</p><p class="fx fxr"><b>他的牌</b>${r?nb(r):'沒打到你'}</p>`+(sec?`<p class="fx fx2">${sec}</p>`:'')+firstNotes();
 }
-function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他眼睛往門口瞟：${S.esc} 回合內沒打倒他，他帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0)w.push(S.huoEat>=2?`火將盯上你，想反過來釣你：${S.phase!=='done'&&S.huoQs>0?'這手':'下一手'}他多半出陷，還加碼`:`火將盯上你：之後 ${S.huoQ} 手他多半出攻，還加碼`);if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他照著你的牌組打：每張都是你的牌，用你用那面');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
+// r1-F6：這手真的走火將風聲加碼才寫「這手」——已蓋牌看他蓋的是不是空手；還沒蓋看他手上有沒有攻守陷（只剩千術就空手、不算火將模式）
+function huoThis(){if(S.phase==='done'||!(S.huoQs>0))return false;const c=S.cover&&S.cover.e;return c?c.k!=null:S.hand.e.some(x=>QD.K[x.k].c!=='s')}
+function warnLine(){const w=[];if(S.windX)w.push('風生水起：你下一手牌效果兩倍');if(S.rel.includes('beishui')&&S.hp.p<=S.max.p/2)w.push('背水一戰：剋到他效果兩倍，但不能加碼');if(S.esc>0)w.push(`他眼睛往門口瞟：${S.esc} 回合內沒打倒他，他帶著你 ${Math.min(run.silver,QD.CFG.escSilver)} 兩跑掉`);if(S.F.huo&&S.huoQ>0&&!S.over){const tw=huoThis()?'這手':'下一手';w.push(S.huoEat>=2?`火將盯上你，想反過來釣你：${tw}他多半出陷，還加碼`:`火將盯上你：${tw}他多半出攻，還加碼`)}if(S.lim&&S.lim.p)w.push(`甜言蜜語：你這回合只拿 ${S.lim.p} 張牌`);if(S.lim&&S.lim.e)w.push(`甜言蜜語：他這回合只拿 ${S.lim.e} 張牌`);if(S.F.shadow)w.push('他照著你的牌組打：每張都是你的牌，用你用那面');return w.map(x=>`<br><b class="warn">${esc(x)}</b>`).join('')}
 function myRec(){const n={a:0,d:0,t:0};S.hist.forEach(x=>{if(x.pc&&n[x.pc]!=null)n[x.pc]++});const l=S.hist.slice(-3).map(x=>x.pc?CC[x.pc]:'空手');return l.length?`<br>你出過：攻 ${n.a}、守 ${n.d}、陷 ${n.t}；最近三手：${l.join('、')}（他也看得到）`:''}
 function recLine(){const r=QD.eRecord(S);if(!r.last.length)return'他還沒亮過牌。';return`他出過：攻 ${r.n.a}、守 ${r.n.d}、陷 ${r.n.t}；最近三手：${r.last.map(c=>CC[c]).join('、')}（最新在後）`}
 // ---------- v42 新手教學：第一場帶著打三手，每一步只開一個按鈕 ----------
@@ -2104,7 +2104,7 @@ function render(){
  }else if(P==='bet'){
   pr=(S.bet.e?`${S.name}加碼了。`:`${S.name}沒加碼。`)+'你要不要加碼？'+(tut&&S.round<=2?'（加碼就是押注：覺得這張剋得到他就押，沒把握就不押。）':'');
   {const cv=S.cover.p&&S.cover.p.k?QD.face(S.cover.p.k,'p',S.cover.p.u):{},ls=cv.hedge||QD.CFG.bet,cu=S.chip.p<QD.CFG.chipMax,cd=S.chip.p>0;const nb=S.rel.includes('beishui')&&S.hp.p<=S.max.p/2,hsj=S.rel.includes('shenjia'),sj=hsj&&(S.silver0||0)+S.silverGain>=QD.CFG.sjLose,shd=!!(S.shield&&S.shield.p);
-  acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>${S.cover.p&&S.cover.p.k&&QD.K[S.cover.p.k].c==='d'?`你這張牌的反彈${cv.heal?'和回血':''}加倍（擋下的量不變）`:'你這張牌的效果加倍'}${hsj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cv.allin?`，梭哈再花光籌碼多打 ${allinX(S.chip.p,cv.allin)}`:''}${cu?'，籌碼 +1':''}</span><span><i class="cc c-bad">他剋你</i>${shd?'你押錯不賠（金蟬脫殼護身）':sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${cd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake&&cu?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（${shd?'金蟬脫殼護身，押錯不賠':'押 '+(sj?QD.CFG.sjLose+' 兩':ls+' 生命')}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
+  acts=`<div class="betbox"><b>加碼會怎樣</b><span><i class="cc c-ok">你剋他</i>${S.cover.p&&S.cover.p.k&&QD.K[S.cover.p.k].c==='d'?`你這張牌的反彈${cv.heal?'和回血':''}加倍（擋下的量不變）`:'你這張牌的效果加倍'}${hsj?`，多拿 ${QD.CFG.sjWin} 兩`:''}${cu?'，籌碼 +1':''}${cv.allin?`，梭哈再花光籌碼多打 ${allinX(S.chip.p,cv.allin)}`:''}</span><span><i class="cc c-bad">他剋你</i>${shd?'你押錯不賠（金蟬脫殼護身）':sj?`你賠 ${QD.CFG.sjLose} 兩銀子（押上身家），不賠生命`:`你多賠 ${ls} 生命${cv.hedge?'（對沖）':''}`}${cd?'，籌碼 −1':''}</span><span><i class="cc c-mid">互不相剋</i>不賠不賺${cv.rake&&cu?'，抽水拿 1 籌碼':''}</span>${tut?`<small>他加碼也一樣算：他剋你，他的效果加倍；你剋他，他賠 ${QD.CFG.bet} 生命。</small>`:''}</div>${nb?'<small class="warn">背水一戰：你生命一半以下，這一手不能加碼。</small>':''}<button class="btn pri" data-da="bet1"${nb?' disabled':''}>加碼（${shd?'金蟬脫殼護身，押錯不賠':'押 '+(sj?QD.CFG.sjLose+' 兩':ls+' 生命')}）</button><button class="btn" data-da="bet0">不加碼，直接亮牌</button>`}
  }else if(P==='done'){
   {const ca=L.a?'「'+CC[L.a]+'」':'空手',cb=L.b?'「'+CC[L.b]+'」':'空手';pr=L.win.p?`你剋到他了：你的${ca}剋他的${cb}。`:L.win.e?`被他剋了：他的${cb}剋你的${ca}。`:L.a&&L.a===L.b?`兩邊都出${ca}，互不相剋，各照牌面算。`:`你出${ca}、他出${cb}，互不相剋，各照牌面算。`}
   acts=`<button class="btn pri" data-da="next">下一回合</button>`;

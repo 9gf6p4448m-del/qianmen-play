@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="千門">
-<meta name="qm-build" content="1697b4b521e869ed">
+<meta name="qm-build" content="6f18f868919bee6e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -546,7 +546,7 @@ body:has(#qmUpdBar:not([hidden])) .sheet{padding-bottom:calc(var(--qm-updh,0px) 
 //   按下 20 秒還沒接手 → 提示「更新卡住了…」＋「知道了」，之後新版接手照上一條處理；
 //   按下時找不到新版（斷網、新版裝不起來）→ 不重載，提示「連不上網路，等一下再試」。
 (function(){
-  var VER='50', BUILD='2026-12-18 17:19';
+  var VER='50', BUILD='2026-12-18 21:16';
   var Q=window.QMPWA={ver:VER,build:BUILD,label:''};
   var TX={ready:'新版已就緒・這趟打完再按',stuck:'更新卡住了：請把千門從多工畫面滑掉，再重新打開',offline:'連不上網路，等一下再試'};
   var reg=null,newLabel='',lastCheck=0,resetT=0,stallT=0,reloading=false;
